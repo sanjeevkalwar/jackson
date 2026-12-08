@@ -144,46 +144,6 @@
             "value": "highlight"
           },
           {
-            "name": "Plum",
-            "value": "bg-5c2642"
-          },
-          {
-            "name": "Tan",
-            "value": "bg-d4b5a3"
-          },
-          {
-            "name": "Mid grey",
-            "value": "bg-dadada"
-          },
-          {
-            "name": "Sand",
-            "value": "bg-dbcfc7"
-          },
-          {
-            "name": "Grey",
-            "value": "bg-e2e2e2"
-          },
-          {
-            "name": "bg-eae2dd",
-            "value": "bg-eae2dd"
-          },
-          {
-            "name": "Light grey",
-            "value": "bg-ebebeb"
-          },
-          {
-            "name": "Beige",
-            "value": "bg-f1ece9"
-          },
-          {
-            "name": "Blush",
-            "value": "bg-f6f0ed"
-          },
-          {
-            "name": "Light beige",
-            "value": "bg-f8f5f4"
-          },
-          {
             "name": "Disclosure",
             "value": "disclosure"
           },
@@ -200,7 +160,7 @@
             "value": "full-width"
           }
         ],
-        "description": "Full width: the section background spans the whole screen (otherwise it stays within the 1440px max section width). Blocks and text always stay within the max content width."
+        "description": "Highlight: light grey band. Disclosure: small grey legal text. Article: article title, date and floated photo. Narrow: content at most 960px (desktop) / 720px (tablet) wide. Full width: the section background spans the whole screen (otherwise it stays within the 1440px max section width). Blocks and text always stay within the max content width."
       },
       {
         "component": "select",
@@ -238,12 +198,36 @@
             "value": "blush"
           },
           {
+            "name": "Mid grey",
+            "value": "mid-grey"
+          },
+          {
+            "name": "Silver",
+            "value": "silver"
+          },
+          {
+            "name": "Taupe",
+            "value": "taupe"
+          },
+          {
+            "name": "Light taupe",
+            "value": "light-taupe"
+          },
+          {
+            "name": "Pale blush",
+            "value": "pale-blush"
+          },
+          {
             "name": "Plum (white text)",
             "value": "plum"
           },
           {
             "name": "Red gradient (white text)",
             "value": "red-gradient"
+          },
+          {
+            "name": "Charcoal (white text)",
+            "value": "charcoal"
           }
         ],
         "description": "Background color of the section, within the max section width or, with the Full width style, across the whole screen. Sections with a background get space above and below their content."

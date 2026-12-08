@@ -131,8 +131,14 @@
   --section-bg-tan: var(--color-tan);
   --section-bg-beige: var(--color-beige);
   --section-bg-blush: var(--color-blush);
+  --section-bg-mid-grey: #e2e2e2;
+  --section-bg-silver: var(--color-border);
+  --section-bg-taupe: #e2d8d2;
+  --section-bg-light-taupe: #eae2dd;
+  --section-bg-pale-blush: #f6f0ed;
   --section-bg-plum: var(--color-plum);
   --section-bg-red-gradient: var(--gradient-red-plum);
+  --section-bg-charcoal: var(--color-charcoal);
   --section-dark-text-color: var(--color-white);
 
   /* header */
@@ -552,8 +558,9 @@ main > .section[id] {
   }
 }
 
-/* "Highlight" section style: a light grey background */
+/* "Highlight" section style: a light grey band with space above and below the content */
 main > .section.highlight {
+  padding-block: var(--section-padding-block);
   background-color: var(--color-grey);
 }
 
@@ -562,6 +569,7 @@ main > .section.highlight {
    within the max content width. */
 main > .section[data-background] {
   box-sizing: border-box;
+  margin-block: 0;
   padding-block: var(--section-padding-block);
 }
 
@@ -582,83 +590,27 @@ main > .section[data-background="sand"] { background: var(--section-bg-sand); }
 main > .section[data-background="tan"] { background: var(--section-bg-tan); }
 main > .section[data-background="beige"] { background: var(--section-bg-beige); }
 main > .section[data-background="blush"] { background: var(--section-bg-blush); }
+main > .section[data-background="mid-grey"] { background: var(--section-bg-mid-grey); }
+main > .section[data-background="silver"] { background: var(--section-bg-silver); }
+main > .section[data-background="taupe"] { background: var(--section-bg-taupe); }
+main > .section[data-background="light-taupe"] { background: var(--section-bg-light-taupe); }
+main > .section[data-background="pale-blush"] { background: var(--section-bg-pale-blush); }
 main > .section[data-background="plum"] { background: var(--section-bg-plum); }
 main > .section[data-background="red-gradient"] { background: var(--section-bg-red-gradient); }
+main > .section[data-background="charcoal"] { background: var(--section-bg-charcoal); }
 
-/* dark backgrounds: the section text, headings and links turn white */
-main > .section:is([data-background="plum"], [data-background="red-gradient"]) .default-content-wrapper {
+/* dark backgrounds: the section text, headings and links turn white (buttons keep their colours) */
+main > .section:is([data-background="plum"], [data-background="red-gradient"], [data-background="charcoal"]) {
   color: var(--section-dark-text-color);
 }
 
-main > .section:is([data-background="plum"], [data-background="red-gradient"]) .default-content-wrapper :is(h1, h2, h3, h4, h5, h6) {
+main > .section:is([data-background="plum"], [data-background="red-gradient"], [data-background="charcoal"]) :is(h1, h2, h3, h4, h5, h6) {
   color: var(--section-dark-text-color);
 }
 
-main > .section:is([data-background="plum"], [data-background="red-gradient"]) .default-content-wrapper a:any-link:not(.button) {
+main > .section:is([data-background="plum"], [data-background="red-gradient"], [data-background="charcoal"]) a:any-link:not(.button) {
   color: inherit;
 }
-
-/* section styles written by the import (section property "Style", e.g. bg-f1ece9): colour bands
-   within the max section width, inset like the "Section background" boxes above */
-main > .section.light,
-main > .section.highlight,
-main > .section[class*="bg-"],
-main > .section.grey,
-main > .section.address-box {
-  box-sizing: border-box;
-  margin: 0;
-  padding: var(--section-padding) 0;
-}
-
-@media (width >= 900px) {
-  main > .section[class*="bg-"] {
-    max-width: var(--section-max-width);
-    margin-inline: max(clamp(0px, (var(--section-max-width) - 100%) * 1000, var(--section-margin-inline)), (100% - var(--section-max-width)) / 2);
-  }
-
-  main > .section[class*="bg-"] > div {
-    margin-inline: 0;
-    padding-inline: var(--section-padding-inline);
-  }
-
-  /* financial-professional pages keep full-bleed bands */
-  body.fp main > .section[class*="bg-"] {
-    max-width: none;
-    margin-inline: 0;
-  }
-
-  body.fp main > .section[class*="bg-"] > div {
-    margin-inline: max(clamp(0px, (var(--section-max-width) - 100%) * 1000, var(--section-margin-inline)), (100% - var(--section-max-width)) / 2);
-    padding-inline: clamp(0px, (var(--section-max-width) - 100%) * 1000, var(--section-padding-inline));
-  }
-}
-
-main > .section.light,
-main > .section.bg-f1ece9 { background-color: var(--color-sand); }
-main > .section.bg-f8f5f4 { background-color: var(--color-blush); }
-main > .section.bg-e2d8d2 { background-color: #e2d8d2; }
-main > .section.bg-dbcfc7 { background-color: var(--color-beige); }
-main > .section.bg-ebebeb { background-color: var(--color-grey); }
-main > .section.bg-e2e2e2 { background-color: #e2e2e2; }
-main > .section.bg-dadada { background-color: var(--color-border); }
-main > .section.bg-d4b5a3 { background-color: var(--color-tan); }
-main > .section.bg-f6f0ed { background-color: #f6f0ed; }
-main > .section.bg-eae2dd { background-color: #eae2dd; }
-main > .section.grey { background-color: var(--color-grey); }
-main > .section.address-box { background-color: var(--color-sand); }
-
-main > .section.bg-5c2642 {
-  background-color: var(--color-plum);
-  color: var(--section-dark-text-color);
-}
-
-/* different sections from the "Section background" ones above, never both match */
-/* stylelint-disable no-descending-specificity */
-main > .section.bg-5c2642 :is(h1, h2, h3, h4, h5, h6),
-main > .section.bg-5c2642 a:any-link:not(.button) {
-  color: var(--section-dark-text-color);
-}
-/* stylelint-enable no-descending-specificity */
 
 /* disclosure sections (source div.disclosure): grey legal text, a rule between groups */
 main > .section.disclosure {
