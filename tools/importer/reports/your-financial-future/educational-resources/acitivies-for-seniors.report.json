@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/acitivies-for-seniors.html",
+  "path": "your-financial-future/educational-resources/acitivies-for-seniors",
+  "timestamp": "2026-12-08T00:16:03.208Z",
+  "title": "Top activities for seniors | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

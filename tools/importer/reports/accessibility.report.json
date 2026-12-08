@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/accessibility.html",
+  "path": "accessibility",
+  "timestamp": "2026-12-08T00:13:28.214Z",
+  "title": "Accessibility | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "account-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

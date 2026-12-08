@@ -1,0 +1,20 @@
+{
+  "variantName": "news-filter",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "memberVariantIds": ["v_982a06f2186b"],
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + field",
+    "purpose": "press-release listing header: heading on the left, View by Year dropdown on the right"
+  },
+  "contentPattern": {
+    "structure": "row 1: heading; row 2: select label (View by Year); row 3: comma-separated year options, first is the default"
+  },
+  "options": [],
+  "usage": "Place above a news/press-release listing. Author the heading, the dropdown label and the list of years.",
+  "reuseGuidance": "Static shell: changing the year sets ?year= in the URL and dispatches a bubbling `news-filter:change` CustomEvent with { year }; no back-end query. Reuse for any heading + single dropdown filter."
+}

@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/how-to-sell-annuities.html",
+  "path": "financial-professional/resources/retirement-articles/how-to-sell-annuities",
+  "timestamp": "2026-12-08T00:23:09.674Z",
+  "title": "How to sell annuities | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

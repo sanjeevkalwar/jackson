@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-leader",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + text",
+    "purpose": "Leadership grid: portrait photo, name heading and job title, centered with incomplete rows centered"
+  },
+  "contentPattern": {
+    "structure": "One row per person. Cell 1: portrait image. Cell 2: richtext with name heading and title paragraph"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_0d82ed78d834"
+  ],
+  "usage": "Leadership / executive team pages.",
+  "reuseGuidance": "Use for people grids (portrait + name + role). Not for linked teasers; use cards-article for those."
+}

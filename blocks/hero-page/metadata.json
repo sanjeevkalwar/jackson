@@ -1,0 +1,25 @@
+{
+  "variantName": "hero-page",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + image"
+  },
+  "contentPattern": "Row 1: image (optional). Row 2: heading and optional text.",
+  "options": [
+    {
+      "class": "grey",
+      "label": "Grey"
+    }
+  ],
+  "memberVariantIds": [
+    "v_dabad23d6c0b",
+    "v_601a7f617c9a"
+  ],
+  "usage": "Inner-page title hero: heading (and optional intro text) on a tinted panel beside an optional image on the right.",
+  "reuseGuidance": "Use for interior page titles. grey: text-only variant without image."
+}

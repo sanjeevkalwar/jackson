@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/lifestyle-based-planning.html",
+  "path": "financial-professional/resources/retirement-articles/lifestyle-based-planning",
+  "timestamp": "2026-12-08T00:23:18.700Z",
+  "title": "Planning for client lifestyles | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

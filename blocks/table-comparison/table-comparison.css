@@ -1,0 +1,191 @@
+/* table-comparison: values from the source computed styles (jackson.com div.table.v3) */
+.table-comparison {
+  width: 100%;
+  overflow-x: auto;
+  color: #000;
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.table-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #cbcbcb;
+  background-color: var(--background-color);
+  color: #000;
+
+  /* set explicitly: tables do not inherit font metrics in quirks mode */
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.table-comparison th,
+.table-comparison td {
+  padding: 5px 10px;
+  border: 1px solid #cbcbcb;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table-comparison th strong,
+.table-comparison td strong,
+.table-comparison th b,
+.table-comparison td b {
+  font-weight: 600;
+}
+
+/* plum header row: column headings left-aligned bold, a full-width caption heading centred */
+.table-comparison thead th {
+  background-color: var(--brand-plum);
+  color: #fff;
+  font-weight: 700;
+  text-align: left;
+}
+
+.table-comparison thead th[colspan] {
+  text-align: center;
+}
+
+.table-comparison thead th strong,
+.table-comparison thead th b {
+  font-weight: 700;
+}
+
+/* product comparison design (one heading per column): row headers are plum bands */
+.table-comparison:not(.dark) table:has(> thead th:not([colspan])) tbody th[scope="row"] {
+  background-color: var(--brand-plum);
+  color: #fff;
+  font-weight: 700;
+}
+
+.table-comparison:not(.dark) table:has(> thead th:not([colspan])) tbody th[scope="row"] :is(strong, b) {
+  font-weight: 700;
+}
+
+/* body cells spanning columns keep the row fill and black text */
+.table-comparison tbody td[colspan] {
+  background-color: transparent;
+  color: #000;
+}
+
+/* closing full-width row ("Have questions? Call us at ...") is centred */
+.table-comparison:not(.dark) tbody tr:last-child > td[colspan]:only-child {
+  text-align: center;
+}
+
+/* a full-width row inside the table body is a plum sub-heading band */
+.table-comparison:not(.dark) tbody tr:not(:last-child) > td[colspan]:only-child {
+  background-color: var(--brand-plum);
+  color: #fff;
+  font-weight: 700;
+}
+
+.table-comparison th h2,
+.table-comparison th h3,
+.table-comparison th h4,
+.table-comparison td h2,
+.table-comparison td h3,
+.table-comparison td h4 {
+  margin: 0 0 10px;
+  font-family: var(--heading-font-family);
+  font-size: 19.2px;
+  font-weight: 700;
+  line-height: 27.2px;
+  color: #fff;
+  text-align: center;
+}
+
+.table-comparison th p,
+.table-comparison td p {
+  margin: 0;
+}
+
+.table-comparison td ul {
+  margin: 0 0 10px;
+  padding-left: 40px;
+  list-style: disc;
+}
+
+/* source: lists under a cell's lead-in text sit 15px below it */
+.table-comparison:not(.dark) td ul {
+  margin-top: 15px;
+}
+
+.table-comparison td li {
+  margin: 0;
+}
+
+.table-comparison sup {
+  font-size: 11.4px;
+  line-height: 0;
+}
+
+main .section .table-comparison td a:any-link,
+main .section .table-comparison th a:any-link {
+  padding: 0 1px;
+  color: var(--brand-red);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* dark: key/value rows without a header row */
+.table-comparison.dark th,
+.table-comparison.dark td {
+  border: 0;
+}
+
+.table-comparison.dark table {
+  border: 0;
+}
+
+/* source first cell: td width="220" (border-box), row header text left-aligned in plum */
+.table-comparison.dark tbody th {
+  box-sizing: border-box;
+  width: 220px;
+}
+
+.table-comparison.dark th h2,
+.table-comparison.dark th h3,
+.table-comparison.dark th h4,
+.table-comparison.dark td h2,
+.table-comparison.dark td h3,
+.table-comparison.dark td h4 {
+  color: var(--brand-plum);
+  text-align: left;
+}
+
+/* source --ar-color: #f1ece9 on even rows, odd rows white */
+.table-comparison.dark tbody tr:nth-child(odd) {
+  background-color: #fff;
+}
+
+.table-comparison.dark tbody tr:nth-child(even) {
+  background-color: var(--light-color);
+}
+
+/* source --ar-color: #f1ece9 on alternate body rows of the product comparison tab tables */
+[role="tabpanel"] .table-comparison:not(.dark) tbody tr:nth-child(odd) {
+  background-color: var(--light-color);
+}
+
+@media (width >= 900px) {
+  .table-comparison {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .table-comparison th h2,
+  .table-comparison th h3,
+  .table-comparison th h4,
+  .table-comparison td h2,
+  .table-comparison td h3,
+  .table-comparison td h4 {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .table-comparison sup {
+    font-size: 14.25px;
+  }
+}

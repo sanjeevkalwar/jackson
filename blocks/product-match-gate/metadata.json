@@ -1,0 +1,22 @@
+{
+  "variantName": "product-match-gate",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + list + field + link",
+    "purpose": "considerations gate: image beside copy with an \"I understand\" checkbox that enables the start link"
+  },
+  "contentPattern": {
+    "structure": "rows: image | text (heading, copy, list) | acknowledgement label | start link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_f9fb62d42571"
+  ],
+  "usage": "Use before entering an interactive tool: the start link stays disabled until the acknowledgement checkbox is ticked. The matching tool itself is not rebuilt.",
+  "reuseGuidance": "Reuse for any acknowledge-then-continue gate with an image and disclosure copy."
+}

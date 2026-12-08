@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/how-to-plan-for-retirement/create-income-for-life.html",
+  "path": "your-financial-future/how-to-plan-for-retirement/create-income-for-life",
+  "timestamp": "2026-12-08T00:10:43.413Z",
+  "title": "Create income for life (and beyond) | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "hero-banner",
+    "columns-feature",
+    "columns-feature",
+    "accordion-image"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

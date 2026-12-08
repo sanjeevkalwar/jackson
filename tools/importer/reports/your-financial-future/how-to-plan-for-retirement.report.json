@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/how-to-plan-for-retirement.html",
+  "path": "your-financial-future/how-to-plan-for-retirement",
+  "timestamp": "2026-12-08T00:08:46.063Z",
+  "title": "How to plan for retirement | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "columns-feature"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/annuity-calculator-and-tools.html",
+  "path": "financial-professional/resources/annuity-calculator-and-tools",
+  "timestamp": "2026-12-08T00:37:48.060Z",
+  "title": "Calculators and tools | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-icon",
+    "cards-product",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

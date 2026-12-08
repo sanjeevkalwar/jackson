@@ -1,0 +1,19 @@
+{
+  "variantName": "columns-sidebar",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + image + text + list + link"
+  },
+  "contentPattern": "One row, two cells: main content cell, sidebar cell (heading, text, list of links).",
+  "options": [],
+  "memberVariantIds": [
+    "v_d73c5d628dba"
+  ],
+  "usage": "Content-page layout: wide main column (title banner, body copy, lists) with a narrow sidebar column of related heading, text and arrow links.",
+  "reuseGuidance": "Use where body content and a related-links sidebar sit side by side. The last cell of each row is always treated as the sidebar."
+}

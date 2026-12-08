@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature.html",
+  "path": "fund-literature",
+  "timestamp": "2026-12-08T00:15:49.000Z",
+  "title": "Fund Literature | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "table-comparison"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

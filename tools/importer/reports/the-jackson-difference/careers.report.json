@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/the-jackson-difference/careers.html",
+  "path": "the-jackson-difference/careers",
+  "timestamp": "2026-12-08T00:07:05.130Z",
+  "title": "Explore Jackson careers | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-product",
+    "cards-tool",
+    "hero-page",
+    "cards-icon",
+    "tabs-section",
+    "table-comparison",
+    "office-locations"
+  ],
+  "fragmentBlocks": [],
+  "fragments": [
+    "fragments/the-jackson-difference/careers/sales-and-sales-support",
+    "fragments/the-jackson-difference/careers/business-operations",
+    "fragments/the-jackson-difference/careers/finance-and-accounting",
+    "fragments/the-jackson-difference/careers/information-technology",
+    "fragments/the-jackson-difference/careers/marketing-and-communications",
+    "fragments/the-jackson-difference/careers/more-careers"
+  ],
+  "importScript": "6677fe7409ab"
+}

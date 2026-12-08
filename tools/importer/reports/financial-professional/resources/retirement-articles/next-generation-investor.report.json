@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/next-generation-investor.html",
+  "path": "financial-professional/resources/retirement-articles/next-generation-investor",
+  "timestamp": "2026-12-08T00:23:36.359Z",
+  "title": "Engaging the next generation investor | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

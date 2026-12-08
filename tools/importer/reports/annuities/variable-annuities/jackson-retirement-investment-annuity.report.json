@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities/jackson-retirement-investment-annuity.html",
+  "path": "annuities/variable-annuities/jackson-retirement-investment-annuity",
+  "timestamp": "2026-12-08T00:28:03.499Z",
+  "title": "Jackson Retirement Investment Annuity | Jackson",
+  "template": "product-landing-page",
+  "blocks": [
+    "tabs-product",
+    "contact-form"
+  ],
+  "fragmentBlocks": [
+    "hero-banner",
+    "cards-product",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragments": [
+    "fragments/annuities/variable-annuities/jackson-retirement-investment-annuity/overview",
+    "fragments/annuities/variable-annuities/jackson-retirement-investment-annuity/scenarios",
+    "fragments/annuities/variable-annuities/jackson-retirement-investment-annuity/product-highlights",
+    "fragments/annuities/variable-annuities/jackson-retirement-investment-annuity/product-comparison"
+  ],
+  "importScript": "ebcf826ec970"
+}

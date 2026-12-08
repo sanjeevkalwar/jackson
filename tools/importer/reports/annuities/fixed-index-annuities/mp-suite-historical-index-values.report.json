@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/fixed-index-annuities/mp-suite-historical-index-values.html",
+  "path": "annuities/fixed-index-annuities/mp-suite-historical-index-values",
+  "timestamp": "2026-12-08T00:14:50.339Z",
+  "title": "MarketProtector Suite historical index values | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "account-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

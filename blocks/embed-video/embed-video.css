@@ -1,0 +1,107 @@
+/* embed-video: values from the source IBM Video playlist container (jackson.com) */
+.embed-video {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: rgb(0 0 0);
+}
+
+.embed-video a {
+  color: rgb(0 0 0);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.embed-video .embed-video-frame,
+.embed-video .embed-video-placeholder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+/* hosted player / playlist embeds (e.g. IBM Video) use the source's fixed player height */
+.embed-video:not(.embed-video-youtube, .embed-video-vimeo, .embed-video-file) .embed-video-frame {
+  aspect-ratio: auto;
+  height: 540px;
+}
+
+/* reserve the player height before the lazy iframe loads (no placeholder image) */
+.embed-video:not(.embed-video-is-loaded, :has(.embed-video-placeholder)) {
+  min-height: 540px;
+}
+
+.embed-video .embed-video-frame iframe,
+.embed-video .embed-video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed-video .embed-video-placeholder {
+  cursor: pointer;
+}
+
+.embed-video .embed-video-placeholder > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+}
+
+.embed-video .embed-video-placeholder picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.embed-video .embed-video-placeholder-play button {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(3);
+  width: 22px;
+  height: 22px;
+  border: 2px solid;
+  border-radius: 20px;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.embed-video .embed-video-placeholder-play button::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 0;
+  height: 10px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid;
+  top: 4px;
+  left: 7px;
+}
+
+@media (width >= 900px) {
+  .embed-video {
+    gap: 24px;
+    padding: 0 114.016px;
+  }
+
+  .embed-video:not(.embed-video-youtube, .embed-video-vimeo, .embed-video-file) .embed-video-frame {
+    height: 448px;
+  }
+
+  .embed-video:not(.embed-video-is-loaded, :has(.embed-video-placeholder)) {
+    min-height: 448px;
+  }
+}

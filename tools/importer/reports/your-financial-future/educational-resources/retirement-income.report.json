@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/retirement-income.html",
+  "path": "your-financial-future/educational-resources/retirement-income",
+  "timestamp": "2026-12-08T00:20:01.804Z",
+  "title": "Will your retirement income be enough | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

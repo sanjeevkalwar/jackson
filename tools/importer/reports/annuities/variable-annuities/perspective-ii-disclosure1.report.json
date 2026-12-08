@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities/perspective-ii-disclosure1.html",
+  "path": "annuities/variable-annuities/perspective-ii-disclosure1",
+  "timestamp": "2026-12-08T00:42:37.520Z",
+  "title": "Perspective II disclosure documentation | Jackson",
+  "template": "centered-intro-page",
+  "blocks": [
+    "tabs-section"
+  ],
+  "fragmentBlocks": [],
+  "fragments": [
+    "fragments/annuities/variable-annuities/perspective-ii-disclosure1/all-other-states",
+    "fragments/annuities/variable-annuities/perspective-ii-disclosure1/new-york-only"
+  ],
+  "importScript": "26c59e62442b"
+}

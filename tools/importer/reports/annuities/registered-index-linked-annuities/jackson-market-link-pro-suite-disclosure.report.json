@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/registered-index-linked-annuities/jackson-market-link-pro-suite-disclosure.html",
+  "path": "annuities/registered-index-linked-annuities/jackson-market-link-pro-suite-disclosure",
+  "timestamp": "2026-12-08T00:41:38.205Z",
+  "title": "Jackson Market Link Pro Suite disclosure documentation | Jackson",
+  "template": "centered-intro-page",
+  "blocks": [
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "cards-product",
+    "cards-product"
+  ],
+  "fragments": [
+    "fragments/annuities/registered-index-linked-annuities/jackson-market-link-pro-suite-disclosure/all-other-states",
+    "fragments/annuities/registered-index-linked-annuities/jackson-market-link-pro-suite-disclosure/new-york-only"
+  ],
+  "importScript": "26c59e62442b"
+}

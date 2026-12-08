@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/dash/tools/retirement-expense-and-income-calculator.html",
+  "path": "dash/tools/retirement-expense-and-income-calculator",
+  "timestamp": "2026-12-08T00:28:40.057Z",
+  "title": "Retirement expense & income calculator",
+  "template": "calculator-tool-page",
+  "blocks": [
+    "hero-page",
+    "expense-calculator",
+    "expense-calculator",
+    "expense-calculator",
+    "accordion-toggle",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "78abf7c5a60b"
+}

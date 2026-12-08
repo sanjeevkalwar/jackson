@@ -128,6 +128,8 @@ export function decorateMain(main) {
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  // financial-professional pages use their own design (full-bleed bands, larger type)
+  if (/\/financial-professional(\/|$)/.test(window.location.pathname)) doc.body.classList.add('fp');
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

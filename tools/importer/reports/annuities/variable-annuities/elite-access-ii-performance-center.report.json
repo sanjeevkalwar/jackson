@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities/elite-access-ii-performance-center.html",
+  "path": "annuities/variable-annuities/elite-access-ii-performance-center",
+  "timestamp": "2026-12-08T00:13:43.052Z",
+  "title": "Elite Access II performance center | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "account-form",
+    "product-toolbar"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

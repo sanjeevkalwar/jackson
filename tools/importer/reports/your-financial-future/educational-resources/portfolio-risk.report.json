@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/portfolio-risk.html",
+  "path": "your-financial-future/educational-resources/portfolio-risk",
+  "timestamp": "2026-12-08T00:19:38.120Z",
+  "title": "Understanding portfolio risk | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

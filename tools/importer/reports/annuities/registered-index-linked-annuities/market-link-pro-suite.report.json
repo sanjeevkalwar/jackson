@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/registered-index-linked-annuities/market-link-pro-suite.html",
+  "path": "annuities/registered-index-linked-annuities/market-link-pro-suite",
+  "timestamp": "2026-12-08T00:25:55.707Z",
+  "title": "Market Link Pro Suite | Jackson",
+  "template": "product-landing-page",
+  "blocks": [
+    "tabs-product",
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "hero-banner",
+    "cards-icon",
+    "cards-icon",
+    "accordion-toggle",
+    "accordion-toggle",
+    "accordion-toggle",
+    "accordion-toggle",
+    "cards-product",
+    "cards-product"
+  ],
+  "fragments": [
+    "fragments/annuities/registered-index-linked-annuities/market-link-pro-suite/overview",
+    "fragments/annuities/registered-index-linked-annuities/market-link-pro-suite/how-it-works",
+    "fragments/annuities/registered-index-linked-annuities/market-link-pro-suite/use-the-tool",
+    "fragments/annuities/registered-index-linked-annuities/market-link-pro-suite/all-other-states",
+    "fragments/annuities/registered-index-linked-annuities/market-link-pro-suite/new-york-only"
+  ],
+  "importScript": "ebcf826ec970"
+}

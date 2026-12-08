@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/supplier-management.html",
+  "path": "supplier-management",
+  "timestamp": "2026-12-08T00:06:45.862Z",
+  "title": "Supplier management | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "accordion-tiles"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

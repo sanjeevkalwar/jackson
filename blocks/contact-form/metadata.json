@@ -1,0 +1,28 @@
+{
+  "variantName": "contact-form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "text + link + field + video + button",
+    "purpose": "intro copy beside a lead-capture form (connect with a consultant)"
+  },
+  "contentPattern": {
+    "structure": "single-cell rows: intro text (heading, copy, links), submit label, reset label; then one row per form field: label | kind | choices | help text"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_1b2a13908484",
+    "v_82eb39b9b880-1"
+  ],
+  "usage": "Use for a heading + copy column next to a short lead form. Option alt lays the fields out in a two-column grid with the message spanning full width. Back-end submission is not rebuilt.",
+  "reuseGuidance": "Reuse for any two-column intro + form layout. For stacked forms only, use account-form."
+}

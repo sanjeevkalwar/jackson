@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/annuity-products/fee-based-annuities.html",
+  "path": "financial-professional/annuity-products/fee-based-annuities",
+  "timestamp": "2026-12-08T00:32:27.065Z",
+  "title": "Fee-based annuities | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "embed-video",
+    "cards-icon",
+    "cards-product",
+    "contact-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/insurance-professional.html",
+  "path": "financial-professional/insurance-professional",
+  "timestamp": "2026-12-08T00:36:40.705Z",
+  "title": "Insurance professional | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-product",
+    "hero-banner"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

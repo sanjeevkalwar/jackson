@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/ai-in-financial-services.html",
+  "path": "financial-professional/resources/retirement-articles/ai-in-financial-services",
+  "timestamp": "2026-12-08T00:22:22.323Z",
+  "title": "How AI is reshaping the financial services industry | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

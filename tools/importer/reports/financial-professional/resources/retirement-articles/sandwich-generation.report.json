@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/sandwich-generation.html",
+  "path": "financial-professional/resources/retirement-articles/sandwich-generation",
+  "timestamp": "2026-12-08T00:23:53.730Z",
+  "title": "How to protect the sandwich generation | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

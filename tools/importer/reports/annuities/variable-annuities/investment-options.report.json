@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities/investment-options.html",
+  "path": "annuities/variable-annuities/investment-options",
+  "timestamp": "2026-12-08T00:01:06.371Z",
+  "title": "Investment options | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "accordion-tiles"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

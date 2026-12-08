@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/benefits-of-annuities/tax-deferral.html",
+  "path": "annuities/benefits-of-annuities/tax-deferral",
+  "timestamp": "2026-12-07T23:58:19.424Z",
+  "title": "Tax deferral | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-product",
+    "cards-tool",
+    "hero-page",
+    "hero-banner",
+    "cards-icon",
+    "cards-video"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

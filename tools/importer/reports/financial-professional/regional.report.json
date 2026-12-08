@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/regional.html",
+  "path": "financial-professional/regional",
+  "timestamp": "2026-12-08T00:36:48.184Z",
+  "title": "Regional broker/dealer | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-product",
+    "hero-banner"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

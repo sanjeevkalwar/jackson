@@ -1,0 +1,19 @@
+{
+  "variantName": "social-share",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link"
+  },
+  "contentPattern": "Row 1: label text (default \"Share\"). Row 2: comma-separated networks (facebook, twitter, linkedin, email). Authored share links, if present, are used as-is.",
+  "options": [],
+  "memberVariantIds": [
+    "v_73d865455020"
+  ],
+  "usage": "Article and advisor-article pages: share row with circular network icons.",
+  "reuseGuidance": "Drop on any page; links are built for the current URL and title."
+}

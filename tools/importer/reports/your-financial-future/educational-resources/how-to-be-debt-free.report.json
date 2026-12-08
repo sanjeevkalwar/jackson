@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/how-to-be-debt-free.html",
+  "path": "your-financial-future/educational-resources/how-to-be-debt-free",
+  "timestamp": "2026-12-08T00:18:33.034Z",
+  "title": "How to be debt-free before you retire | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/login/register.xhtml",
+  "path": "login/register.xhtml",
+  "timestamp": "2026-12-08T00:43:45.898Z",
+  "title": "Register - Sign In | Jackson",
+  "template": "form-page",
+  "blocks": [
+    "account-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "084a1d8cf2de"
+}

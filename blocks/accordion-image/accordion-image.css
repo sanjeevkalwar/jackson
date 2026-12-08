@@ -1,0 +1,170 @@
+/* accordion-image: accordion rows on shared 1px rules beside a supporting image */
+.accordion-image {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.accordion-image .accordion-image-items {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0;
+}
+
+.accordion-image .accordion-image-item {
+  border: 1px solid rgb(204 203 203);
+  background-color: transparent;
+}
+
+/* items stack contiguously on a shared 1px border */
+.accordion-image .accordion-image-item + .accordion-image-item {
+  margin-top: -1px;
+}
+
+.accordion-image .accordion-image-item-label {
+  position: relative;
+  display: block;
+  padding: 40px 80px 40px 40px;
+  color: rgb(0 0 0);
+  font-size: 15.2px;
+  font-weight: 700;
+  line-height: 20.8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-image .accordion-image-item-label:hover,
+.accordion-image .accordion-image-item-label:focus-visible {
+  text-decoration: underline;
+}
+
+.accordion-image .accordion-image-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-image .accordion-image-item-label p {
+  margin: 0;
+  font: inherit;
+}
+
+/* red chevron, flips up when open */
+.accordion-image .accordion-image-item-label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 21px;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: solid rgb(240 0 41);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-75%) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.accordion-image .accordion-image-item[open] .accordion-image-item-label::after {
+  transform: translateY(-25%) rotate(-135deg);
+}
+
+.accordion-image .accordion-image-item-body {
+  padding: 90px 80px 90px 100px;
+  border-top: 1px solid rgb(204 203 203);
+}
+
+.accordion-image .accordion-image-item-body p {
+  margin: 0;
+  color: rgb(0 0 0);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.accordion-image .accordion-image-item-body p:has(> a:only-child) {
+  margin-top: 10px;
+}
+
+.accordion-image .accordion-image-item:not([open]) .accordion-image-item-body {
+  display: none;
+}
+
+/* "Learn more" (source red-arrow-link) */
+.accordion-image .accordion-image-item-body a:any-link {
+  position: relative;
+  display: inline-block;
+  padding-left: 20px;
+  color: rgb(0 0 0);
+  font-weight: 600;
+  text-decoration: underline 1px;
+}
+
+.accordion-image .accordion-image-item-body a:any-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h15M11 1l4 4-4 4' fill='none' stroke='%23eb0028' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center / 16px 10px;
+}
+
+.accordion-image .accordion-image-item-body a:any-link:hover,
+.accordion-image .accordion-image-item-body a:any-link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.accordion-image .accordion-image-media {
+  padding: 15px 0;
+}
+
+.accordion-image .accordion-image-media picture {
+  display: block;
+}
+
+.accordion-image .accordion-image-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 900px) {
+  /* the block spans the full 1400px colour panel, like the source row */
+  main .section > .accordion-image-wrapper {
+    max-width: none;
+    padding: 0;
+  }
+
+  .accordion-image {
+    flex-direction: row;
+    padding: 35px 15px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .accordion-image .accordion-image-items,
+  .accordion-image .accordion-image-media {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  /* both columns stay vertically centred as an item opens */
+  .accordion-image .accordion-image-items {
+    justify-content: center;
+  }
+
+  .accordion-image .accordion-image-media {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .accordion-image .accordion-image-item-label,
+  .accordion-image .accordion-image-item-body p {
+    font-size: 19px;
+    line-height: 26px;
+  }
+}

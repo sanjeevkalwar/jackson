@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/one-big-beautiful-bill-act.html",
+  "path": "your-financial-future/educational-resources/one-big-beautiful-bill-act",
+  "timestamp": "2026-12-08T00:19:28.246Z",
+  "title": "The One Big Beautiful Bill Act (OBBBA) | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product",
+    "columns-feature"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities.html",
+  "path": "annuities/variable-annuities",
+  "timestamp": "2026-12-08T00:00:58.665Z",
+  "title": "Variable annuities for investors | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "hero-banner",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "cards-product",
+    "cards-product"
+  ],
+  "fragments": [
+    "fragments/annuities/variable-annuities/all-other-states",
+    "fragments/annuities/variable-annuities/new-york-only"
+  ],
+  "importScript": "6677fe7409ab"
+}

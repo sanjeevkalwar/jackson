@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/ria-and-wealth-managers/making-it-easier-to-do-business.html",
+  "path": "ria-and-wealth-managers/making-it-easier-to-do-business",
+  "timestamp": "2026-12-08T00:06:30.527Z",
+  "title": "Making it easier to do business | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-product",
+    "cards-tool",
+    "hero-page",
+    "contact-form",
+    "hero-banner",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

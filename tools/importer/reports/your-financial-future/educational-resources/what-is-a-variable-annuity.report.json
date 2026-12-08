@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/what-is-a-variable-annuity.html",
+  "path": "your-financial-future/educational-resources/what-is-a-variable-annuity",
+  "timestamp": "2026-12-08T00:21:16.628Z",
+  "title": "Common questions about variable annuities | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

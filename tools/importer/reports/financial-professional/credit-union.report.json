@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/credit-union.html",
+  "path": "financial-professional/credit-union",
+  "timestamp": "2026-12-08T00:36:08.177Z",
+  "title": "Credit union | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-product",
+    "hero-banner"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/money-mindsets.html",
+  "path": "financial-professional/resources/retirement-articles/money-mindsets",
+  "timestamp": "2026-12-08T00:23:27.896Z",
+  "title": "Understanding client money mindsets | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

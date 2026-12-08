@@ -1,0 +1,1867 @@
+/* eslint-disable */
+var CustomImportScript = (() => {
+  var __defProp = Object.defineProperty;
+  var __defProps = Object.defineProperties;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    if (__getOwnPropSymbols)
+      for (var prop of __getOwnPropSymbols(b)) {
+        if (__propIsEnum.call(b, prop))
+          __defNormalProp(a, prop, b[prop]);
+      }
+    return a;
+  };
+  var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // tools/importer/import-text-page.js
+  var import_text_page_exports = {};
+  __export(import_text_page_exports, {
+    default: () => import_text_page_default
+  });
+
+  // tools/importer/parsers/account-form.js
+  function parse(element, { document }) {
+    const form = element.querySelector("form") || element;
+    const cells = [];
+    const textCell = (name, value) => {
+      const frag = document.createDocumentFragment();
+      if (value) {
+        frag.appendChild(document.createComment(` field:${name} `));
+        frag.appendChild(document.createTextNode(value));
+      }
+      return frag;
+    };
+    const introNodes = [];
+    [...element.querySelectorAll("h1, h2, h3, h4, form > p, .form > p")].forEach((n) => {
+      if (n.closest("fieldset, .field, .actions")) return;
+      if (n.textContent.trim()) introNodes.push(n);
+    });
+    const introFrag = document.createDocumentFragment();
+    if (introNodes.length) {
+      introFrag.appendChild(document.createComment(" field:text "));
+      introNodes.forEach((n) => introFrag.appendChild(n));
+    }
+    cells.push([introFrag]);
+    const buttons = [...form.querySelectorAll('button, input[type="submit"], input[type="reset"]')];
+    const btnText = (b) => b ? (b.textContent.trim() || b.getAttribute("value") || "").trim() : "";
+    const isReset = (b) => /reset/i.test(b.getAttribute("name") || "") || /reset/i.test(b.getAttribute("type") || "") || !!b.closest(".reset");
+    const resetBtn = buttons.find(isReset);
+    const WIDGET = /datepicker|trigger|ui-icon/i;
+    const isWidget = (b) => WIDGET.test(b.getAttribute("class") || "") || /^ui-button$/i.test(btnText(b));
+    const submitBtn = buttons.find((b) => !isReset(b) && !isWidget(b) && (/submit/i.test(b.getAttribute("type") || "") || /primary/i.test(b.getAttribute("class") || ""))) || buttons.find((b) => !isReset(b) && !isWidget(b));
+    cells.push([textCell("submitLabel", btnText(submitBtn))]);
+    cells.push([textCell("resetLabel", btnText(resetBtn))]);
+    const seenGroups = /* @__PURE__ */ new Set();
+    form.querySelectorAll("input, textarea, select").forEach((ctrl) => {
+      const type = (ctrl.getAttribute("type") || "").toLowerCase();
+      const name = ctrl.getAttribute("name") || "";
+      if (["hidden", "submit", "reset", "button", "image"].includes(type)) return;
+      if (/recaptcha/i.test(name) || ctrl.closest("#recaptcha, .g-recaptcha")) return;
+      let kind = "text";
+      if (ctrl.tagName === "TEXTAREA") kind = "textarea";
+      else if (ctrl.tagName === "SELECT") kind = "select";
+      else if (["email", "tel", "number", "date", "radio", "checkbox"].includes(type)) kind = type;
+      else if (/email/i.test(name)) kind = "email";
+      else if (/phone/i.test(name) && !/extension/i.test(name)) kind = "tel";
+      if ((kind === "radio" || kind === "checkbox") && name) {
+        if (seenGroups.has(name)) return;
+        seenGroups.add(name);
+      }
+      const id = ctrl.getAttribute("id");
+      const lbl = id ? form.querySelector(`label[for="${id}"]`) : null;
+      const isGroup = kind === "radio" || kind === "checkbox" && name && form.querySelectorAll(`input[name="${name}"]`).length > 1;
+      const groupLabel = () => {
+        if (!isGroup) return "";
+        const set = ctrl.closest("fieldset");
+        const legend = set && set.querySelector("legend");
+        if (legend && legend.textContent.trim()) return legend.textContent;
+        const box = ctrl.closest(".row, .form-group, .field, div");
+        const head = box && box.parentElement && box.parentElement.querySelector(".row-heading, .ui-outputlabel, h3, h4, strong");
+        return head && !head.contains(ctrl) ? head.textContent : "";
+      };
+      const nearLabel = () => {
+        const box = ctrl.closest("li, .form-group, .field, td, div");
+        const l = box && box.querySelector("label.ui-outputlabel, label:not([for]), .label");
+        return l && !l.contains(ctrl) ? l.textContent : "";
+      };
+      const tidy = (t) => (t || "").replace(/\*/g, "").replace(/\s+/g, " ").replace(/:$/, "").trim();
+      const label = tidy(groupLabel()) || tidy(lbl ? lbl.textContent : "") || tidy(ctrl.getAttribute("placeholder")) || tidy(ctrl.getAttribute("aria-label")) || tidy(nearLabel()) || name;
+      if (!label) return;
+      let options = "";
+      if (kind === "select") {
+        options = [...ctrl.querySelectorAll("option")].filter((o) => o.getAttribute("value") && !o.hasAttribute("disabled")).map((o) => o.textContent.trim()).filter(Boolean).join(", ");
+      } else if ((kind === "radio" || kind === "checkbox") && name) {
+        const group = [...form.querySelectorAll(`input[name="${name}"]`)];
+        if (group.length > 1) {
+          options = group.map((r) => {
+            const rl = r.id ? form.querySelector(`label[for="${r.id}"]`) : null;
+            return (rl ? rl.textContent : r.getAttribute("value") || "").trim();
+          }).filter(Boolean).join(", ");
+        }
+      }
+      const fieldWrap = ctrl.closest(".field, .cmp-form-text, .cmp-form-options");
+      const helpEl = fieldWrap ? fieldWrap.querySelector(".cmp-form-text__help-block, .help-block") : null;
+      const help = helpEl ? helpEl.textContent.replace(/\s+/g, " ").trim() : "";
+      cells.push([
+        textCell("label", label),
+        textCell("kind", kind),
+        textCell("options", options),
+        textCell("help", help)
+      ]);
+    });
+    const block = WebImporter.Blocks.createBlock(document, { name: "account-form", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/product-toolbar.js
+  function parse2(element, { document }) {
+    const clean = (s) => (s || "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
+    const isHidden = (el) => el.classList && el.classList.contains("hidden");
+    const makeLink = (a) => {
+      const link = document.createElement("a");
+      link.href = a.getAttribute("href");
+      link.innerHTML = a.innerHTML.trim();
+      return link;
+    };
+    const nav = element.querySelector("ul.nav-primary") || element.querySelector("ul");
+    const list = document.createElement("ul");
+    if (nav) {
+      [...nav.children].filter((li) => li.tagName === "LI" && !isHidden(li)).forEach((li) => {
+        const item = document.createElement("li");
+        const subLists = [...li.querySelectorAll(":scope > div > ul, :scope > ul")];
+        if (subLists.length) {
+          const toggle = li.querySelector(":scope > a");
+          const label = clean(toggle ? toggle.textContent : "") || clean(toggle && toggle.getAttribute("aria-label"));
+          item.appendChild(document.createTextNode(label));
+          const sub = document.createElement("ul");
+          subLists.forEach((ul) => {
+            [...ul.children].filter((s) => s.tagName === "LI" && !isHidden(s)).forEach((s) => {
+              const a = s.querySelector("a[href]");
+              if (!a || !clean(a.textContent)) return;
+              const subItem = document.createElement("li");
+              subItem.appendChild(makeLink(a));
+              sub.appendChild(subItem);
+            });
+          });
+          item.appendChild(sub);
+        } else {
+          const a = li.querySelector("a[href]");
+          if (!a || !clean(a.textContent)) return;
+          item.appendChild(makeLink(a));
+        }
+        list.appendChild(item);
+      });
+    }
+    const cells = [];
+    const frag = document.createDocumentFragment();
+    if (list.children.length) {
+      frag.appendChild(document.createComment(" field:text "));
+      frag.appendChild(list);
+    }
+    cells.push([frag]);
+    const block = WebImporter.Blocks.createBlock(document, { name: "product-toolbar", cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/contact-form.js
+  function parse3(element, { document }) {
+    const form = element.querySelector("form");
+    const variant = form ? "alt" : null;
+    const cells = [];
+    const introNodes = [];
+    const header = element.querySelector(".main-content .subpage-header-block, .subpage-header-block");
+    const flexAreas = header ? [] : [...element.querySelectorAll(".flexible-content-area__content")];
+    const isBlank = (n) => !n.textContent.replace(/\u00a0/g, " ").trim();
+    if (header) {
+      const t = header.querySelector(".title h1, .title h2, .title h3, h2, h3, h4");
+      if (t && t.textContent.trim()) {
+        const h = document.createElement(t.tagName.toLowerCase());
+        h.textContent = t.textContent.trim();
+        introNodes.push(h);
+      }
+      header.querySelectorAll(".description p").forEach((p) => {
+        if (isBlank(p)) return;
+        p.removeAttribute("style");
+        introNodes.push(p);
+      });
+    } else if (flexAreas.length) {
+      flexAreas.forEach((area) => {
+        const t = area.querySelector("h1, h2, h3, h4, .flexible-content-area__title");
+        if (t && !isBlank(t)) {
+          const h = document.createElement(/^H[1-6]$/.test(t.tagName) ? t.tagName.toLowerCase() : "h3");
+          h.textContent = t.textContent.replace(/\s+/g, " ").trim();
+          introNodes.push(h);
+        }
+        area.querySelectorAll(".flexible-content-area__description > p, .flexible-content-area__description > ul, .flexible-content-area__description > ol").forEach((n) => {
+          if (isBlank(n)) return;
+          n.removeAttribute("style");
+          introNodes.push(n);
+        });
+        area.querySelectorAll(".flexible-content-area__links a[href], .flexible-content-area__link a[href]").forEach((a) => {
+          if (isBlank(a)) return;
+          const p = document.createElement("p");
+          const link = document.createElement("a");
+          link.setAttribute("href", a.getAttribute("href"));
+          link.textContent = a.textContent.replace(/\s+/g, " ").trim();
+          p.appendChild(link);
+          introNodes.push(p);
+        });
+      });
+    }
+    element.querySelectorAll(".contact-form__description p").forEach((p) => {
+      if (isBlank(p) || introNodes.includes(p)) return;
+      p.removeAttribute("style");
+      introNodes.push(p);
+    });
+    if (!header && !flexAreas.length) {
+      element.querySelectorAll(".accordion-item").forEach((item) => {
+        const btn = item.querySelector(".accordion-title button, .accordion-title");
+        if (btn && btn.textContent.trim()) {
+          const h = document.createElement("h3");
+          h.textContent = btn.textContent.trim();
+          introNodes.push(h);
+        }
+        item.querySelectorAll(".accordion-description .description p").forEach((p) => {
+          if (!p.textContent.replace(/ /g, " ").trim()) return;
+          p.innerHTML = p.innerHTML.replace(/<br\s*\/?>\s*(&nbsp;| )?\s*$/i, "").trim();
+          introNodes.push(p);
+        });
+        item.querySelectorAll(".accordion-description .cta-arrow-button-wrapper a").forEach((a) => {
+          const p = document.createElement("p");
+          const link = document.createElement("a");
+          link.href = a.getAttribute("href");
+          link.textContent = a.textContent.trim();
+          p.appendChild(link);
+          introNodes.push(p);
+        });
+      });
+      const img = element.querySelector(".secondary-content .image img");
+      if (img && img.getAttribute("src")) {
+        const p = document.createElement("p");
+        p.appendChild(img);
+        introNodes.push(p);
+      }
+    }
+    const introFrag = document.createDocumentFragment();
+    if (introNodes.length) {
+      introFrag.appendChild(document.createComment(" field:text "));
+      introNodes.forEach((n) => introFrag.appendChild(n));
+    }
+    cells.push([introFrag]);
+    const submitBtn = form && form.querySelector('button[type="submit"], .mktoButton, input[type="submit"]');
+    const submitText = submitBtn ? submitBtn.textContent.trim() || submitBtn.getAttribute("value") || "" : "";
+    const submitFrag = document.createDocumentFragment();
+    if (submitText) {
+      submitFrag.appendChild(document.createComment(" field:submitLabel "));
+      submitFrag.appendChild(document.createTextNode(submitText));
+    }
+    cells.push([submitFrag]);
+    const resetBtn = form && form.querySelector('button[type="reset"], input[type="reset"]');
+    const resetText = resetBtn ? resetBtn.textContent.trim() || resetBtn.getAttribute("value") || "" : "";
+    const resetFrag = document.createDocumentFragment();
+    if (resetText) {
+      resetFrag.appendChild(document.createComment(" field:resetLabel "));
+      resetFrag.appendChild(document.createTextNode(resetText));
+    }
+    cells.push([resetFrag]);
+    const textCell = (name2, value) => {
+      const frag = document.createDocumentFragment();
+      if (value) {
+        frag.appendChild(document.createComment(` field:${name2} `));
+        frag.appendChild(document.createTextNode(value));
+      }
+      return frag;
+    };
+    if (form) {
+      const seenGroups = /* @__PURE__ */ new Set();
+      form.querySelectorAll("input, textarea, select").forEach((ctrl) => {
+        const type = (ctrl.getAttribute("type") || "").toLowerCase();
+        const name2 = ctrl.getAttribute("name") || "";
+        if (["hidden", "submit", "reset", "button", "image"].includes(type)) return;
+        if (ctrl.closest(".g-recaptcha, .grecaptcha-badge") || /recaptcha/i.test(name2)) return;
+        let kind = "text";
+        if (ctrl.tagName === "TEXTAREA") kind = "textarea";
+        else if (ctrl.tagName === "SELECT") kind = "select";
+        else if (["email", "tel", "number", "date", "radio", "checkbox"].includes(type)) kind = type;
+        if ((kind === "radio" || kind === "checkbox") && name2) {
+          if (seenGroups.has(name2)) return;
+          seenGroups.add(name2);
+        }
+        const id = ctrl.getAttribute("id");
+        const lbl = id ? form.querySelector(`label[for="${id}"]`) : null;
+        const lblText = lbl ? lbl.textContent.replace(/\*/g, "").trim() : "";
+        const label = lblText || (ctrl.getAttribute("placeholder") || "").trim() || (ctrl.getAttribute("aria-label") || "").trim() || name2;
+        if (!label) return;
+        let options = "";
+        if (kind === "select") {
+          options = [...ctrl.querySelectorAll("option")].filter((o) => o.getAttribute("value")).map((o) => o.textContent.trim()).filter(Boolean).join(", ");
+        } else if ((kind === "radio" || kind === "checkbox") && name2) {
+          options = [...form.querySelectorAll(`input[name="${name2}"]`)].map((r) => {
+            const rl = r.id ? form.querySelector(`label[for="${r.id}"]`) : null;
+            return (rl ? rl.textContent : r.getAttribute("value") || "").replace(/\*/g, "").trim();
+          }).filter(Boolean).join(", ");
+        }
+        const instr = id ? form.querySelector(`#Instruct${id}`) : null;
+        const help = instr ? instr.textContent.trim() : "";
+        cells.push([
+          textCell("label", label),
+          textCell("kind", kind),
+          textCell("options", options),
+          textCell("help", help)
+        ]);
+      });
+    }
+    const name = variant ? `contact-form (${variant})` : "contact-form";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/tabs-section.js
+  function slugify(text) {
+    return (text || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function pageSlug(document) {
+    const candidates = [
+      document.querySelector('meta[property="og:url"]'),
+      document.querySelector('link[rel="canonical"]')
+    ].map((el) => el && (el.getAttribute("content") || el.getAttribute("href")));
+    try {
+      if (document.URL && /^https?:/.test(document.URL)) candidates.push(document.URL);
+    } catch (e) {
+    }
+    for (const c of candidates) {
+      if (!c) continue;
+      try {
+        const { pathname } = new URL(c, "https://www.jackson.com/");
+        const p = pathname.replace(/\.html?$/, "").replace(/^\/+|\/+$/g, "");
+        if (p) return p.split("/").map(slugify).filter(Boolean).join("/");
+      } catch (e) {
+      }
+    }
+    return "";
+  }
+  function parse4(element, { document, params }) {
+    const fragments = params && params.fragments || null;
+    const v1 = element.matches(".tab-container.v1") ? element : element.querySelector(".tab-container.v1");
+    const root = v1 || element.querySelector(".tab.v4") || element;
+    let tabs = Array.from(root.querySelectorAll('.tab-container ul[role="tablist"] > li[role="tab"]'));
+    let panels = Array.from(root.querySelectorAll('.tab-content-wrappper > .tab-content[role="tabpanel"]'));
+    const before = [];
+    if (v1 && !panels.length) {
+      const v1Tabs = Array.from(root.querySelectorAll(".tab-container__tabs ul > li"));
+      if (v1Tabs.length) tabs = v1Tabs;
+      panels = Array.from(root.querySelectorAll(".tab-container__contents > .tab-container__tab-content"));
+      const intro = root.querySelector(".tab-container__text");
+      if (intro && intro.textContent.trim()) {
+        intro.querySelectorAll("h1, h2, h3, h4, h5, h6, p, ul, ol").forEach((n) => {
+          if (n.parentElement.closest("p, ul, ol, h1, h2, h3, h4, h5, h6")) return;
+          if (n.textContent.trim()) before.push(n);
+        });
+      }
+    }
+    const base = pageSlug(document) || slugify(tabs[0] && tabs[0].id || "tabs");
+    const used = /* @__PURE__ */ new Set();
+    const cells = [];
+    tabs.forEach((tab, i) => {
+      const controls = tab.getAttribute("aria-controls");
+      const panel = panels.find((p) => controls && p.id === controls) || panels[i];
+      const labelSrc = tab.cloneNode(true);
+      labelSrc.querySelectorAll(".hidden").forEach((n) => n.remove());
+      const label = labelSrc.textContent.replace(/\s+/g, " ").trim() || `Tab ${i + 1}`;
+      const titleFrag = document.createDocumentFragment();
+      titleFrag.appendChild(document.createComment(" field:title "));
+      titleFrag.appendChild(document.createTextNode(label));
+      const contentFrag = document.createDocumentFragment();
+      if (panel) {
+        let tabSlug = slugify(label) || slugify(tab.id) || `tab-${i + 1}`;
+        while (used.has(tabSlug)) tabSlug = `${tabSlug}-${i + 1}`;
+        used.add(tabSlug);
+        const path = `/fragments/${base}/${tabSlug}`;
+        const container = document.createElement("div");
+        container.append(...panel.childNodes);
+        if (fragments) {
+          fragments.push({ element: container, path });
+          const link = document.createElement("a");
+          link.setAttribute("href", path);
+          link.textContent = path;
+          contentFrag.appendChild(document.createComment(" field:content_richtext "));
+          contentFrag.appendChild(link);
+        } else {
+          contentFrag.appendChild(document.createComment(" field:content_richtext "));
+          contentFrag.appendChild(container);
+        }
+      }
+      cells.push([titleFrag, contentFrag]);
+    });
+    const block = WebImporter.Blocks.createBlock(document, { name: "tabs-section", cells });
+    const target = v1 && v1 !== element && element.contains(v1) ? v1 : element;
+    target.replaceWith(...before, block);
+  }
+
+  // tools/importer/parsers/cards-product.js
+  function parse5(element, { document }) {
+    const isEmpty = (el) => !el || !el.textContent.replace(/ /g, " ").trim() && !el.querySelector("img, picture");
+    const text = (el) => el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+    const linkPara = (href, label) => {
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+      a.setAttribute("href", href);
+      a.textContent = label;
+      p.appendChild(a);
+      return p;
+    };
+    const heading = (label, href, tag = "h3") => {
+      const h = document.createElement(tag);
+      if (href) {
+        const a = document.createElement("a");
+        a.setAttribute("href", href);
+        a.textContent = label;
+        h.appendChild(a);
+      } else {
+        h.textContent = label;
+      }
+      return h;
+    };
+    const richHeading = (src, href, tag = "h3") => {
+      const h = heading(text(src), href, tag);
+      if (src && src.querySelector("sup")) {
+        const target = h.querySelector("a") || h;
+        target.innerHTML = src.innerHTML.replace(/\s+/g, " ").trim();
+        target.querySelectorAll(":not(sup, b, strong, i, em, br)").forEach((n) => n.replaceWith(...n.childNodes));
+      }
+      return h;
+    };
+    const description = (desc, out) => {
+      if (!desc) return;
+      const clone = desc.cloneNode(true);
+      clone.querySelectorAll(".action, a.product-line-card__action").forEach((n) => n.remove());
+      const blocks = [...clone.children].filter((c) => /^(P|UL|OL|H[1-6]|TABLE|BLOCKQUOTE)$/.test(c.tagName));
+      if (blocks.length) {
+        blocks.forEach((c) => {
+          if (!isEmpty(c)) out.push(c);
+        });
+      } else if (!isEmpty(clone)) {
+        const p = document.createElement("p");
+        p.innerHTML = clone.innerHTML.trim();
+        out.push(p);
+      }
+    };
+    const cardSelector = ".logo-card, .cta-list, .promo-card, .product-line-card, .cta-product-card, .be-list-item, .icon-card, .product-card, .feature-card";
+    const cards = [...element.querySelectorAll(cardSelector)].filter((c) => !c.parentElement.closest(cardSelector));
+    let variant = null;
+    if (element.querySelector(".logo-card")) variant = "alt";
+    else if (element.querySelector(".promo-card")) variant = "magenta";
+    else if (element.querySelector(".cta-list .list-header.vertical-line")) variant = "alt";
+    else if (element.querySelector(".cta-product-card")) variant = "link-columns";
+    else if (element.querySelector(".be-list-item")) variant = "related";
+    else if (element.querySelector('.icon-card [class*="color-grad"]')) variant = "gradient";
+    else if (element.matches(".carousel-card-container__cards") && element.querySelector(".feature-card")) variant = "grey";
+    const cells = [];
+    cards.forEach((card) => {
+      if (isEmpty(card)) return;
+      if (card.matches(".hidden") || card.querySelector(":scope > .content-area > .hidden, :scope > .hidden")) return;
+      let img = null;
+      const textNodes = [];
+      if (card.matches(".logo-card")) {
+        img = card.querySelector(".logo-image img, img");
+        const title = card.querySelector(".title");
+        if (title && text(title)) textNodes.push(heading(text(title)));
+      } else if (card.matches(".cta-list")) {
+        const h = card.querySelector("h1.cta-list__header, h2.cta-list__header, h3.cta-list__header, h4.cta-list__header, h5.cta-list__header, h6.cta-list__header, .cta-list__header h1, .cta-list__header h2, .cta-list__header h3, .cta-list__header h4, .cta-list__header h5, .cta-list__header h6");
+        if (h && text(h)) {
+          const hh = document.createElement("h3");
+          hh.innerHTML = (h.querySelector("span > div") || h.querySelector("span") || h).innerHTML.trim();
+          textNodes.push(hh);
+        }
+        description(card.querySelector(".cta-list__description"), textNodes);
+        card.querySelectorAll(".cta-list__links a[href]").forEach((a) => textNodes.push(linkPara(a.getAttribute("href"), text(a))));
+      } else if (card.matches(".icon-card")) {
+        const link = card.querySelector("a.icon-card__link[href]");
+        const title = card.querySelector(".icon-card__title");
+        if (text(title)) textNodes.push(richHeading(title.querySelector("p") || title, link ? link.getAttribute("href") : null));
+        description(card.querySelector(".icon-card__description"), textNodes);
+      } else if (card.matches(".product-card")) {
+        img = card.querySelector(".product-card__image img");
+        const line = card.querySelector(".product-card__product-line");
+        if (text(line)) {
+          const p = document.createElement("p");
+          p.textContent = text(line);
+          textNodes.push(p);
+        }
+        const name2 = card.querySelector(".product-card__product-name");
+        if (text(name2)) textNodes.push(richHeading(name2));
+        description(card.querySelector(".product-card__product-description"), textNodes);
+        card.querySelectorAll(".product-card__cta-section a[href]").forEach((a) => {
+          if (text(a)) textNodes.push(linkPara(a.getAttribute("href"), text(a)));
+        });
+      } else if (card.matches(".feature-card")) {
+        img = card.querySelector(".feature-card__image img");
+        const title = card.querySelector(".feature-card__title");
+        if (text(title)) textNodes.push(richHeading(title));
+        description(card.querySelector(".feature-card__description"), textNodes);
+        card.querySelectorAll(".feature-card__links a[href]").forEach((a) => {
+          if (text(a)) textNodes.push(linkPara(a.getAttribute("href"), text(a)));
+        });
+      } else if (card.matches(".be-list-item")) {
+        const a = card.querySelector("a.be-related-link[href], a[href]");
+        if (a && text(a)) textNodes.push(heading(text(a), a.getAttribute("href")));
+        const desc = card.querySelector(".be-related-meta-desc");
+        if (desc && text(desc)) {
+          const p = document.createElement("p");
+          p.textContent = text(desc);
+          textNodes.push(p);
+        }
+      } else if (card.matches(".cta-product-card")) {
+        const title = card.querySelector(".card-content .title, .title");
+        if (text(title)) {
+          const h = heading(text(title));
+          if (title.querySelector("sup")) {
+            h.innerHTML = (title.querySelector("h1, h2, h3, h4, h5, h6") || title).innerHTML.replace(/\s+/g, " ").trim();
+            h.querySelectorAll(":not(sup, b, strong, i, em, br)").forEach((n) => n.replaceWith(...n.childNodes));
+          }
+          textNodes.push(h);
+        }
+        description(card.querySelector(".card-content .description"), textNodes);
+        const groups = [...card.querySelectorAll(".small-links")];
+        (groups.length ? groups : [card]).forEach((group) => {
+          const links = [...group.querySelectorAll("a[href]")].filter((a) => text(a));
+          if (!links.length) return;
+          const ul = document.createElement("ul");
+          links.forEach((a) => {
+            const li = document.createElement("li");
+            const na = document.createElement("a");
+            na.setAttribute("href", a.getAttribute("href"));
+            na.textContent = text(a);
+            li.appendChild(na);
+            ul.appendChild(li);
+          });
+          textNodes.push(ul);
+        });
+      } else if (card.matches(".promo-card")) {
+        img = card.querySelector(".promo-image img");
+        const title = card.querySelector(".card-content .title");
+        if (text(title)) textNodes.push(heading(text(title)));
+        description(card.querySelector(".card-content .description"), textNodes);
+        card.querySelectorAll(".card-content .action a[href]").forEach((a) => textNodes.push(linkPara(a.getAttribute("href"), text(a))));
+      } else {
+        img = card.querySelector("img");
+        const overlay = card.querySelector("a.product-line-card__cta");
+        const title = card.querySelector(".product-line-card__title");
+        if (text(title)) textNodes.push(heading(text(title), overlay ? overlay.getAttribute("href") : null));
+        description(card.querySelector(".product-line-card__description"), textNodes);
+        card.querySelectorAll("a.product-line-card__action[href]").forEach((a) => textNodes.push(linkPara(a.getAttribute("href"), text(a))));
+      }
+      const imageCell = document.createDocumentFragment();
+      if (img && img.getAttribute("src")) {
+        imageCell.appendChild(document.createComment(" field:image "));
+        imageCell.appendChild(img);
+      }
+      const textCell = document.createDocumentFragment();
+      if (textNodes.length) {
+        textCell.appendChild(document.createComment(" field:text "));
+        textNodes.forEach((n) => textCell.appendChild(n));
+      }
+      if (!imageCell.childNodes.length && !textCell.childNodes.length) return;
+      cells.push([imageCell, textCell]);
+    });
+    if (!cells.length) return;
+    const name = variant ? `cards-product (${variant})` : "cards-product";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/contact-us.js
+  function parse6(element, { document }) {
+    const clean = (s) => (s || "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
+    const isHidden = (el) => !!(el && el.closest && el.closest(".hidden"));
+    const inlineHtml = (el) => {
+      const c = el.cloneNode(true);
+      c.querySelectorAll("*").forEach((n) => {
+        [...n.attributes].forEach((attr) => {
+          if (!["href"].includes(attr.name)) n.removeAttribute(attr.name);
+        });
+      });
+      c.querySelectorAll("p").forEach((p) => {
+        p.replaceWith(...p.childNodes);
+      });
+      return c.innerHTML.replace(/&nbsp;/g, " ").replace(/(<br>\s*)+$/i, "").trim();
+    };
+    const withHint = (name2, nodes) => {
+      const frag = document.createDocumentFragment();
+      const list = nodes.filter(Boolean);
+      if (list.length) {
+        frag.appendChild(document.createComment(` field:${name2} `));
+        list.forEach((n) => frag.appendChild(n));
+      }
+      return frag;
+    };
+    const textCell = (name2, value) => value ? withHint(name2, [document.createTextNode(value)]) : document.createDocumentFragment();
+    const cells = [];
+    const fieldRows = [];
+    const introNodes = [];
+    const detailNodes = [];
+    let submitLabel = "";
+    let variant = null;
+    const radioGroup = element.matches('[role="radiogroup"]') ? element : element.querySelector('[role="radiogroup"]');
+    const formRoot = element.querySelector(".contact-form");
+    if (radioGroup && !formRoot) {
+      const labelledBy = radioGroup.getAttribute("aria-labelledby") || "";
+      const parent = element.parentElement;
+      const index = parent && parent.classList.contains("contact-reason") ? [...parent.children].indexOf(element) : parseInt((labelledBy.match(/(\d+)$/) || [])[1] || "0", 10);
+      variant = index === 0 ? "dark-red" : "dark";
+      const heading = radioGroup.querySelector(".row-heading");
+      const options = [...radioGroup.querySelectorAll('input[type="radio"]')].map((input) => clean((input.closest("label") || input).textContent) || input.value).filter(Boolean);
+      fieldRows.push([clean(heading && heading.textContent), "radio", options.join(", "), ""]);
+    }
+    if (formRoot) {
+      const h = formRoot.querySelector("h1, h2, h3");
+      if (h && clean(h.textContent)) {
+        const nh = document.createElement(h.tagName.toLowerCase());
+        nh.innerHTML = inlineHtml(h);
+        introNodes.push(nh);
+      }
+      formRoot.querySelectorAll(".description p, .contact-form__description p").forEach((p) => {
+        if (!clean(p.textContent)) return;
+        const np = document.createElement("p");
+        np.innerHTML = inlineHtml(p);
+        introNodes.push(np);
+      });
+      formRoot.querySelectorAll("form .field").forEach((field) => {
+        if (isHidden(field)) return;
+        const control = field.querySelector('input:not([type="hidden"]), select, textarea');
+        if (!control || field.querySelector("#recaptcha, iframe")) return;
+        const labelEl = field.querySelector("label");
+        const label = clean(labelEl && labelEl.textContent);
+        if (!label) return;
+        let kind = "text";
+        let options = "";
+        if (control.tagName === "SELECT") {
+          kind = "select";
+          options = [...control.querySelectorAll("option")].map((o) => clean(o.textContent)).filter(Boolean).join(", ");
+        } else if (control.tagName === "TEXTAREA") {
+          kind = "textarea";
+        } else {
+          const t = (control.getAttribute("type") || "text").toLowerCase();
+          kind = ["text", "email", "tel", "number", "date", "radio", "checkbox"].includes(t) ? t : "text";
+        }
+        const helpEl = field.querySelector(".cmp-form-text__help-block, .help-block");
+        const help = helpEl ? clean(helpEl.innerHTML.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")) : "";
+        fieldRows.push([label, kind, options, help]);
+      });
+      const submit = formRoot.querySelector('button[type="submit" i], .send button, input[type="submit"]');
+      submitLabel = submit ? clean(submit.textContent || submit.getAttribute("value")) : "";
+    }
+    element.querySelectorAll(".contact-details .contact-detail").forEach((section) => {
+      if (section.classList.contains("hidden")) return;
+      const h3 = section.querySelector("header h3");
+      if (h3 && clean(h3.textContent)) {
+        const nh = document.createElement("h3");
+        nh.textContent = clean(h3.textContent);
+        detailNodes.push(nh);
+      }
+      const parsys = section.querySelector(".parsys") || section;
+      [...parsys.children].forEach((child) => {
+        if (child.classList.contains("header")) {
+          const t = child.querySelector(".title h1, .title h2, .title h3, .title h4, .title h5, .title");
+          if (t && clean(t.textContent)) {
+            const nh = document.createElement("h4");
+            nh.textContent = clean(t.textContent);
+            detailNodes.push(nh);
+          }
+        } else if (child.classList.contains("table")) {
+          child.querySelectorAll("tr").forEach((tr) => {
+            const tds = [...tr.querySelectorAll("td")].filter((td) => clean(td.textContent));
+            if (!tds.length) return;
+            const first = tds[0];
+            const firstIsLabel = tds.length > 1 && first.children.length === 1 && first.firstElementChild.tagName === "B" && clean(first.textContent) === clean(first.firstElementChild.textContent);
+            if (firstIsLabel) {
+              const p = document.createElement("p");
+              p.innerHTML = `${inlineHtml(first)}<br>${tds.slice(1).map(inlineHtml).join("<br>")}`;
+              detailNodes.push(p);
+            } else {
+              tds.forEach((td) => {
+                const p = document.createElement("p");
+                p.innerHTML = inlineHtml(td);
+                detailNodes.push(p);
+              });
+            }
+          });
+        } else if (clean(child.textContent)) {
+          child.querySelectorAll("p").forEach((p) => {
+            if (!clean(p.textContent)) return;
+            const np = document.createElement("p");
+            np.innerHTML = inlineHtml(p);
+            detailNodes.push(np);
+          });
+        }
+      });
+    });
+    cells.push([withHint("text", introNodes)]);
+    cells.push([withHint("details", detailNodes)]);
+    cells.push([textCell("submitLabel", submitLabel)]);
+    fieldRows.forEach(([label, kind, options, help]) => {
+      cells.push([
+        textCell("label", label),
+        textCell("kind", kind),
+        textCell("options", options),
+        textCell("help", help)
+      ]);
+    });
+    const name = variant ? `contact-us (${variant})` : "contact-us";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/hero-banner.js
+  function parse7(element, { document }) {
+    let bgUrl = null;
+    element.querySelectorAll("style").forEach((style) => {
+      if (bgUrl) return;
+      const m = style.textContent.match(/url\(\s*["']?([^"')]+)["']?\s*\)/);
+      if (m) bgUrl = m[1];
+    });
+    if (!bgUrl) {
+      const styled = element.querySelector('[style*="url("]');
+      if (styled) {
+        const m = styled.getAttribute("style").match(/url\(\s*["']?([^"')]+)["']?\s*\)/);
+        if (m) bgUrl = m[1];
+      }
+    }
+    const heroImg = element.querySelector(".image-herospace__image img, .home-page-hero__image img, .product-header__image img");
+    if (!bgUrl && heroImg && heroImg.getAttribute("src")) bgUrl = heroImg.getAttribute("src");
+    let variant = bgUrl ? "background-image" : "centered";
+    if (element.matches(".product-header") || element.querySelector(".product-header__block")) variant = "background-image-inset-panel";
+    else if (element.matches(".flexible-content-area") || element.querySelector(":scope > .flexible-content-area__wrapper")) variant = "gradient";
+    const content = element.querySelector(".spotlight-wrapper, .cta-icon-card-block .card-content, .card-content, .image-herospace__content") || element;
+    const titleEl = content.querySelector(".title h1, .title h2, .title h3, .title h4, h1, h2, h3, h4");
+    const ctas = [...content.querySelectorAll(".action a, .cta-arrow-button-wrapper a, a.primary-cta-button, .image-herospace__cta a, .product-header__link a")].filter((a, i, arr) => arr.indexOf(a) === i && a.textContent.trim());
+    const paras = [...content.querySelectorAll(".header > p, .description p, .description, .image-herospace__description p, .image-herospace__description, .home-page-hero__description p, .product-header__description p, .flexible-content-area__description p")].filter((p) => p.tagName === "P" || !p.querySelector("p")).filter((p) => p.textContent.replace(/ /g, " ").trim()).filter((p) => !ctas.some((a) => p.contains(a)));
+    const cells = [];
+    const imageFrag = document.createDocumentFragment();
+    if (bgUrl) {
+      const img = document.createElement("img");
+      img.src = bgUrl;
+      img.alt = heroImg && heroImg.getAttribute("alt") || "";
+      imageFrag.appendChild(document.createComment(" field:image "));
+      imageFrag.appendChild(img);
+    }
+    cells.push([imageFrag]);
+    const textFrag = document.createDocumentFragment();
+    const nodes = [];
+    if (titleEl && titleEl.textContent.trim()) {
+      const h = document.createElement(titleEl.tagName.toLowerCase());
+      h.textContent = titleEl.textContent.trim();
+      nodes.push(h);
+    }
+    paras.forEach((p) => {
+      const np = document.createElement("p");
+      np.innerHTML = p.innerHTML.replace(/<br\s*\/?>\s*(&nbsp;| )?\s*$/i, "").trim();
+      np.querySelectorAll("span").forEach((s) => s.replaceWith(...s.childNodes));
+      nodes.push(np);
+    });
+    ctas.forEach((a) => {
+      const p = document.createElement("p");
+      const link = document.createElement("a");
+      link.href = a.getAttribute("href");
+      link.textContent = a.textContent.trim();
+      p.appendChild(link);
+      nodes.push(p);
+    });
+    if (nodes.length) {
+      textFrag.appendChild(document.createComment(" field:text "));
+      nodes.forEach((n) => textFrag.appendChild(n));
+    }
+    cells.push([textFrag]);
+    const block = WebImporter.Blocks.createBlock(document, { name: `hero-banner (${variant})`, cells });
+    element.replaceWith(block);
+  }
+
+  // tools/importer/parsers/table-comparison.js
+  var MAX_COLS = 12;
+  function isEmptyCell(cell) {
+    if (!cell) return true;
+    const text = cell.textContent.replace(/\u00a0/g, " ").trim();
+    return !text && !cell.querySelector("img, picture, a[href]");
+  }
+  function hasHeaderRow(rows) {
+    const first = rows.find((tr) => tr.textContent.replace(/\u00a0/g, " ").trim());
+    if (!first) return true;
+    if (first.closest("thead") || first.querySelector("th")) return true;
+    const cells = [...first.children].filter((c) => c.textContent.replace(/\u00a0/g, " ").trim());
+    const norm = (s) => s.replace(/\s+/g, " ").trim();
+    return cells.length > 0 && cells.every((c) => {
+      const bold = [...c.querySelectorAll("b, strong")].map((b) => b.textContent).join(" ");
+      return norm(bold) === norm(c.textContent);
+    });
+  }
+  function parse8(element, { document }) {
+    const table = element.querySelector("table");
+    const cells = [];
+    const keyValue = table ? !hasHeaderRow(Array.from(table.rows)) : false;
+    if (table) {
+      const srcRows = Array.from(table.rows);
+      const grid = [];
+      const pending = {};
+      srcRows.forEach((tr) => {
+        const row = [];
+        let col = 0;
+        const placeSpans = () => {
+          while (pending[col] > 0) {
+            row[col] = null;
+            pending[col] -= 1;
+            col += 1;
+          }
+        };
+        Array.from(tr.cells).forEach((td) => {
+          placeSpans();
+          row[col] = td;
+          const rs = parseInt(td.getAttribute("rowspan") || "1", 10) || 1;
+          const cs = parseInt(td.getAttribute("colspan") || "1", 10) || 1;
+          if (rs > 1) pending[col] = rs - 1;
+          col += 1;
+          for (let k = 1; k < cs; k += 1) {
+            row[col] = null;
+            if (rs > 1) pending[col] = rs - 1;
+            col += 1;
+          }
+        });
+        placeSpans();
+        grid.push(row);
+      });
+      table.querySelectorAll("img").forEach((img) => {
+        if (/sprite|ui-icons|javax\.faces\.resource/i.test(img.getAttribute("src") || "")) img.remove();
+      });
+      [...table.querySelectorAll("[class]")].filter((el) => /icon|sprite/i.test(el.getAttribute("class"))).forEach((el) => {
+        if (!el.textContent.replace(/\u00a0/g, " ").trim() && !el.querySelector('img[src]:not([src*="sprite"])')) el.remove();
+      });
+      table.querySelectorAll("a").forEach((a) => {
+        if (!a.textContent.replace(/\u00a0/g, " ").trim() && !a.querySelector("img")) a.remove();
+      });
+      const bodyRows = grid.filter((r, i) => i > 0 || !hasHeaderRow(srcRows));
+      const fullWidth = Math.max(1, ...grid.map((r) => r.length));
+      const dropCols = /* @__PURE__ */ new Set();
+      if (bodyRows.length > 1) {
+        for (let c = 0; c < fullWidth; c += 1) {
+          const owners = bodyRows.map((r) => r[c]);
+          if (owners.every((td) => td !== null && isEmptyCell(td))) dropCols.add(c);
+        }
+      }
+      if (dropCols.size && dropCols.size < fullWidth) {
+        grid.forEach((row, ri) => {
+          grid[ri] = row.filter((_, c) => !dropCols.has(c));
+        });
+      }
+      const width = Math.min(MAX_COLS, Math.max(1, ...grid.map((r) => r.length)));
+      grid.forEach((row) => {
+        if (row.every((c) => isEmptyCell(c))) return;
+        const out = [];
+        for (let c = 0; c < width; c += 1) {
+          const td = row[c];
+          const frag = document.createDocumentFragment();
+          if (td && !isEmptyCell(td)) {
+            frag.appendChild(document.createComment(` field:column${c + 1}text `));
+            td.querySelectorAll("p").forEach((p) => {
+              if (!p.textContent.replace(/\u00a0/g, " ").trim() && !p.querySelector("img, a")) p.remove();
+            });
+            const wrap = document.createElement("div");
+            wrap.append(...td.childNodes);
+            const trimEdge = (pick) => {
+              let n = pick();
+              while (n && (n.nodeType === 3 && !n.textContent.replace(/\u00a0/g, " ").trim() || n.nodeType === 1 && n.tagName === "BR")) {
+                n.remove();
+                n = pick();
+              }
+            };
+            trimEdge(() => wrap.firstChild);
+            trimEdge(() => wrap.lastChild);
+            if (td.tagName === "TH" && !wrap.querySelector("b, strong, h1, h2, h3, h4, h5, h6")) {
+              const strong = document.createElement("strong");
+              strong.append(...wrap.childNodes);
+              wrap.append(strong);
+            }
+            frag.append(...wrap.childNodes);
+          }
+          out.push(frag);
+        }
+        cells.push(out);
+      });
+    }
+    const name = keyValue ? "table-comparison (dark)" : "table-comparison";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
+    let target = element;
+    if (table && table !== element) {
+      const rest = element.cloneNode(true);
+      const own = rest.querySelector("table");
+      if (own) own.remove();
+      if (rest.textContent.replace(/\u00a0/g, " ").trim() || rest.querySelector("img, picture, video, iframe")) {
+        target = table;
+        let node = table;
+        while (node.parentElement && node.parentElement !== element && node.parentElement.children.length === 1) node = node.parentElement;
+        target = node;
+      }
+    }
+    target.replaceWith(block);
+  }
+
+  // tools/importer/transformers/jackson-cleanup.js
+  var CLEANUP_RULES = [
+    {
+      rule: '[id*="onetrust"]',
+      listedOn: ["/annuities.html", "/annuities/benefits-of-annuities.html", "/annuities/benefits-of-annuities/growth-potential.html", "/annuities/benefits-of-annuities/income-protection.html", "/annuities/benefits-of-annuities/legacy-benefits.html", "/annuities/benefits-of-annuities/tax-deferral.html", "/annuities/fixed-annuities.html", "/annuities/fixed-index-annuities.html", "/annuities/variable-annuities.html", "/annuities/variable-annuities/investment-options.html", "/cyber-security.html", "/financial-professional/annuity-products.html", "/financial-professional/annuity-products/product-match-pro.html", "/financial-professional/get-appointed.html", "/financial-professional/resources.html", "/financial-professional/why-jackson.html", "/financial-professionals.html", "/financial-professionals/client-conversation-resources.html", "/financial-professionals/insurance-professionals.html", "/financial-professionals/tools/tax-deferral-calculator.html", "/ria-and-wealth-managers.html", "/ria-and-wealth-managers/fee-based-annuity-solutions.html", "/ria-and-wealth-managers/integration-with-your-practice.html", "/ria-and-wealth-managers/making-it-easier-to-do-business.html", "/ria-and-wealth-managers/planning-tools-for-your-journey.html", "/supplier-management.html", "/the-jackson-difference.html", "/the-jackson-difference/careers.html", "/the-jackson-difference/corporate-responsibility.html", "/the-jackson-difference/supporting-our-community.html", "/the-jackson-difference/supporting-our-community/grant-application.html", "/the-jackson-difference/who-we-are.html", "/the-jackson-difference/who-we-are/jnam.html", "/the-jackson-difference/who-we-are/jnam/investment-due-diligence.html", "/the-jackson-difference/who-we-are/leaders.html", "/the-jackson-difference/who-we-are/news.html", "/your-financial-future.html", "/your-financial-future/calculators-and-tools.html", "/your-financial-future/educational-resources.html", "/your-financial-future/how-to-plan-for-retirement.html", "/your-financial-future/retirement-statistics.html", "/annuities/registered-index-linked-annuities.html", "/financial-professionals/tools.html", "/supplier-management/supplier-registration.html", "/supplier-management/supplier-update-profile.html", "/the-jackson-difference/environmental-social-governance.html", "/the-jackson-difference/financial-strength.html", "/the-jackson-difference/inclusion-and-engagement.html", "/your-financial-future/how-to-plan-for-retirement/create-income-for-life.html", "/your-financial-future/how-to-plan-for-retirement/grow-your-retirement-assets.html", "/your-financial-future/how-to-plan-for-retirement/manage-market-volatility.html", "/your-financial-future/how-to-plan-for-retirement/principal-protection.html", "/your-financial-future/your-journey-to-financial-freedom.html", "/financial-professionals/get-appointed.html"]
+    },
+    {
+      rule: '[class*="cookie-consent"]',
+      listedOn: ["/annuities/benefits-of-annuities.html", "/annuities/benefits-of-annuities/growth-potential.html", "/annuities/benefits-of-annuities/income-protection.html", "/annuities/benefits-of-annuities/legacy-benefits.html", "/annuities/benefits-of-annuities/tax-deferral.html", "/annuities/fixed-annuities.html", "/annuities/fixed-index-annuities.html", "/annuities/variable-annuities.html", "/cyber-security.html", "/financial-professional/annuity-products.html", "/financial-professional/resources.html", "/financial-professionals.html", "/financial-professionals/client-conversation-resources.html", "/financial-professionals/tools/tax-deferral-calculator.html", "/ria-and-wealth-managers/fee-based-annuity-solutions.html", "/ria-and-wealth-managers/making-it-easier-to-do-business.html", "/your-financial-future/educational-resources.html", "/annuities/registered-index-linked-annuities.html", "/your-financial-future/how-to-plan-for-retirement/create-income-for-life.html", "/your-financial-future/how-to-plan-for-retirement/grow-your-retirement-assets.html", "/your-financial-future/how-to-plan-for-retirement/manage-market-volatility.html", "/your-financial-future/how-to-plan-for-retirement/principal-protection.html"]
+    },
+    {
+      rule: '[id*="truste"]',
+      listedOn: ["/financial-professionals/client-conversation-resources.html"]
+    }
+  ];
+  var CONTENT_ROOT_SELECTOR = [
+    "div.root.responsivegrid > div.aem-Grid > div.body-content",
+    "div.root.responsivegrid > div.aem-Grid > div.full-width-container",
+    "div.root.responsivegrid > div.aem-Grid > div.content-wrapper"
+  ].join(", ");
+  var CHROME_SELECTORS = [
+    // header / masthead (v1 and v2), site selector bar, primary and secondary navigation
+    "div.masthead",
+    "div.site-selector-bar",
+    "div.fragment-navigation",
+    // breadcrumbs
+    "div.breadcrumb",
+    "nav.cmp-breadcrumb",
+    // footer (v1 and v2)
+    "div.global-footer",
+    "footer.global-footer-wrapper",
+    // profile view toggle, session timeout dialogs, page mask, site search config
+    "div.toggle-container",
+    "div.session-timeout-panel",
+    "div.session-timeout-dialog__block",
+    "#background-mask",
+    "#cludoSearchProperties",
+    // consent, feedback and marketing widgets
+    '[id*="onetrust"]',
+    '[class*="cookie-consent"]',
+    "#QSIFeedbackButton-target-container",
+    '[id^="QSIFeedback"]',
+    '[id^="ZN_"]',
+    '[id^="batBeacon"]',
+    "#mktoStyleLoaded",
+    "form.mktoForm",
+    "#MktoForms2XDIframe",
+    // skip links
+    "a.skip-link",
+    "a.skip-to-content",
+    // non-authorable elements
+    "script",
+    "style",
+    "noscript",
+    "link",
+    "meta"
+  ];
+  var TRACKING_ATTRIBUTES = /^(on[a-z]+|data-(analytics|track|gtm|tealium|adobe|dtm)[a-z-]*)$/i;
+  function pageKey(u) {
+    try {
+      const { origin, pathname } = new URL(u);
+      return `${origin}${pathname.replace(/\/$/, "")}`;
+    } catch (e) {
+      return u;
+    }
+  }
+  function pagePath(u) {
+    try {
+      return new URL(u).pathname.replace(/\/$/, "");
+    } catch (e) {
+      return u;
+    }
+  }
+  function currentUrl(document, payload) {
+    return payload && payload.params && payload.params.originalURL || payload && payload.url || document && (document.baseURI || document.location && document.location.href) || "";
+  }
+  function safeQueryAll(root, selector) {
+    try {
+      return Array.from(root.querySelectorAll(selector));
+    } catch (e) {
+      return [];
+    }
+  }
+  function contentRoots(document) {
+    return safeQueryAll(document, CONTENT_ROOT_SELECTOR).filter((el) => !el.querySelector("div.masthead, footer, div.global-footer"));
+  }
+  function inContent(el, roots) {
+    return roots.some((root) => root === el || root.contains(el) || el.contains(root));
+  }
+  function isConsentFalsePositive(el, roots) {
+    const id = el.id || "";
+    if (!/truste/i.test(id)) return false;
+    if (/(^|[-_])truste($|[-_])|trustarc/i.test(id)) return false;
+    return inContent(el, roots);
+  }
+  function replayPageCleanup(document, payload) {
+    const template = payload && payload.template;
+    const pageCleanup = template && template.pageCleanup;
+    if (!pageCleanup) return;
+    const key = pageKey(currentUrl(document, payload));
+    const entry = Object.entries(pageCleanup).find(([u]) => pageKey(u) === key);
+    if (!entry) return;
+    const roots = contentRoots(document);
+    entry[1].forEach((selector) => {
+      const matches = safeQueryAll(document, selector);
+      if (matches.length !== 1) return;
+      const [el] = matches;
+      if (isConsentFalsePositive(el, roots)) return;
+      el.remove();
+    });
+  }
+  function applyCleanupRules(document, payload) {
+    const path = pagePath(currentUrl(document, payload));
+    const roots = contentRoots(document);
+    CLEANUP_RULES.forEach(({ rule, listedOn }) => {
+      if (listedOn.some((p) => p.replace(/\/$/, "") === path)) return;
+      safeQueryAll(document, rule).forEach((el) => {
+        if (!el.isConnected) return;
+        if (inContent(el, roots)) return;
+        if (el === document.body || el === document.documentElement || el.contains(document.body)) return;
+        el.remove();
+      });
+    });
+  }
+  function hasAuthorableContent(el) {
+    return Boolean(el.textContent.trim() || el.querySelector("img, picture, video, iframe, table"));
+  }
+  function removeChrome(element, document) {
+    const roots = contentRoots(document);
+    safeQueryAll(element, "div.root.responsivegrid > div.aem-Grid > div").forEach((col) => {
+      if (roots.includes(col)) return;
+      if (col.querySelector("div.masthead, footer, div.global-footer, div.toggle-container") || col.matches("div.toggle-container")) {
+        col.remove();
+      }
+    });
+    safeQueryAll(element, "div.root.responsivegrid > div.aem-Grid > div").forEach((col) => {
+      if (!hasAuthorableContent(col)) col.remove();
+    });
+    CHROME_SELECTORS.forEach((selector) => {
+      safeQueryAll(element, selector).forEach((el) => {
+        if (el.isConnected) el.remove();
+      });
+    });
+    const remainingRoots = contentRoots(document);
+    safeQueryAll(element, "header, footer, nav, aside, iframe").forEach((el) => {
+      if (!el.isConnected) return;
+      if (remainingRoots.length && inContent(el, remainingRoots)) return;
+      el.remove();
+    });
+    Array.from(element.children).forEach((child) => {
+      if (child.tagName === "HR" || child.tagName === "TABLE") return;
+      if (!hasAuthorableContent(child)) child.remove();
+    });
+    safeQueryAll(element, "*").forEach((el) => {
+      Array.from(el.attributes).forEach(({ name }) => {
+        if (TRACKING_ATTRIBUTES.test(name)) el.removeAttribute(name);
+      });
+    });
+  }
+  var CTA_FORMATS = [
+    ["a.primary-cta-button", ["strong"]],
+    ["a.primary-button, a.secondary-button, a.secondary-cta-button", ["em"]],
+    ["a.cta-arrow-button", ["strong", "em"]]
+  ];
+  function markCallsToAction(document) {
+    CTA_FORMATS.forEach(([selector, tags]) => {
+      safeQueryAll(document, selector).forEach((a) => {
+        if (a.closest("strong, em, b, i")) return;
+        let outer = a;
+        [...tags].reverse().forEach((tag) => {
+          const wrap = document.createElement(tag);
+          outer.replaceWith(wrap);
+          wrap.append(outer);
+          outer = wrap;
+        });
+      });
+    });
+  }
+  var SOURCE_HOST = "www.jackson.com";
+  function rewriteLinks(element) {
+    safeQueryAll(element, "a[href]").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || /^(mailto|tel|javascript):/i.test(href)) return;
+      let url;
+      try {
+        url = new URL(href, `https://${SOURCE_HOST}/`);
+      } catch (e) {
+        return;
+      }
+      if (url.hostname !== SOURCE_HOST && url.hostname !== "jackson.com") return;
+      const { pathname } = url;
+      if (/\.xhtml$/.test(pathname) || /^\/(app|login|registration|content\/dam|pdf)\//.test(pathname) || /\.(pdf|xlsx?|docx?|zip)$/i.test(pathname)) {
+        a.setAttribute("href", url.href);
+        return;
+      }
+      let path = pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+      if (path === "") path = "/";
+      a.setAttribute("href", `${path}${url.search}${url.hash}`);
+    });
+  }
+  function hasHeaderRow2(rows) {
+    const first = rows.find((tr) => tr.textContent.replace(/\u00a0/g, " ").trim());
+    if (!first) return true;
+    if (first.closest("thead") || first.querySelector("th")) return true;
+    const cells = [...first.children].filter((c) => c.textContent.replace(/\u00a0/g, " ").trim());
+    const norm = (s) => s.replace(/\s+/g, " ").trim();
+    return cells.length > 0 && cells.every((c) => {
+      const bold = [...c.querySelectorAll("b, strong")].map((b) => b.textContent).join(" ");
+      return norm(bold) === norm(c.textContent);
+    });
+  }
+  function convertSourceTables(element, document) {
+    safeQueryAll(element, "table[data-source-table]").forEach((table) => {
+      if (table.parentElement && table.parentElement.closest("table")) return;
+      const rows = [...table.querySelectorAll(":scope > thead > tr, :scope > tbody > tr, :scope > tr, :scope > tfoot > tr")];
+      const pending = {};
+      const cells = rows.map((tr) => {
+        const out = [];
+        let col = 0;
+        const fillSpans = () => {
+          while (pending[col] > 0) {
+            out.push(document.createElement("div"));
+            pending[col] -= 1;
+            col += 1;
+          }
+        };
+        [...tr.children].forEach((cell) => {
+          fillSpans();
+          const div = document.createElement("div");
+          div.append(...cell.childNodes);
+          out.push(div);
+          const rs = parseInt(cell.getAttribute("rowspan") || "1", 10) || 1;
+          const cs = parseInt(cell.getAttribute("colspan") || "1", 10) || 1;
+          if (rs > 1) pending[col] = rs - 1;
+          col += 1;
+          for (let k = 1; k < cs; k += 1) {
+            out.push(document.createElement("div"));
+            if (rs > 1) pending[col] = rs - 1;
+            col += 1;
+          }
+        });
+        fillSpans();
+        return out;
+      }).filter((row) => row.length);
+      if (!cells.length || typeof WebImporter === "undefined") {
+        table.removeAttribute("data-source-table");
+        return;
+      }
+      const name = hasHeaderRow2(rows) ? "table-comparison" : "table-comparison (dark)";
+      const block = WebImporter.Blocks.createBlock(document, { name, cells });
+      table.replaceWith(block);
+    });
+    safeQueryAll(element, "[data-source-table]").forEach((t) => t.removeAttribute("data-source-table"));
+  }
+  function transform(hookName, element, payload) {
+    const document = payload && payload.document || element.ownerDocument;
+    if (hookName === "beforeTransform") {
+      replayPageCleanup(document, payload);
+      applyCleanupRules(document, payload);
+      markCallsToAction(document);
+      safeQueryAll(document, '.rec-error-handler.hidden, .rec-error-handler[aria-hidden="true"]').forEach((el) => el.remove());
+      safeQueryAll(document, "#disclosure").forEach((el) => {
+        if (!el.closest(".root.responsivegrid")) el.remove();
+      });
+      safeQueryAll(document, 'p[class*="__title"]').forEach((p) => {
+        if (!p.textContent.trim() || p.closest("table, button, a, label")) return;
+        const h = document.createElement("h3");
+        h.className = p.className;
+        h.append(...p.childNodes);
+        p.replaceWith(h);
+      });
+      safeQueryAll(document, "table").forEach((t) => t.setAttribute("data-source-table", ""));
+    }
+    if (hookName === "afterTransform") {
+      rewriteLinks(element);
+      convertSourceTables(element, document);
+      safeQueryAll(element, "h1, h2, h3, h4, h5, h6").forEach((h) => {
+        if (h.querySelector(":scope > p")) h.replaceWith(...h.childNodes);
+      });
+      removeChrome(element, document);
+    }
+  }
+
+  // tools/importer/transformers/jackson-sections.js
+  var ROOT_COLUMN_SELECTOR = "div.root.responsivegrid > div.aem-Grid > div";
+  var CHROME_SELECTOR = "div.masthead, footer, div.global-footer, div.toggle-container, div.session-timeout-panel, div.session-timeout-dialog__block";
+  var MAX_BAND_DEPTH = 5;
+  function safeQuery(root, selector) {
+    try {
+      return root.querySelector(selector);
+    } catch (e) {
+      return null;
+    }
+  }
+  function safeQueryAll2(root, selector) {
+    try {
+      return Array.from(root.querySelectorAll(selector));
+    } catch (e) {
+      return [];
+    }
+  }
+  function hasAuthorableContent2(el) {
+    return Boolean(el.textContent.trim() || el.querySelector("img, picture, video, iframe, table"));
+  }
+  function contentWrapperOf(column) {
+    return safeQuery(column, ":scope > section > div.content-wrapper") || null;
+  }
+  function findContentRoots(document) {
+    return safeQueryAll2(document, ROOT_COLUMN_SELECTOR).map((column) => ({ column, wrapper: contentWrapperOf(column) })).filter(({ column, wrapper }) => wrapper && !column.matches(CHROME_SELECTOR) && !column.querySelector("div.masthead, div.global-footer") && hasAuthorableContent2(wrapper));
+  }
+  function toHex(n) {
+    return Math.max(0, Math.min(255, Math.round(Number(n)))).toString(16).padStart(2, "0");
+  }
+  function normalizeColor(value) {
+    if (!value) return null;
+    const v = value.trim().toLowerCase();
+    let hex = null;
+    let m = v.match(/#([0-9a-f]{3,8})\b/);
+    if (m) {
+      let h = m[1];
+      if (h.length === 3 || h.length === 4) h = h.slice(0, 3).split("").map((c) => c + c).join("");
+      if (h.length === 8 && h.slice(6) === "00") return null;
+      hex = h.slice(0, 6);
+    } else {
+      m = v.match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)/);
+      if (!m) return null;
+      if (m[4] !== void 0 && parseFloat(m[4]) === 0) return null;
+      hex = `${toHex(m[1])}${toHex(m[2])}${toHex(m[3])}`;
+    }
+    if (!hex || hex.length !== 6 || hex === "ffffff") return null;
+    return hex;
+  }
+  function inlineBackground(el) {
+    const style = el.getAttribute && el.getAttribute("style");
+    if (!style) return null;
+    const decls = {};
+    style.split(";").forEach((decl) => {
+      const i = decl.indexOf(":");
+      if (i < 0) return;
+      decls[decl.slice(0, i).trim().toLowerCase()] = decl.slice(i + 1).trim();
+    });
+    if (/^(initial|none|transparent|unset)$/i.test(decls.background || "")) return null;
+    return normalizeColor(decls["--bg-color"]) || normalizeColor(decls["background-color"]) || normalizeColor(decls.background);
+  }
+  function bandStyle(child) {
+    let node = child;
+    for (let depth = 0; node && depth <= MAX_BAND_DEPTH; depth += 1) {
+      if (!/^(DIV|SECTION)$/.test(node.tagName)) break;
+      if (node.classList && node.classList.contains("disclosure")) return "disclosure";
+      if (node.classList && node.classList.contains("article-hero")) return "article-hero";
+      const hex = inlineBackground(node);
+      if (hex) return `bg-${hex}`;
+      if (node.children.length !== 1) break;
+      [node] = node.children;
+    }
+    return null;
+  }
+  function templateStyleFor(root, resolved) {
+    const match = resolved.find(({ el }) => el === root.column || el === root.wrapper || el.parentElement === root.column && el.tagName === "SECTION");
+    return match ? match.section.style || null : null;
+  }
+  function buildRuns(document, template) {
+    const sections = template && template.sections || [];
+    const resolved = sections.map((section) => {
+      const el = (section.selector || []).map((s) => safeQuery(document, s)).find(Boolean);
+      return el ? { section, el } : null;
+    }).filter(Boolean);
+    const runs = [];
+    findContentRoots(document).forEach((root) => {
+      const rootStyle = templateStyleFor(root, resolved);
+      let current = null;
+      Array.from(root.wrapper.children).forEach((child) => {
+        if (child.tagName === "HR") return;
+        const band = bandStyle(child);
+        const style = band || rootStyle;
+        const isBand = Boolean(band);
+        if (current && current.root === root && current.isBand === isBand && current.style === style && style !== "disclosure") {
+          current.elements.push(child);
+          return;
+        }
+        current = { root, style, isBand, elements: [child] };
+        runs.push(current);
+      });
+    });
+    return runs;
+  }
+  function transform2(hookName, element, payload) {
+    const document = payload && payload.document || element.ownerDocument;
+    const template = payload && payload.template;
+    const templateSections = template && template.sections;
+    if (!template) return;
+    if (hookName === "beforeTransform") {
+      const runs = buildRuns(document, template);
+      for (let i = runs.length - 1; i >= 0; i -= 1) {
+        const run = runs[i];
+        const first = run.elements[0];
+        if (!first || !first.parentElement) continue;
+        if (i === 0 && !run.style) continue;
+        const hr = document.createElement("hr");
+        if (run.style) {
+          hr.setAttribute("data-excat-section-id", String(i));
+          hr.setAttribute("data-excat-section-style", run.style);
+        }
+        if (i === 0) hr.setAttribute("data-excat-section-first", "true");
+        first.parentElement.insertBefore(hr, first);
+      }
+    }
+    if (hookName === "afterTransform") {
+      const markers = safeQueryAll2(element, "hr[data-excat-section-id]");
+      for (let i = markers.length - 1; i >= 0; i -= 1) {
+        const hr = markers[i];
+        const style = hr.getAttribute("data-excat-section-style");
+        let next = hr.nextElementSibling;
+        while (next && next.tagName !== "HR") next = next.nextElementSibling;
+        if (style) {
+          const metadata = WebImporter.Blocks.createBlock(document, {
+            name: "Section Metadata",
+            cells: { style }
+          });
+          if (next) hr.parentElement.insertBefore(metadata, next);
+          else hr.parentElement.appendChild(metadata);
+        }
+        hr.removeAttribute("data-excat-section-id");
+        hr.removeAttribute("data-excat-section-style");
+        if (hr.hasAttribute("data-excat-section-first")) hr.remove();
+      }
+    }
+  }
+
+  // tools/importer/import-text-page.js
+  var PAGE_TEMPLATE = {
+    "name": "text-page",
+    "urls": [
+      "https://www.jackson.com/accessibility.html",
+      "https://www.jackson.com/annuities/variable-annuities/elite-access-ii-performance-center.html",
+      "https://www.jackson.com/annuities/variable-annuities/perspective-advisory-ii-performance-center.html",
+      "https://www.jackson.com/annuities/variable-annuities/perspective-ii-performance-center.html",
+      "https://www.jackson.com/frequently-asked-questions.html",
+      "https://www.jackson.com/interval-funds.html",
+      "https://www.jackson.com/legal-and-privacy.html",
+      "https://www.jackson.com/performance-center.html",
+      "https://www.jackson.com/annuities/fixed-index-annuities/mp-suite-historical-index-values.html",
+      "https://www.jackson.com/annuities/market-value-adjustment-rates.html",
+      "https://www.jackson.com/annuities/variable-annuities/elite-access-advisory-ii-performance-center.html",
+      "https://www.jackson.com/annuities/variable-annuities/jackson-retirement-investment-annuity-performance-center.html",
+      "https://www.jackson.com/contact-us.html",
+      "https://www.jackson.com/fund-literature.html"
+    ],
+    "description": "Simple page with a left-aligned title and body text, optionally followed by tabs, a form or tables, then disclosures",
+    "blocks": [
+      {
+        "name": "account-form",
+        "instances": [
+          "div.form",
+          "div.legacy-component"
+        ],
+        "pageInstances": {
+          "https://www.jackson.com/accessibility.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.experiencefragment > div > div.layout-container > div > div > div > div > div > div > div.form"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/elite-access-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.legacy-component"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/perspective-advisory-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.legacy-component"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/perspective-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.legacy-component"
+          ],
+          "https://www.jackson.com/annuities/fixed-index-annuities/mp-suite-historical-index-values.html": [
+            "body > div.responsive.brandEvolution > div > div > div:nth-child(4) > section > div > div.legacy-component"
+          ],
+          "https://www.jackson.com/annuities/market-value-adjustment-rates.html": [
+            "body > div.responsive.brandEvolution > div > div > div:nth-child(4) > section > div > div.legacy-component"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/elite-access-advisory-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.legacy-component"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/jackson-retirement-investment-annuity-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.legacy-component"
+          ]
+        }
+      },
+      {
+        "name": "product-toolbar",
+        "instances": [],
+        "pageInstances": {
+          "https://www.jackson.com/annuities/variable-annuities/elite-access-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.experiencefragment"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/perspective-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.experiencefragment-personalization"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/perspective-advisory-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.experiencefragment-personalization"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/elite-access-advisory-ii-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.experiencefragment-personalization"
+          ],
+          "https://www.jackson.com/annuities/variable-annuities/jackson-retirement-investment-annuity-performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.experiencefragment"
+          ]
+        }
+      },
+      {
+        "name": "contact-form",
+        "instances": [],
+        "pageInstances": {}
+      },
+      {
+        "name": "tabs-section",
+        "instances": [
+          "div.tab-container.v4"
+        ],
+        "pageInstances": {
+          "https://www.jackson.com/frequently-asked-questions.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.tab-container.v4"
+          ],
+          "https://www.jackson.com/legal-and-privacy.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.tab-container.v4"
+          ]
+        }
+      },
+      {
+        "name": "cards-product",
+        "instances": [
+          "div.layout-container",
+          "div.three-column"
+        ],
+        "pageInstances": {
+          "https://www.jackson.com/interval-funds.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.layout-container"
+          ],
+          "https://www.jackson.com/performance-center.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.layout-container > div > div.three-column"
+          ]
+        }
+      },
+      {
+        "name": "contact-us",
+        "instances": [
+          "div.contact-reason > div",
+          "div.two-column"
+        ],
+        "pageInstances": {
+          "https://www.jackson.com/contact-us.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.contact-us > div > div.contact-reason > div:nth-child(1)",
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.contact-us > div > div.contact-reason > div:nth-child(2)",
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.contact-us > div > div.two-column"
+          ]
+        }
+      },
+      {
+        "name": "hero-banner",
+        "instances": [],
+        "pageInstances": {
+          "https://www.jackson.com/contact-us.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.contact-locations > div > div > div > div.location.tennessee > div > div.title"
+          ]
+        }
+      },
+      {
+        "name": "table-comparison",
+        "instances": [
+          "div.table.v4"
+        ],
+        "pageInstances": {
+          "https://www.jackson.com/fund-literature.html": [
+            "body > div.responsive.brandEvolution > div > div > div.body-content.base-version.aem-GridColumn.aem-GridColumn--default--12 > section > div > div.table.v4"
+          ]
+        }
+      }
+    ],
+    "sections": [
+      {
+        "id": "s1",
+        "name": "full-width-container",
+        "selector": [
+          "div.full-width-container"
+        ],
+        "style": null,
+        "blocks": [],
+        "defaultContent": []
+      },
+      {
+        "id": "s2",
+        "name": "toggle-container",
+        "selector": [
+          "div.toggle-container.fixed"
+        ],
+        "style": null,
+        "blocks": [],
+        "defaultContent": []
+      },
+      {
+        "id": "s3",
+        "name": "experiencefragment",
+        "selector": [
+          "div.experiencefragment"
+        ],
+        "style": "bg-dbcfc7",
+        "blocks": [],
+        "defaultContent": []
+      },
+      {
+        "id": "s4",
+        "name": "body-content",
+        "selector": [
+          "div.body-content.base-version"
+        ],
+        "style": null,
+        "blocks": [],
+        "defaultContent": []
+      },
+      {
+        "id": "s5",
+        "name": "div",
+        "selector": [
+          "body > div:nth-of-type(4)"
+        ],
+        "style": null,
+        "blocks": [],
+        "defaultContent": []
+      },
+      {
+        "id": "s6",
+        "name": "div",
+        "selector": [
+          "body > div:nth-of-type(5)"
+        ],
+        "style": null,
+        "blocks": [],
+        "defaultContent": []
+      },
+      {
+        "id": "s7",
+        "name": "div",
+        "selector": [
+          "body > div:nth-of-type(3)"
+        ],
+        "style": null,
+        "blocks": [],
+        "defaultContent": []
+      }
+    ],
+    "pageCleanup": {
+      "https://www.jackson.com/accessibility.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(19)",
+        "html > body:nth-child(2) > div:nth-child(25)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk"
+      ],
+      "https://www.jackson.com/annuities/variable-annuities/elite-access-ii-performance-center.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(28)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "#perfForm\\:j_idt109",
+        "#perfForm\\:j_idt112",
+        "div.ui-dialog.ui-corner-all"
+      ],
+      "https://www.jackson.com/annuities/variable-annuities/perspective-advisory-ii-performance-center.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(28)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "#perfForm\\:j_idt109",
+        "#perfForm\\:j_idt112",
+        "div.ui-dialog.ui-corner-all"
+      ],
+      "https://www.jackson.com/annuities/variable-annuities/perspective-ii-performance-center.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(28)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "#perfForm\\:j_idt109",
+        "#perfForm\\:j_idt112",
+        "div.ui-dialog.ui-corner-all"
+      ],
+      "https://www.jackson.com/frequently-asked-questions.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(25)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk"
+      ],
+      "https://www.jackson.com/interval-funds.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(25)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk"
+      ],
+      "https://www.jackson.com/legal-and-privacy.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(25)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk"
+      ],
+      "https://www.jackson.com/performance-center.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(25)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk"
+      ],
+      "https://www.jackson.com/annuities/fixed-index-annuities/mp-suite-historical-index-values.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(28)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "div.ui-dialog.ui-corner-all"
+      ],
+      "https://www.jackson.com/annuities/market-value-adjustment-rates.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(27)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "div.ui-dialog.ui-corner-all"
+      ],
+      "https://www.jackson.com/annuities/variable-annuities/elite-access-advisory-ii-performance-center.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(26)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "div.ui-dialog.ui-corner-all"
+      ],
+      "https://www.jackson.com/annuities/variable-annuities/jackson-retirement-investment-annuity-performance-center.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(28)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk",
+        "#perfForm\\:j_idt109",
+        "#perfForm\\:j_idt112",
+        "div.ui-dialog.ui-corner-all"
+      ],
+      "https://www.jackson.com/contact-us.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(22)",
+        "html > body:nth-child(2) > div:nth-child(27)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk"
+      ],
+      "https://www.jackson.com/fund-literature.html": [
+        "#onetrust-banner-sdk",
+        "html > body:nth-child(2) > div:nth-child(25)",
+        "#QSIFeedbackButton-target-container",
+        "#onetrust-style",
+        "#onetrust-consent-sdk"
+      ]
+    }
+  };
+  var parsers = {
+    "account-form": parse,
+    "product-toolbar": parse2,
+    "contact-form": parse3,
+    "tabs-section": parse4,
+    "cards-product": parse5,
+    "contact-us": parse6,
+    "hero-banner": parse7,
+    "table-comparison": parse8
+  };
+  var sectionTransformers = [transform2];
+  var fragmentTransformers = [];
+  var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
+  var correctionTransformers = [];
+  var transformers = [transform, ...lateTransformers, ...correctionTransformers];
+  var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
+  var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
+  var FRAGMENT_PARENTS = ["tabs-section", "tabs-product", "tabs-hero"];
+  var PARSE_FRAGMENT_BLOCKS = false;
+  function executeTransformers(hookName, element, payload, list = transformers) {
+    var _a, _b;
+    const enhancedPayload = __spreadProps(__spreadValues({}, payload), { template: ((_b = (_a = payload.params) == null ? void 0 : _a.targets) == null ? void 0 : _b.template) || PAGE_TEMPLATE });
+    list.forEach((fn) => {
+      try {
+        fn(hookName, element, enhancedPayload);
+      } catch (e) {
+        console.error(`Transformer failed at ${hookName}:`, e);
+      }
+    });
+  }
+  function findBlocksOnPage(document, template, url) {
+    const pageBlocks = [];
+    const pageKey2 = (u) => {
+      try {
+        const { origin, pathname } = new URL(u);
+        return `${origin}${pathname.replace(/\/$/, "")}`;
+      } catch (e) {
+        return u;
+      }
+    };
+    const key = pageKey2(url);
+    const claim = (blockDef, selector) => {
+      let matches = [];
+      try {
+        matches = document.querySelectorAll(selector);
+      } catch (e) {
+        return;
+      }
+      matches.forEach((element) => {
+        if (pageBlocks.some((b) => b.element === element || b.element.contains(element) || element.contains(b.element))) return;
+        pageBlocks.push({ name: blockDef.name, selector, element });
+      });
+    };
+    template.blocks.forEach((blockDef) => {
+      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey2(u) === key);
+      (entry ? entry[1] : []).forEach((selector) => claim(blockDef, selector));
+    });
+    template.blocks.forEach((blockDef) => (blockDef.instances || []).forEach((selector) => claim(blockDef, selector)));
+    return pageBlocks;
+  }
+  var SELECTOR_OWNERS = PAGE_TEMPLATE.blocks.reduce((owners, b) => {
+    (b.instances || []).forEach((s) => {
+      owners[s] = (owners[s] || 0) + 1;
+    });
+    return owners;
+  }, {});
+  function parseFragmentBlocks(fragment, document, url, params) {
+    const found = [];
+    const claimIn = (name, selector) => {
+      let matches = [];
+      try {
+        matches = fragment.querySelectorAll(selector);
+      } catch (e) {
+        return;
+      }
+      matches.forEach((element) => {
+        if (found.some((b) => b.element === element || b.element.contains(element) || element.contains(b.element))) return;
+        found.push({ name, selector, element });
+      });
+    };
+    if (PAGE_TEMPLATE.fragmentBlocks) {
+      PAGE_TEMPLATE.fragmentBlocks.forEach(({ name, selector }) => claimIn(name, selector));
+    } else PAGE_TEMPLATE.blocks.forEach((blockDef) => {
+      if (FRAGMENT_PARENTS.includes(blockDef.name)) return;
+      (blockDef.instances || []).filter((s) => SELECTOR_OWNERS[s] === 1).forEach((selector) => {
+        let matches = [];
+        try {
+          matches = fragment.querySelectorAll(selector);
+        } catch (e) {
+          return;
+        }
+        matches.forEach((element) => {
+          if (found.some((b) => b.element === element || b.element.contains(element) || element.contains(b.element))) return;
+          found.push({ name: blockDef.name, selector, element });
+        });
+      });
+    });
+    found.forEach((block) => {
+      if (!fragment.contains(block.element)) return;
+      try {
+        parsers[block.name](block.element, { document, url, params });
+      } catch (e) {
+        console.error(`Failed to parse ${block.name} in fragment:`, e);
+      }
+    });
+    return found.map((b) => b.name);
+  }
+  function markPageTargets(payload) {
+    const { document, params } = payload;
+    executeTransformers("beforeTransform", document.body, payload, earlyTransformers);
+    const blocks = findBlocksOnPage(document, PAGE_TEMPLATE, params.originalURL).map(({ name, selector, element }, i) => {
+      element.setAttribute("data-excat-block", String(i));
+      return { name, selector };
+    });
+    const sections = (PAGE_TEMPLATE.sections || []).map((section, i) => {
+      const target = (section.selector || []).map((s) => {
+        try {
+          return document.querySelector(s);
+        } catch (e) {
+          return null;
+        }
+      }).find(Boolean);
+      if (!target) return section;
+      target.setAttribute("data-excat-section", String(i));
+      return __spreadProps(__spreadValues({}, section), { selector: [`[data-excat-section="${i}"]`] });
+    });
+    params.targets = { blocks, template: __spreadProps(__spreadValues({}, PAGE_TEMPLATE), { sections }) };
+  }
+  var import_text_page_default = {
+    preprocess: (payload) => {
+      if (CATALOG) markPageTargets(payload);
+    },
+    transform: (payload) => {
+      const { document, url, params } = payload;
+      const main = document.body;
+      params.fragments = [];
+      if (!params.targets) markPageTargets(payload);
+      const pageBlocks = params.targets.blocks.map((block, i) => __spreadProps(__spreadValues({}, block), { element: document.querySelector(`[data-excat-block="${i}"]`) })).filter((block) => block.element);
+      executeTransformers("beforeTransform", main, __spreadProps(__spreadValues({}, payload), { pageBlocks }), lateTransformers);
+      pageBlocks.forEach((block) => {
+        if (!main.contains(block.element)) return;
+        const parser = parsers[block.name];
+        if (!parser) return;
+        try {
+          parser(block.element, { document, url, params });
+        } catch (e) {
+          console.error(`Failed to parse ${block.name} (${block.selector}):`, e);
+        }
+      });
+      executeTransformers("afterTransform", main, payload);
+      main.appendChild(document.createElement("hr"));
+      WebImporter.rules.createMetadata(main, document);
+      WebImporter.rules.transformBackgroundImages(main, document);
+      WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
+      const fragmentBlocks = [];
+      params.fragments.forEach(({ element }) => {
+        if (PARSE_FRAGMENT_BLOCKS || PAGE_TEMPLATE.fragmentBlocks) fragmentBlocks.push(...parseFragmentBlocks(element, document, url, params));
+        executeTransformers("afterTransform", element, payload, earlyTransformers);
+        WebImporter.rules.transformBackgroundImages(element, document);
+        WebImporter.rules.adjustImageUrls(element, url, params.originalURL);
+      });
+      const rawPath = new URL(params.originalURL).pathname.replace(/\/$/, "").replace(/\.html?$/, "");
+      const path = WebImporter.FileUtils.sanitizePath(rawPath === "" ? "/index" : rawPath);
+      return [{
+        element: main,
+        path,
+        report: {
+          title: document.title,
+          template: PAGE_TEMPLATE.name,
+          blocks: pageBlocks.map((b) => b.name),
+          fragmentBlocks
+        }
+      }, ...params.fragments];
+    }
+  };
+  return __toCommonJS(import_text_page_exports);
+})();

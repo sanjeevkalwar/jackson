@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/annuity-products/client-needs/growth-potential.html",
+  "path": "financial-professional/annuity-products/client-needs/growth-potential",
+  "timestamp": "2026-12-08T00:29:40.458Z",
+  "title": "Growth potential | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

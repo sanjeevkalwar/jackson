@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/the-jackson-difference/supporting-our-community.html",
+  "path": "the-jackson-difference/supporting-our-community",
+  "timestamp": "2026-12-08T00:07:21.221Z",
+  "title": "Supporting our community | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "columns-sidebar",
+    "cards-tool",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

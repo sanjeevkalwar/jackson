@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/interval-funds.html",
+  "path": "interval-funds",
+  "timestamp": "2026-12-08T00:14:27.164Z",
+  "title": "Interval Funds | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

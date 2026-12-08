@@ -1,0 +1,215 @@
+/* Forms Finder: static shell of the source forms library controls.
+ * Values from source computed styles (migration-work/forms-finder-extracted.css).
+ * Default look: keyword search (label + input + Clear All / Search).
+ * .alt look: row of select filters (Product Type, Product Name, ...). */
+
+.forms-finder {
+  margin-bottom: 10px;
+  color: rgb(0 0 0);
+  font-size: 16px;
+}
+
+.forms-finder .forms-finder-intro {
+  margin-bottom: 10px;
+}
+
+.forms-finder .forms-finder-intro p {
+  margin: 0;
+}
+
+.forms-finder .forms-finder-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.forms-finder .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.forms-finder .form-field > label,
+.forms-finder .form-field legend {
+  align-self: flex-start;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+/* keyword input: light 1px frame, heavy grey bottom rule */
+.forms-finder .form-field input,
+.forms-finder .form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  border: 1px solid #e2d8d2;
+  border-bottom: 3px solid #6e6e70;
+  border-radius: 0;
+  padding: 4px 13px;
+  background-color: #fff;
+  color: #313131;
+  font: inherit;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.forms-finder .form-field textarea {
+  height: auto;
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* select: PrimeFaces selectonemenu look (1px frame, divider + chevron trigger) */
+.forms-finder .form-field select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  border: 1px solid #e2d8d2;
+  border-radius: 0;
+  padding: 4px 34px 4px 13px;
+  background-color: #fff;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23909090' stroke-width='1.5'/%3E%3C/svg%3E"),
+    linear-gradient(#909090, #909090);
+  background-repeat: no-repeat;
+  background-position: right 9px center, right 28px center;
+  background-size: 10px 6px, 1px 20px;
+  color: #313131;
+  font: inherit;
+  font-size: 16px;
+  line-height: 18px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.forms-finder .form-field fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.forms-finder .form-field fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.forms-finder .form-field fieldset input {
+  width: auto;
+  height: auto;
+}
+
+.forms-finder .form-field input:focus-visible,
+.forms-finder .form-field select:focus-visible,
+.forms-finder .form-field textarea:focus-visible {
+  outline: 2px solid #eb0028;
+  outline-offset: 1px;
+}
+
+.forms-finder .form-field-help {
+  margin: 0;
+  font-size: 14px;
+}
+
+.forms-finder .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+/* source primaryButton / secondaryButton: square, red 2px frame, 15px/600 */
+.forms-finder .form-actions button.button {
+  height: 30px;
+  margin: 0;
+  border: 2px solid #eb0028;
+  border-radius: 0;
+  padding: 0 15px;
+  background-color: #eb0028;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 26px;
+  text-transform: none;
+}
+
+.forms-finder .form-actions button.button.secondary {
+  background-color: #fff;
+  color: #eb0028;
+}
+
+.forms-finder .form-actions button.button:hover,
+.forms-finder .form-actions button.button:focus-visible {
+  background-color: #fff;
+  color: #eb0028;
+}
+
+.forms-finder .form-actions button.button.secondary:hover,
+.forms-finder .form-actions button.button.secondary:focus-visible {
+  background-color: #eb0028;
+  color: #fff;
+}
+
+/* alt: filter selects, label 16px/18px bold with 4px gap; 15px below the row */
+.forms-finder.alt {
+  margin-bottom: 0;
+}
+
+.forms-finder.alt .forms-finder-form {
+  padding-bottom: 15px;
+}
+
+.forms-finder.alt .form-field {
+  gap: 4px;
+}
+
+.forms-finder.alt .form-field > label {
+  padding-top: 2px;
+  line-height: 18px;
+}
+
+@media (width >= 900px) {
+  .forms-finder .forms-finder-form {
+    flex-flow: row nowrap;
+    align-items: flex-end;
+    gap: 29px;
+  }
+
+  .forms-finder .form-field {
+    flex: 0 1 auto;
+  }
+
+  .forms-finder .form-field-text,
+  .forms-finder .form-field-email,
+  .forms-finder .form-field-tel,
+  .forms-finder .form-field-number,
+  .forms-finder .form-field-textarea {
+    flex: 1 1 auto;
+  }
+
+  .forms-finder .form-field select {
+    width: auto;
+  }
+
+  .forms-finder .form-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    margin-bottom: 2px;
+  }
+
+  /* alt: horizontal row of selects, 15px apart */
+  .forms-finder.alt .forms-finder-form {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .forms-finder.alt .form-field {
+    flex: 0 1 auto;
+  }
+}

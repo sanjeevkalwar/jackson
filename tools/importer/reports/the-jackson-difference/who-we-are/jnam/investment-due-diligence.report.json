@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/the-jackson-difference/who-we-are/jnam/investment-due-diligence.html",
+  "path": "the-jackson-difference/who-we-are/jnam/investment-due-diligence",
+  "timestamp": "2026-12-08T00:07:54.585Z",
+  "title": "Investment due diligence | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/benefits-of-annuities/growth-potential.html",
+  "path": "annuities/benefits-of-annuities/growth-potential",
+  "timestamp": "2026-12-07T23:57:11.452Z",
+  "title": "Growth potential | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "columns-feature",
+    "columns-feature"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

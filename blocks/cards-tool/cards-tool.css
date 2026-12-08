@@ -1,0 +1,134 @@
+/* cards-tool: image on top, plum content panel with centered title, text and a red CTA.
+   Values from the source promo-card (jackson.com three-column promo cards). */
+.cards-tool {
+  box-sizing: border-box;
+  max-width: 1192px;
+  margin: 32px auto 0;
+  padding: 20px 0;
+  color: rgb(0 0 0);
+}
+
+.cards-tool ul:has(.cards-tool-card) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.cards-tool .cards-tool-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cards-tool .cards-tool-card-image {
+  line-height: 0;
+}
+
+.cards-tool .cards-tool-card-image p {
+  margin: 0;
+}
+
+.cards-tool .cards-tool-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: fill;
+}
+
+.cards-tool .cards-tool-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 35px 35px 20px;
+  background-color: rgb(59 5 46);
+  text-align: center;
+}
+
+.cards-tool .cards-tool-card-body:empty {
+  display: none;
+}
+
+.cards-tool .cards-tool-card-body h1,
+.cards-tool .cards-tool-card-body h2,
+.cards-tool .cards-tool-card-body h3,
+.cards-tool .cards-tool-card-body h4 {
+  margin: 0;
+  color: var(--brand-beige);
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+}
+
+.cards-tool .cards-tool-card-body p {
+  margin: 10px 0 0;
+  color: rgb(255 255 255);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+}
+
+/* CTA paragraph: pinned to the bottom of the panel, full width on mobile */
+.cards-tool .cards-tool-card-body p.cards-tool-card-cta {
+  margin: auto -15px 0;
+  padding-top: 34px;
+}
+
+main .cards-tool .cards-tool-card-cta a:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 5px 0;
+  border: 2px solid rgb(0 0 0 / 0%);
+  border-radius: 0;
+  padding: 8px 25px;
+  background-color: var(--brand-red);
+  color: rgb(255 255 255);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+main .cards-tool .cards-tool-card-cta a:any-link:hover,
+main .cards-tool .cards-tool-card-cta a:any-link:focus-visible {
+  border-color: var(--brand-red);
+  background-color: rgb(255 255 255);
+  color: var(--brand-red);
+}
+
+@media (width >= 900px) {
+  .cards-tool {
+    margin-top: 92px;
+  }
+
+  .cards-tool ul:has(.cards-tool-card) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+
+  .cards-tool .cards-tool-card-body p {
+    line-height: 26px;
+  }
+
+  .cards-tool .cards-tool-card-body p.cards-tool-card-cta {
+    margin: auto 0 0;
+    padding-top: 29px;
+  }
+
+  main .cards-tool .cards-tool-card-cta a:any-link {
+    display: inline-flex;
+    width: auto;
+    line-height: 26px;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/tax-deferred-assets.html",
+  "path": "your-financial-future/educational-resources/tax-deferred-assets",
+  "timestamp": "2026-12-08T00:20:27.921Z",
+  "title": "How tax-deferred assets can work for you | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/why-do-women-live-longer.html",
+  "path": "your-financial-future/educational-resources/why-do-women-live-longer",
+  "timestamp": "2026-12-08T00:21:58.623Z",
+  "title": "Why do women live longer? | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

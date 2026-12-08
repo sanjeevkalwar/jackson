@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/how-to-plan-for-retirement/principal-protection.html",
+  "path": "your-financial-future/how-to-plan-for-retirement/principal-protection",
+  "timestamp": "2026-12-08T00:12:39.123Z",
+  "title": "Principal protection with fixed annuities | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "hero-banner",
+    "columns-feature",
+    "columns-feature",
+    "accordion-image"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

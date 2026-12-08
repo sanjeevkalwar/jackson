@@ -1,0 +1,25 @@
+{
+  "variantName": "table-comparison",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "table"
+  },
+  "contentPattern": "Rows of cells. Default: first row is the header; first column cells are row headers; an empty first cell extends the row header above (rowspan); a short row spans the full width. Option dark: no header row, key/value rows, striped.",
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    }
+  ],
+  "memberVariantIds": [
+    "v_d727867dfb56",
+    "v_5df8cda9a5d1"
+  ],
+  "usage": "Use for product comparison tables and key/value data tables in articles.",
+  "reuseGuidance": "Reuse for any tabular data; choose dark for header-less key/value tables (e.g. state-by-state lists)."
+}

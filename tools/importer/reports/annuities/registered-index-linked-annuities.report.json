@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/registered-index-linked-annuities.html",
+  "path": "annuities/registered-index-linked-annuities",
+  "timestamp": "2026-12-08T00:09:46.742Z",
+  "title": "Registered index-linked annuities for investors | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-product",
+    "hero-page",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "cards-product",
+    "cards-product"
+  ],
+  "fragments": [
+    "fragments/annuities/registered-index-linked-annuities/all-other-states",
+    "fragments/annuities/registered-index-linked-annuities/new-york-only"
+  ],
+  "importScript": "6677fe7409ab"
+}

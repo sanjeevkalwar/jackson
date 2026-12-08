@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/cost-of-an-annuity.html",
+  "path": "financial-professional/resources/retirement-articles/cost-of-an-annuity",
+  "timestamp": "2026-12-08T00:22:45.186Z",
+  "title": "Understanding the cost of an annuity | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

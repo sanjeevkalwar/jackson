@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/emotional-spending.html",
+  "path": "your-financial-future/educational-resources/emotional-spending",
+  "timestamp": "2026-12-08T00:17:39.732Z",
+  "title": "Emotional spending: Who does it affect most? | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

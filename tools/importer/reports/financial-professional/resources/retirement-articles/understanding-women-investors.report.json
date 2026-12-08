@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/understanding-women-investors.html",
+  "path": "financial-professional/resources/retirement-articles/understanding-women-investors",
+  "timestamp": "2026-12-08T00:24:01.780Z",
+  "title": "Women investors | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

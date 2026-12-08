@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources.html",
+  "path": "financial-professional/resources",
+  "timestamp": "2026-12-08T00:03:07.517Z",
+  "title": "Tools and resources | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-icon",
+    "cards-article"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

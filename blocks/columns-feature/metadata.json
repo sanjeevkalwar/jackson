@@ -1,0 +1,72 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + list + link"
+  },
+  "contentPattern": "One row, two cells: a text cell (heading, text, list, links, table) and a media cell (image or a single video link with optional poster image).",
+  "options": [
+    {
+      "class": "image-left",
+      "label": "Image Left"
+    },
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "wide-media",
+      "label": "Wide Media"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "video-right",
+      "label": "Video Right"
+    },
+    {
+      "class": "wide-media-2",
+      "label": "Wide Media 2"
+    },
+    {
+      "class": "wide-text-2",
+      "label": "Wide Text 2"
+    },
+    {
+      "class": "wide-text",
+      "label": "Wide Text"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2a5367efc4a2",
+    "v_e41eaf28e035",
+    "v_49c2fc06d077",
+    "v_a6d9a47899aa-1",
+    "v_fee8a81e20b8",
+    "v_a13777490374",
+    "v_2487e0e1d7ee",
+    "v_2135d8b727aa",
+    "v_8a76ff861339",
+    "v_e41eaf28e035-1",
+    "v_bdbee14eec9a",
+    "v_ed917c46868e",
+    "v_2a0aa230af56",
+    "v_534fecd51524",
+    "v_61577b248269",
+    "v_682308430171",
+    "v_82eb39b9b880"
+  ],
+  "usage": "Two-column feature: text column (heading, text, list, CTA link) next to a media column (image, or a video link that becomes click-to-play).",
+  "reuseGuidance": "Default places media on the right; image-left/alt place media on the left; video-right keeps video on the right; wide-media/wide-media-2 widen the media column, wide-text/wide-text-2 widen the first (text) column; dark/grey set the background scheme."
+}

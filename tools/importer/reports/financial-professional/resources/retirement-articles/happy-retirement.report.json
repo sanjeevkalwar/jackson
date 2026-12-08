@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/happy-retirement.html",
+  "path": "financial-professional/resources/retirement-articles/happy-retirement",
+  "timestamp": "2026-12-08T00:22:53.272Z",
+  "title": "Wishing someone a happy retirement? | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

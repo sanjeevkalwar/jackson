@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professionals.html",
+  "path": "financial-professionals",
+  "timestamp": "2026-12-08T00:04:01.068Z",
+  "title": "Financial professionals | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

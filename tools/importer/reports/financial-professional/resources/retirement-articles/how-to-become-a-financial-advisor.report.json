@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/how-to-become-a-financial-advisor.html",
+  "path": "financial-professional/resources/retirement-articles/how-to-become-a-financial-advisor",
+  "timestamp": "2026-12-08T00:23:00.890Z",
+  "title": "How to become a financial advisor",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

@@ -1,0 +1,1035 @@
+/*
+ * columns-feature: two-column feature (text beside media).
+ * Values from the captured source looks (migration-work/columns-feature-extracted.css).
+ * Mobile first; desktop layout at 900px.
+ */
+
+/* stylelint-disable no-descending-specificity -- look overrides follow the shared base rules */
+
+/* ---------- base (look: default / stat spotlight) ---------- */
+.columns-feature {
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.columns-feature > div {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px 0;
+}
+
+.columns-feature > div > div {
+  order: 1;
+  min-width: 0;
+}
+
+.columns-feature > div > .columns-feature-media-col {
+  order: 0;
+}
+
+/* typography */
+.columns-feature h1,
+.columns-feature h2,
+.columns-feature h3,
+.columns-feature h4 {
+  margin: 0 0 10px;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+}
+
+.columns-feature h1,
+.columns-feature h2 {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.columns-feature h3 {
+  font-size: 27.2px;
+  line-height: 35.2px;
+}
+
+.columns-feature h4 {
+  font-size: 19.2px;
+  line-height: 27.2px;
+}
+
+.columns-feature h6 {
+  margin: 0;
+  color: #3b052e;
+  font-family: var(--body-font-family);
+  font-size: 17.6px;
+  font-weight: 600;
+  line-height: 27.2px;
+}
+
+.columns-feature p {
+  margin: 0 0 15px;
+  font-size: 16px;
+  line-height: 20.8px;
+}
+
+.columns-feature strong,
+.columns-feature b {
+  font-weight: 600;
+}
+
+/* lists: red dot bullets */
+.columns-feature ul {
+  margin: 0;
+  padding: 0 0 0 46px;
+  list-style: none;
+}
+
+.columns-feature li {
+  position: relative;
+  margin-bottom: 13px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 26px;
+}
+
+.columns-feature li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -21px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: var(--brand-red);
+}
+
+/* inline text links */
+.columns-feature a:any-link {
+  padding: 0 1px;
+  color: var(--brand-red);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* a paragraph holding only one link: uppercase underlined CTA with a red circled arrow
+   (secondary em>a buttons keep the outline pill, see below) */
+.columns-feature p:has(> a:only-child) > a:not(.secondary):any-link,
+.columns-feature a.button:not(.secondary):any-link {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  border: 0;
+  padding: 3px 0 0 22px;
+  background: none;
+  color: #000;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-align: start;
+  text-decoration: underline 1px;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.columns-feature p:has(> a:only-child) > a:not(.secondary):any-link::before,
+.columns-feature a.button:not(.secondary):any-link::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='none' stroke='%23eb0028' stroke-width='2'/%3E%3Cpath d='M6 10h7M10 6.5l3.5 3.5-3.5 3.5' fill='none' stroke='%23eb0028' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.columns-feature p:has(> a:only-child) > a:not(.secondary):any-link:hover,
+.columns-feature a.button:not(.secondary):any-link:hover {
+  color: var(--brand-red);
+}
+
+/* secondary (em>a) buttons: white pill with a 1px black outline (FP primary-button) */
+.columns-feature a.button.secondary:any-link {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  margin: 16px 32px 16px 0;
+  border: 1px solid #000;
+  border-radius: 27px;
+  padding: 15px 32px 14px;
+  background-color: #fff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: start;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.columns-feature a.button.secondary:any-link::before {
+  content: none;
+}
+
+.columns-feature a.button.secondary:any-link:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+/* a paragraph of several links: primary (red) + secondary (red outline) buttons */
+.columns-feature p:has(> a + a) > a:any-link {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 100%;
+  margin: 5px 0;
+  border: 2px solid transparent;
+  padding: 8px 25px;
+  background-color: var(--brand-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: inherit;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.columns-feature p:has(> a + a) > a:any-link + a:any-link {
+  border-color: var(--brand-red);
+  padding: 10px 25px;
+  background-color: #fff;
+  color: var(--brand-red);
+}
+
+.columns-feature p:has(> a + a) > a:any-link:hover {
+  border-color: var(--brand-red);
+  background-color: #fff;
+  color: var(--brand-red);
+}
+
+.columns-feature p:has(> a + a) > a:any-link + a:any-link:hover {
+  background-color: var(--brand-red);
+  color: #fff;
+}
+
+/* media */
+.columns-feature img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.columns-feature .columns-feature-img-col img {
+  width: 100%;
+}
+
+/* small icons placed in the text column */
+.columns-feature img[src*="/icons/"] {
+  width: 45px;
+  height: 45px;
+}
+
+/* until the poster (authored or derived from the provider) loads: dark plum backdrop */
+.columns-feature .columns-feature-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #3b052e 0%, var(--brand-plum) 100%);
+  overflow: hidden;
+}
+
+.columns-feature .columns-feature-video img,
+.columns-feature .columns-feature-video iframe,
+.columns-feature .columns-feature-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+.columns-feature .columns-feature-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 30%);
+  cursor: pointer;
+}
+
+.columns-feature .columns-feature-play:hover,
+.columns-feature .columns-feature-play:focus-visible {
+  background: rgb(0 0 0 / 55%);
+}
+
+.columns-feature .columns-feature-play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.columns-feature table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ---------- image-left / wide-media / wide-media-2 (highlight: 19px copy) ---------- */
+.columns-feature.image-left > div,
+.columns-feature.wide-media > div,
+.columns-feature.wide-media-2 > div {
+  padding: 15px 0;
+}
+
+.columns-feature.image-left p,
+.columns-feature.wide-media p,
+.columns-feature.wide-media-2 p,
+.columns-feature.dark p {
+  font-size: 15.2px;
+}
+
+/* wide-media hides its picture on small screens (as the source does) */
+.columns-feature.wide-media > div > .columns-feature-img-col {
+  display: none;
+}
+
+.columns-feature.wide-media h4 {
+  margin-bottom: 24px;
+}
+
+.columns-feature.wide-media p:has(> a:only-child) {
+  margin-bottom: 10px;
+}
+
+/* ---------- video-right / alt (text beside a 16:9 video) ---------- */
+.columns-feature.video-right > div,
+.columns-feature.alt > div {
+  gap: 43px;
+  padding: 15px 0;
+}
+
+/* the video follows the copy on small screens */
+.columns-feature.video-right > div > .columns-feature-media-col,
+.columns-feature.alt > div > .columns-feature-media-col {
+  order: 2;
+}
+
+.columns-feature.video-right p,
+.columns-feature.alt p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* alt and wide-media-2: the single CTA is a red primary button */
+.columns-feature.alt p:has(> a:only-child) > a:any-link,
+.columns-feature.wide-media-2 p:has(> a:only-child) > a:any-link {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 5px 0;
+  border: 2px solid transparent;
+  padding: 8px 25px;
+  background-color: var(--brand-red);
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.columns-feature.alt p:has(> a:only-child) > a:any-link::before,
+.columns-feature.wide-media-2 p:has(> a:only-child) > a:any-link::before {
+  content: none;
+}
+
+.columns-feature.alt p:has(> a:only-child) > a:any-link:hover,
+.columns-feature.wide-media-2 p:has(> a:only-child) > a:any-link:hover {
+  border-color: var(--brand-red);
+  background-color: #fff;
+  color: var(--brand-red);
+}
+
+/* ---------- wide-text (copy beside a benefits list) ---------- */
+.columns-feature.wide-text > div {
+  padding: 40px 0 30px;
+}
+
+.columns-feature.wide-text > div > div + div p {
+  margin-bottom: 30px;
+  font-size: 15.2px;
+}
+
+/* ---------- dark (light beige panel of icon cards) ---------- */
+.columns-feature.dark {
+  padding: 60px;
+  background-color: #f1ece9;
+}
+
+.columns-feature.dark > div,
+.columns-feature.grey > div {
+  padding: 0;
+}
+
+.columns-feature.dark p:has(> a:only-child) > a:any-link {
+  padding: 0 0 0 20px;
+  text-transform: none;
+}
+
+.columns-feature.dark p:has(> a:only-child) > a:any-link::before {
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h13M9 3l5 5-5 5' fill='none' stroke='%23eb0028' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* ---------- grey (beige band of promo image cards) ---------- */
+.columns-feature.grey {
+  padding: 80px 24px;
+  background-color: var(--brand-beige);
+}
+
+.columns-feature.grey h4 {
+  margin: 0 0 16px;
+  padding-top: 20px;
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.columns-feature.grey p {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.columns-feature.grey img {
+  width: 100%;
+}
+
+.columns-feature.grey p:has(> a:only-child) > a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font-weight: 700;
+  line-height: 24px;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.columns-feature.grey p:has(> a:only-child) > a:any-link::before {
+  content: none;
+}
+
+.columns-feature.grey p:has(> a:only-child) > a:any-link::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='none' stroke='%23eb0028' stroke-width='1.5'/%3E%3Cpath d='M8.5 6l4 4-4 4' fill='none' stroke='%23eb0028' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ---------- desktop ---------- */
+@media (width >= 900px) {
+  .columns-feature {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .columns-feature > div {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .columns-feature > div > div,
+  .columns-feature > div > .columns-feature-media-col {
+    flex: 1;
+    order: unset;
+  }
+
+  .columns-feature h1,
+  .columns-feature h2 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .columns-feature h3 {
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  .columns-feature h4 {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .columns-feature h6 {
+    font-size: 22px;
+    line-height: 34px;
+  }
+
+  .columns-feature p {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .columns-feature li {
+    font-size: 20px;
+  }
+
+  .columns-feature p:has(> a + a) > a:any-link {
+    width: auto;
+  }
+
+  /* default single-cell spotlight: the source copy column is 805px wide */
+  .columns-feature.columns-feature-1-cols:not(.grey, .dark, .wide-text) > div > div {
+    max-width: 805px;
+  }
+
+  /* default, video-right, alt, wide-text: media on the right */
+  .columns-feature > div > .columns-feature-media-col {
+    order: 2;
+  }
+
+  /* image-left / wide-media / wide-media-2: media on the left */
+  .columns-feature.image-left > div > .columns-feature-media-col,
+  .columns-feature.wide-media > div > .columns-feature-media-col,
+  .columns-feature.wide-media-2 > div > .columns-feature-media-col {
+    order: -1;
+  }
+
+  /* image-left: two equal columns, 20px gutters */
+  .columns-feature.image-left {
+    padding: 35px 15px;
+  }
+
+  .columns-feature.image-left > div {
+    padding: 0;
+  }
+
+  .columns-feature.image-left > div > div {
+    padding: 0 20px;
+  }
+
+  .columns-feature.image-left p,
+  .columns-feature.wide-media p,
+  .columns-feature.wide-media-2 p,
+  .columns-feature.dark p {
+    font-size: 19px;
+  }
+
+  /* wide-media: wide picture beside narrower copy */
+  .columns-feature.wide-media > div {
+    gap: 50px;
+    padding: 35px 15px;
+  }
+
+  .columns-feature.wide-media > div > .columns-feature-img-col {
+    display: block;
+    flex: 751;
+  }
+
+  .columns-feature.wide-media > div > div {
+    flex: 519;
+  }
+
+  .columns-feature.wide-media-2 > div {
+    gap: 30px;
+    padding: 50px 30px;
+  }
+
+  .columns-feature.wide-media-2 > div > .columns-feature-media-col {
+    flex: 542;
+  }
+
+  .columns-feature.wide-media-2 > div > div {
+    flex: 728;
+  }
+
+  .columns-feature.wide-media-2 p:has(> a:only-child) > a:any-link,
+  .columns-feature.alt p:has(> a:only-child) > a:any-link {
+    width: auto;
+  }
+
+  /* video-right / alt: 605px copy, 60px gap, 645px 16:9 video */
+  .columns-feature.video-right > div,
+  .columns-feature.alt > div {
+    gap: 60px;
+    padding: 55px 0;
+  }
+
+  .columns-feature.video-right > div > div,
+  .columns-feature.alt > div > div {
+    flex: 605;
+  }
+
+  .columns-feature.video-right > div > .columns-feature-media-col,
+  .columns-feature.alt > div > .columns-feature-media-col {
+    flex: 645;
+  }
+
+  /* alt: the video sits on the left of the copy on desktop (source) */
+  .columns-feature.alt > div > .columns-feature-media-col {
+    order: 0;
+  }
+
+  .columns-feature.video-right p,
+  .columns-feature.alt p {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  /* wide-text: 700px copy beside a 410px benefits column */
+  .columns-feature.wide-text > div {
+    align-items: flex-start;
+  }
+
+  .columns-feature.wide-text > div > div {
+    flex: 700;
+  }
+
+  .columns-feature.wide-text > div > div + div {
+    flex: 410;
+  }
+
+  .columns-feature.wide-text > div > div + div p {
+    font-size: 19px;
+  }
+
+  /* dark: beige panel, cards in a row */
+  .columns-feature.dark {
+    padding: 80px 124px;
+  }
+
+  .columns-feature.dark > div {
+    align-items: flex-start;
+    gap: 59px;
+  }
+
+  /* grey: two 660px cards, 24px apart, 20px card padding */
+  .columns-feature.grey {
+    padding: 104px 48px;
+  }
+
+  .columns-feature.grey > div {
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .columns-feature.grey h4 {
+    padding: 20px 20px 0;
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .columns-feature.grey p {
+    padding: 0 20px;
+  }
+
+  .columns-feature.grey p:has(> picture) {
+    padding: 0;
+  }
+}
+
+/* ---------- video-right: product-page overview (cta-list) heading rule ---------- */
+
+/* source: h3 > span { padding-bottom: 10px; border-bottom: 4px solid red }
+   (not on FP rows, nor on icon cards, whose copy carries an icon picture) */
+.columns-feature.video-right:not(.columns-feature-fp) > div > div:not(:has(picture)) h3 {
+  margin-bottom: 10px;
+  border-bottom: 4px solid var(--brand-red);
+  padding-bottom: 10px;
+}
+
+/* ---------- stats (stat spotlight: copy + CTAs beside a narrow stats column) ---------- */
+.columns-feature.stats {
+  margin-inline: 25px;
+}
+
+.columns-feature.stats > div {
+  gap: 40px;
+  padding: 30px 0;
+}
+
+.columns-feature.stats h2,
+.columns-feature.stats h4 {
+  color: #3b052e;
+}
+
+.columns-feature.stats p {
+  margin: 0;
+}
+
+.columns-feature.stats p:not(.button-wrapper) {
+  margin-bottom: 20px;
+}
+
+.columns-feature.stats p.button-wrapper {
+  display: flow-root;
+  margin: 0;
+}
+
+/* primary (strong>a): red block button; secondary (em>a): red outline block button
+   (.button-wrapper lifts these over the shared single-link CTA rule) */
+.columns-feature.stats .button-wrapper a.button:any-link {
+  position: static;
+  display: flex;
+  width: 100%;
+  margin: 5px 0;
+  border: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 25px;
+  background-color: var(--brand-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.columns-feature.stats .button-wrapper a.button:any-link::before {
+  content: none;
+}
+
+.columns-feature.stats .button-wrapper a.button.secondary:any-link {
+  border-color: var(--brand-red);
+  padding: 10px 25px;
+  background-color: #fff;
+  color: var(--brand-red);
+}
+
+.columns-feature.stats .button-wrapper a.button:any-link:hover {
+  border-color: var(--brand-red);
+  background-color: #fff;
+  color: var(--brand-red);
+}
+
+.columns-feature.stats .button-wrapper a.button.secondary:any-link:hover {
+  background-color: var(--brand-red);
+  color: #fff;
+}
+
+/* stats column: h4 figure + p label pairs, 34px white rules between pairs */
+.columns-feature.stats > div > div:last-child h4 {
+  margin: 0;
+}
+
+.columns-feature.stats > div > div:last-child p {
+  margin: 0 0 20px;
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.columns-feature.stats > div > div:last-child p::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin-top: 10px;
+  background-color: #fff;
+}
+
+.columns-feature.stats > div > div:last-child p:last-child,
+.columns-feature.stats > div > div:last-child .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+.columns-feature.stats > div > div:last-child p:last-child::after,
+.columns-feature.stats > div > div:last-child .prosemirror-editor:last-child p::after {
+  content: none;
+}
+
+/* ---------- feature-50-50 (FP: full-bleed text card beside a cover image) ---------- */
+
+/* the band spans the whole section: drop the wrapper's content max-width and gutters */
+main .section > .columns-feature-wrapper:has(> .columns-feature.feature-50-50) {
+  max-width: none;
+  padding: 0;
+}
+
+/* sitting alone in a colour band, the feature fills it edge to edge */
+main .section:is(.light, .highlight, [class*="bg-"]) > .columns-feature-wrapper:only-child > .columns-feature.feature-50-50 {
+  margin-block: calc(-1 * var(--section-padding));
+}
+
+.columns-feature.feature-50-50 {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.columns-feature.feature-50-50 > div {
+  gap: 0;
+  padding: 0;
+}
+
+.columns-feature.feature-50-50 > div > .columns-feature-img-col {
+  order: 0;
+  padding: 0;
+}
+
+.columns-feature.feature-50-50 .columns-feature-img-col :is(p, picture) {
+  display: block;
+  height: 100%;
+  margin: 0;
+}
+
+.columns-feature.feature-50-50 .columns-feature-img-col img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+}
+
+.columns-feature.feature-50-50 > div > div:not(.columns-feature-img-col) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.columns-feature.feature-50-50 h2,
+.columns-feature.feature-50-50 h3 {
+  margin: 0 0 16px;
+  color: #3b052e;
+  font-size: 36px;
+  line-height: 49px;
+}
+
+/* with an h1 it is the FP page hero (partial-width-image-hero): 3:2 image, 72px title */
+.columns-feature.feature-50-50 h1 {
+  margin: 0 0 16px;
+  color: #3b052e;
+  font-size: 48px;
+  line-height: 56px;
+}
+
+.columns-feature.feature-50-50:has(h1) .columns-feature-img-col img {
+  aspect-ratio: 3 / 2;
+}
+
+.columns-feature.feature-50-50 p {
+  margin: 0 0 15px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.columns-feature.feature-50-50 ul {
+  margin: 0 0 16px;
+  padding-left: 40px;
+  list-style: disc;
+}
+
+.columns-feature.feature-50-50 li {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.columns-feature.feature-50-50 li::before {
+  content: none;
+}
+
+/* ---------- FP flexible rows (video-right / alt on financial professional pages) ---------- */
+.columns-feature.columns-feature-fp:is(.video-right, .alt) > div {
+  gap: 16px;
+  padding: 80px 4px;
+}
+
+.columns-feature.columns-feature-fp:is(.video-right, .alt) > div > div:not(.columns-feature-media-col) {
+  padding-bottom: 8px;
+}
+
+.columns-feature.columns-feature-fp:is(.video-right, .alt) h2,
+.columns-feature.columns-feature-fp:is(.video-right, .alt) h3 {
+  margin: 0 0 16px;
+  color: #3b052e;
+  font-size: 28px;
+  line-height: 38px;
+}
+
+.columns-feature.columns-feature-fp:is(.video-right, .alt) p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* FP single links render as the outline pill (source primary-button) */
+.columns-feature.columns-feature-fp p:has(> a:only-child) > a:any-link {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  margin: 16px 32px 16px 0;
+  border: 1px solid #000;
+  border-radius: 27px;
+  padding: 15px 32px 14px;
+  background-color: #fff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: start;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.columns-feature.columns-feature-fp p:has(> a:only-child) > a:any-link::before {
+  content: none;
+}
+
+.columns-feature.columns-feature-fp p:has(> a:only-child) > a:any-link:hover {
+  border-color: #000;
+  background-color: #000;
+  color: #fff;
+}
+
+.columns-feature.columns-feature-fp:is(.video-right, .alt) p:has(> a:only-child) > a:any-link {
+  margin: 30px 0 0;
+}
+
+@media (width >= 900px) {
+  /* video-right / alt in a colour band: the section already pads 40px (source band 473px) */
+  main .section:is(.light, .highlight, [class*="bg-"]) .columns-feature:is(.video-right, .alt):not(.columns-feature-fp) > div {
+    padding: 15px 0;
+  }
+
+  /* stats: 1250px panel, 30px 50px padding, copy grows, stats column sized to content */
+  .columns-feature.stats {
+    box-sizing: border-box;
+    max-width: 1250px;
+    margin-inline: auto;
+    padding: 0 50px;
+  }
+
+  .columns-feature.stats > div {
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .columns-feature.stats > div > div {
+    flex: 1 1 250px;
+    padding-bottom: 40px;
+  }
+
+  .columns-feature.stats > div > div:last-child {
+    flex: 0 1 auto;
+    padding-bottom: 0;
+  }
+
+  .columns-feature.stats .button-wrapper a.button:any-link {
+    display: inline-flex;
+    width: auto;
+    line-height: 26px;
+  }
+
+  /* the two CTAs sit side by side, 5px apart */
+  .columns-feature.stats p.button-wrapper,
+  .columns-feature.stats .prosemirror-editor:has(.button-wrapper) {
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: top;
+  }
+
+  .columns-feature.stats > div > div:last-child h4 {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .columns-feature.stats > div > div:last-child p {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  /* feature-50-50: two equal halves, image follows the authored order, copy 66% of its half */
+  .columns-feature.feature-50-50 > div {
+    align-items: stretch;
+    min-height: 600px;
+  }
+
+  .columns-feature.feature-50-50 > div > div,
+  .columns-feature.feature-50-50 > div > .columns-feature-media-col {
+    flex: 0 0 50%;
+    order: unset;
+  }
+
+  .columns-feature.feature-50-50 > div > .columns-feature-img-col {
+    position: relative;
+  }
+
+  .columns-feature.feature-50-50 .columns-feature-img-col :is(p, picture) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .columns-feature.feature-50-50 .columns-feature-img-col img {
+    aspect-ratio: auto;
+  }
+
+  .columns-feature.feature-50-50 > div > div:not(.columns-feature-img-col) {
+    box-sizing: border-box;
+    padding: 48px 8.5%;
+  }
+
+  .columns-feature.feature-50-50 h2,
+  .columns-feature.feature-50-50 h3 {
+    font-size: 48px;
+    line-height: 58px;
+  }
+
+  .columns-feature.feature-50-50 h1 {
+    font-size: 72px;
+    line-height: 80px;
+  }
+
+  .columns-feature.feature-50-50:has(h1) > div {
+    min-height: 480px;
+  }
+
+  .columns-feature.feature-50-50:has(h1) .columns-feature-img-col img {
+    aspect-ratio: auto;
+  }
+
+  /* FP flexible rows: two equal columns, 24px apart, inset 8.48%; copy 108px clear of the video */
+  .columns-feature.columns-feature-fp:is(.video-right, .alt) > div {
+    gap: 24px;
+    padding: 104px 8.48%;
+  }
+
+  .columns-feature.columns-feature-fp:is(.video-right, .alt) > div > div,
+  .columns-feature.columns-feature-fp:is(.video-right, .alt) > div > .columns-feature-media-col {
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+
+  .columns-feature.columns-feature-fp.video-right > div > div:not(.columns-feature-media-col) {
+    padding: 0 108px 0 0;
+  }
+
+  .columns-feature.columns-feature-fp.alt > div > div:not(.columns-feature-media-col) {
+    padding: 0 0 0 108px;
+  }
+
+  .columns-feature.columns-feature-fp:is(.video-right, .alt) h2,
+  .columns-feature.columns-feature-fp:is(.video-right, .alt) h3 {
+    font-size: 40px;
+    line-height: 54px;
+  }
+
+  .columns-feature.columns-feature-fp:is(.video-right, .alt) p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

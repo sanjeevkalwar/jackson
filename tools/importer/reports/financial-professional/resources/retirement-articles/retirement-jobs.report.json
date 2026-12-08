@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/retirement-jobs.html",
+  "path": "financial-professional/resources/retirement-articles/retirement-jobs",
+  "timestamp": "2026-12-08T00:23:45.030Z",
+  "title": "Why retirement jobs are more popular than ever",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

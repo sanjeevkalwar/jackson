@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/annuity-products/registered-index-linked-annuities.html",
+  "path": "financial-professional/annuity-products/registered-index-linked-annuities",
+  "timestamp": "2026-12-08T00:34:48.454Z",
+  "title": "Registered index-linked annuities | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "embed-video",
+    "cards-product",
+    "cards-product",
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "cards-product",
+    "cards-product"
+  ],
+  "fragments": [
+    "fragments/financial-professional/annuity-products/registered-index-linked-annuities/all-other-states",
+    "fragments/financial-professional/annuity-products/registered-index-linked-annuities/new-york-only"
+  ],
+  "importScript": "0e0c443eeec4"
+}

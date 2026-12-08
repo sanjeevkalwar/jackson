@@ -1,20 +1,233 @@
+/* Jackson footer: mobile first, desktop from 900px */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  --footer-beige: #dbcfc7;
+  --footer-grey: #474546;
+  --footer-plum: #3b052e;
+
+  background-color: var(--footer-beige);
+  color: var(--footer-grey);
+  font-family: var(--body-font-family);
 }
 
 footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  max-width: none;
+  padding: 0;
+}
+
+footer .footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer a:any-link {
+  color: inherit;
+}
+
+footer .footer-inner {
+  box-sizing: border-box;
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* link columns */
+footer .footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  padding: 0 30px;
+}
+
+footer .footer .footer-column-title {
+  margin-bottom: 10px;
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+footer .footer-column-links li {
+  line-height: 13px;
+}
+
+footer .footer-column-links li + li {
+  margin-top: 13px;
+}
+
+footer .footer-column-links a:any-link {
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 13px;
+  text-decoration: underline;
+}
+
+footer .footer-divider {
+  height: 1px;
+  margin: 30px 0;
+  border: 0;
+  background-color: var(--footer-plum);
+}
+
+/* copyright, legal links, social icons */
+footer .footer-misc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+footer .footer-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  font-size: 10.4px;
+  line-height: 14px;
+}
+
+footer .footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+}
+
+footer .footer-legal-links a:any-link {
+  padding: 0 1px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+footer .footer-social {
+  display: flex;
+  gap: 10px;
+}
+
+footer .footer-social a:any-link {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+footer .footer-social img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* disclosures band */
+footer .footer-bottom {
+  background-color: var(--footer-grey);
+  color: #fff;
+  font-size: 10.4px;
+  font-weight: 300;
+  line-height: 14px;
+}
+
+footer .footer-bottom .footer-inner {
+  display: flow-root;
+  padding: 30px 20px;
+}
+
+footer .footer .footer-badge {
+  float: right;
+  margin: 0 0 15px 15px;
+}
+
+footer .footer-badge img {
+  display: block;
+  width: 171px;
+  height: auto;
+}
+
+footer .footer .footer-notice {
+  clear: both;
+  margin-bottom: 15px;
+}
+
+footer .footer-notice strong {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid #fff;
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+footer .footer-disclosure a:any-link {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+footer .footer .footer-address {
+  margin-top: 20px;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-top .footer-inner {
+    padding: 20px 20px 30px;
+  }
+
+  footer .footer-columns {
+    grid-template-columns: repeat(3, 239px);
+    gap: 0 10px;
+    padding: 0;
+  }
+
+  footer .footer .footer-column-title {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  footer .footer-column-links li {
+    line-height: 20px;
+  }
+
+  footer .footer-column-links li + li {
+    margin-top: 10px;
+  }
+
+  footer .footer-column-links a:any-link {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  footer .footer-misc {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  footer .footer-legal {
+    flex-direction: row;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  footer .footer-legal-links {
+    gap: 10px;
+  }
+
+  footer .footer-bottom {
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  footer .footer .footer-badge {
+    margin-bottom: 0;
+  }
+
+  footer .footer .footer-notice {
+    clear: none;
+  }
+
+  footer .footer-notice strong {
+    font-size: 13px;
   }
 }

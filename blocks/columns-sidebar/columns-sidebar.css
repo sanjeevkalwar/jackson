@@ -1,0 +1,289 @@
+/* columns-sidebar: page main column (title hero + body copy) beside a links sidebar.
+   Values from the source .aside-layout computed styles (375 / 1440). */
+
+/* the source layout spans 1440px with its own 20px gutters */
+main > .section > .columns-sidebar-wrapper {
+  max-width: 1440px;
+  padding: 0;
+}
+
+.columns-sidebar {
+  padding: 0 20px;
+  color: #000;
+  font-family: var(--body-font-family);
+  font-size: 19px;
+  line-height: 26px;
+}
+
+.columns-sidebar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.columns-sidebar > div > div {
+  min-width: 0;
+}
+
+.columns-sidebar img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* typography */
+.columns-sidebar h1,
+.columns-sidebar h2,
+.columns-sidebar h3,
+.columns-sidebar h4 {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  color: var(--brand-plum);
+}
+
+.columns-sidebar h1 {
+  margin: 50px 0 52px;
+  font-size: 36.8px;
+  line-height: 44.8px;
+  color: var(--brand-red);
+}
+
+.columns-sidebar h2 {
+  margin: 30px 0 10px;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.columns-sidebar h3 {
+  margin: 30px 0 10px;
+  font-size: 27.2px;
+  line-height: 35.2px;
+}
+
+.columns-sidebar h4 {
+  margin: 11px 0 10px;
+  font-size: 19.2px;
+  line-height: 27.2px;
+}
+
+.columns-sidebar .columns-sidebar-main h4 {
+  color: #3b052e;
+}
+
+.columns-sidebar p {
+  margin: 0 0 15px;
+  font-size: 14px;
+  line-height: 20.8px;
+}
+
+.columns-sidebar .columns-sidebar-main a:any-link {
+  color: #000;
+  font-weight: 600;
+  text-decoration: underline 1px;
+}
+
+/* bullet list: red dots, plum lead-ins */
+.columns-sidebar ul {
+  margin: 0 0 15px;
+  padding: 0 0 0 46px;
+  list-style: none;
+}
+
+.columns-sidebar li {
+  position: relative;
+  margin: 0 0 13px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 26px;
+}
+
+.columns-sidebar li::before {
+  content: '';
+  position: absolute;
+  top: 6.5px;
+  left: -16px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background-color: var(--brand-red);
+}
+
+.columns-sidebar li strong,
+.columns-sidebar li b {
+  font-weight: 600;
+  color: var(--brand-plum);
+}
+
+/* sidebar */
+.columns-sidebar .columns-sidebar-aside {
+  padding: 40px 40px 30px;
+  background-color: var(--light-color);
+}
+
+.columns-sidebar .columns-sidebar-aside h4 {
+  margin: 0 0 10px;
+  color: var(--brand-plum);
+}
+
+.columns-sidebar .columns-sidebar-aside p {
+  margin: 0 0 30px;
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.columns-sidebar .columns-sidebar-aside p:has(a) {
+  margin: 0 0 10px;
+}
+
+/* main column: grid so the title and first image form the hero row */
+.columns-sidebar .columns-sidebar-main {
+  display: grid;
+  grid-template-columns:
+    [hero-start] 20px [content-start] 20px [h1-start] minmax(0, 1fr)
+    [h1-end] 20px [content-end] 20px [hero-end];
+  align-content: start;
+}
+
+.columns-sidebar .columns-sidebar-main > * {
+  grid-column: content-start / content-end;
+}
+
+.columns-sidebar .columns-sidebar-main:has(h1)::before {
+  content: '';
+  grid-column: hero-start / hero-end;
+  grid-row: 1;
+  margin-bottom: 2px;
+  background-color: var(--light-color);
+}
+
+.columns-sidebar .columns-sidebar-main > h1,
+.columns-sidebar .columns-sidebar-main > .prosemirror-editor h1,
+.columns-sidebar .columns-sidebar-main > .prosemirror-editor:has(h1) {
+  grid-column: h1-start / h1-end;
+  grid-row: 1;
+  align-self: center;
+}
+
+/* the hero image only shows on desktop (as in the source) */
+.columns-sidebar .columns-sidebar-main > p:has(picture),
+.columns-sidebar .columns-sidebar-main > .prosemirror-editor p:has(picture),
+.columns-sidebar .columns-sidebar-main > .prosemirror-editor:has(picture) {
+  display: none;
+  margin: 0;
+}
+
+/* arrow CTA links (source .cta-arrow-button) */
+main .columns-sidebar .columns-sidebar-aside a:any-link {
+  display: inline-block;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  padding: 3px 0 0 22px;
+  background: none;
+  color: #000;
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: left;
+  text-transform: uppercase;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+main .columns-sidebar .columns-sidebar-aside a:any-link::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 0.95em;
+  height: 0.95em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='none' stroke='%23eb0028' stroke-width='2'/%3E%3Cpath d='M6 10h7M10 6.5l3.5 3.5-3.5 3.5' fill='none' stroke='%23eb0028' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+main .columns-sidebar .columns-sidebar-aside a:any-link:hover,
+main .columns-sidebar .columns-sidebar-aside a:any-link:focus-visible {
+  color: var(--brand-red);
+}
+
+@media (width >= 900px) {
+  .columns-sidebar > div {
+    display: grid;
+    grid-template-columns: minmax(0, 976fr) minmax(0, 364fr);
+    align-items: stretch;
+    gap: 60px;
+  }
+
+  .columns-sidebar h1 {
+    margin: 0 0 62px;
+    font-size: 46px;
+    line-height: 56px;
+  }
+
+  .columns-sidebar h2 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .columns-sidebar h3 {
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  .columns-sidebar h4 {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .columns-sidebar p,
+  .columns-sidebar li {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .columns-sidebar .columns-sidebar-aside {
+    padding: 100px 60px 60px;
+  }
+
+  .columns-sidebar .columns-sidebar-aside p {
+    margin-bottom: 26px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .columns-sidebar .columns-sidebar-aside p:has(a) {
+    margin-bottom: 92px;
+  }
+
+  .columns-sidebar .columns-sidebar-main {
+    grid-template-columns:
+      [hero-start] 40px [h1-start] 40px [content-start] minmax(0, 468fr)
+      [h1-end] 40px [hero-end img-start] minmax(0, 368fr) [content-end] 20px [img-end];
+  }
+
+  .columns-sidebar .columns-sidebar-main:has(h1)::before {
+    margin-bottom: 62px;
+  }
+
+  .columns-sidebar .columns-sidebar-main > p:has(picture),
+  .columns-sidebar .columns-sidebar-main > .prosemirror-editor p:has(picture),
+  .columns-sidebar .columns-sidebar-main > .prosemirror-editor:has(picture) {
+    display: block;
+    grid-column: img-start / img-end;
+    grid-row: 1;
+    margin-bottom: 62px;
+  }
+
+  .columns-sidebar .columns-sidebar-main p:has(picture) img {
+    height: 190px;
+    object-fit: cover;
+  }
+
+  main .columns-sidebar .columns-sidebar-aside a:any-link {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  main .columns-sidebar .columns-sidebar-aside a:any-link::before {
+    top: 7px;
+  }
+}

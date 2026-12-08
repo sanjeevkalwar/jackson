@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/market-value-adjustment-rates.html",
+  "path": "annuities/market-value-adjustment-rates",
+  "timestamp": "2026-12-08T00:14:59.465Z",
+  "title": "MVA rates | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "account-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

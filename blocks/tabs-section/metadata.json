@@ -1,0 +1,34 @@
+{
+  "variantName": "tabs-section",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "list + heading + link + text"
+  },
+  "contentPattern": "Rows = tabs. Cell 1: tab label. Cell 2: panel content (heading, image, rich text, links/buttons) or a single link to a /fragments/ page for panels containing other blocks (cards, columns).",
+  "options": [],
+  "memberVariantIds": [
+    "v_0bdd50a0aad0-4",
+    "v_194910149592",
+    "v_0fcbe14c4ddd",
+    "v_d29aefda00a9",
+    "v_0bdd50a0aad0",
+    "v_0bdd50a0aad0-1",
+    "v_0bdd50a0aad0-2",
+    "v_0bdd50a0aad0-3",
+    "v_353160be026d",
+    "v_353160be026d-1",
+    "v_3ded1b6c5c85",
+    "v_3ded1b6c5c85-1",
+    "v_3ded1b6c5c85-2",
+    "v_591dd66f5373",
+    "v_9ecf73726c1e",
+    "v_a2b23e0cec91"
+  ],
+  "usage": "In-page tabbed sections (resource libraries, FAQ groupings, audience switchers).",
+  "reuseGuidance": "Default tabs block for content sections. Panels containing cards or other blocks should reference a fragment."
+}

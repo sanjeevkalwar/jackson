@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/the-jackson-difference/who-we-are.html",
+  "path": "the-jackson-difference/who-we-are",
+  "timestamp": "2026-12-08T00:07:38.360Z",
+  "title": "Who we are | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "hero-banner",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

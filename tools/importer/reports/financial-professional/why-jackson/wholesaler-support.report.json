@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/why-jackson/wholesaler-support.html",
+  "path": "financial-professional/why-jackson/wholesaler-support",
+  "timestamp": "2026-12-08T00:40:46.697Z",
+  "title": "Wholesaler support | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

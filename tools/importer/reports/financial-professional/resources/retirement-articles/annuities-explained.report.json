@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/annuities-explained.html",
+  "path": "financial-professional/resources/retirement-articles/annuities-explained",
+  "timestamp": "2026-12-08T00:22:31.022Z",
+  "title": "Annuities explained | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

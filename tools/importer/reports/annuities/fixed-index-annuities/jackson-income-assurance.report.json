@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/fixed-index-annuities/jackson-income-assurance.html",
+  "path": "annuities/fixed-index-annuities/jackson-income-assurance",
+  "timestamp": "2026-12-08T00:25:01.982Z",
+  "title": "Jackson Income Assurance Suite | Jackson",
+  "template": "product-landing-page",
+  "blocks": [
+    "tabs-product",
+    "columns-feature",
+    "cards-product"
+  ],
+  "fragmentBlocks": [
+    "hero-banner",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragments": [
+    "fragments/annuities/fixed-index-annuities/jackson-income-assurance/overview",
+    "fragments/annuities/fixed-index-annuities/jackson-income-assurance/product-highlights",
+    "fragments/annuities/fixed-index-annuities/jackson-income-assurance/income-tool"
+  ],
+  "importScript": "ebcf826ec970"
+}

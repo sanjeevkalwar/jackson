@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-research.html",
+  "path": "financial-professional/resources/retirement-research",
+  "timestamp": "2026-12-08T00:38:48.919Z",
+  "title": "Retirement research center | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "cards-product",
+    "columns-feature",
+    "cards-product",
+    "columns-feature",
+    "cards-product",
+    "columns-feature",
+    "cards-product",
+    "columns-feature",
+    "cards-product",
+    "columns-feature",
+    "cards-product",
+    "columns-feature"
+  ],
+  "fragments": [
+    "fragments/financial-professional/resources/retirement-research/family",
+    "fragments/financial-professional/resources/retirement-research/policy",
+    "fragments/financial-professional/resources/retirement-research/market",
+    "fragments/financial-professional/resources/retirement-research/healthcare",
+    "fragments/financial-professional/resources/retirement-research/inflation",
+    "fragments/financial-professional/resources/retirement-research/longevity"
+  ],
+  "importScript": "0e0c443eeec4"
+}
