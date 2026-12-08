@@ -118,6 +118,11 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  // section property "Anchor ID": the section becomes the target of same-page links (#anchor)
+  main.querySelectorAll(':scope > .section[data-anchor]').forEach((section) => {
+    const id = section.dataset.anchor.trim().replace(/^#/, '').replace(/\s+/g, '-');
+    if (id && !document.getElementById(id)) section.id = id;
+  });
   decorateBlocks(main);
   decorateButtons(main);
 }
