@@ -720,6 +720,13 @@ var CustomImportScript = (() => {
       return [];
     }
   }
+  function safeMatches(el, selector) {
+    try {
+      return el.matches(selector);
+    } catch (e) {
+      return false;
+    }
+  }
   function hasAuthorableContent2(el) {
     return Boolean(el.textContent.trim() || el.querySelector("img, picture, video, iframe, table"));
   }
@@ -845,6 +852,12 @@ var CustomImportScript = (() => {
         current = { root, style, isBand, elements: [child] };
         runs.push(current);
       });
+    });
+    const fullWidthSelectors = (template && template.blocks || []).filter((b) => b.name === "tabs-hero").flatMap((b) => b.instances || []);
+    runs.forEach((run) => {
+      if (run.style) return;
+      const hasFullWidthBlock = fullWidthSelectors.some((sel) => run.elements.some((el) => el.matches && safeMatches(el, sel) || safeQuery(el, sel)));
+      if (hasFullWidthBlock) run.style = "full-width";
     });
     return runs;
   }

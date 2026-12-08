@@ -48,6 +48,14 @@ function safeQueryAll(root, selector) {
   }
 }
 
+function safeMatches(el, selector) {
+  try {
+    return el.matches(selector);
+  } catch (e) {
+    return false;
+  }
+}
+
 function hasAuthorableContent(el) {
   return Boolean(el.textContent.trim() || el.querySelector('img, picture, video, iframe, table'));
 }
@@ -210,6 +218,16 @@ function buildRuns(document, template) {
       current = { root, style, isBand, elements: [child] };
       runs.push(current);
     });
+  });
+  // the homepage tabs hero runs edge to edge: its section gets the "full-width" style
+  const fullWidthSelectors = ((template && template.blocks) || [])
+    .filter((b) => b.name === 'tabs-hero')
+    .flatMap((b) => b.instances || []);
+  runs.forEach((run) => {
+    if (run.style) return;
+    const hasFullWidthBlock = fullWidthSelectors.some((sel) => run.elements
+      .some((el) => (el.matches && safeMatches(el, sel)) || safeQuery(el, sel)));
+    if (hasFullWidthBlock) run.style = 'full-width';
   });
   return runs;
 }

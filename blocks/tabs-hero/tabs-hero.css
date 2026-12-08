@@ -1,12 +1,19 @@
 /* homepage hero: background photo, white text panel, row of tabs (source: .hero-space.v3) */
 
-/* the hero runs edge to edge, like the source */
-main .section .tabs-hero-wrapper {
+/* The hero fills its section's content width. In a "Full width" section it runs edge to edge
+   (photo and red tab bar), like the source, while the text panel and the tabs line up with the
+   content of the other sections (max content width, same side space below it). */
+main > .section.full-width > .tabs-hero-wrapper {
   max-width: none;
-  padding: 0;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 
 .tabs-hero {
+  /* side space of the text panel and of the tabs (desktop) */
+  --tabs-hero-panel-inset: 20px;
+  --tabs-hero-tabs-inset: 0px;
+
   position: relative;
   overflow: hidden;
   margin: 0 0 -2px;
@@ -41,13 +48,13 @@ main .section .tabs-hero-wrapper {
   height: 100%;
 }
 
+/* the photo fills the whole hero width; any extra height is cropped evenly */
 .tabs-hero .tabs-hero-media img {
-  position: absolute;
-  top: 0;
-  right: -98px;
-  width: max(833px, calc(100% + 98px));
+  display: block;
+  width: 100%;
   max-width: none;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 .tabs-hero .tabs-hero-content {
@@ -127,9 +134,12 @@ main .section .tabs-hero-wrapper {
   color: var(--brand-red);
 }
 
-/* tab row: active white, inactive red */
+/* tab row: active white, inactive red, white gaps between tabs */
 .tabs-hero .tabs-hero-list {
   position: relative;
+}
+
+.tabs-hero .tabs-hero-tabs {
   display: flex;
   gap: 4px;
   overflow-x: auto;
@@ -174,23 +184,22 @@ main .section .tabs-hero-wrapper {
     line-height: 26px;
   }
 
+  main > .section.full-width .tabs-hero {
+    --tabs-hero-panel-inset: max(clamp(0px, (var(--section-max-width) - 100%) * 1000, var(--section-padding-inline) + var(--section-margin-inline)), (100% - var(--section-max-width)) / 2);
+    --tabs-hero-tabs-inset: var(--tabs-hero-panel-inset);
+  }
+
   /* desktop: the photo fills the hero behind the panel */
   .tabs-hero .tabs-hero-panel,
   .tabs-hero .tabs-hero-panel:not(:has(.tabs-hero-media)) {
     box-sizing: border-box;
     min-height: 380px;
-    padding: 81px 0 30px 20px;
+    padding: 81px var(--tabs-hero-panel-inset) 30px;
   }
 
   .tabs-hero .tabs-hero-media {
     inset: 0;
     height: auto;
-  }
-
-  .tabs-hero .tabs-hero-media img {
-    right: auto;
-    left: -1.53%;
-    width: 113%;
   }
 
   .tabs-hero .tabs-hero-content {
@@ -215,6 +224,12 @@ main .section .tabs-hero-wrapper {
 
   .tabs-hero .tabs-hero-content p:has(> a:only-child) {
     margin-top: 21px;
+  }
+
+  /* the red bar spans the block; the tabs sit within the content width */
+  .tabs-hero .tabs-hero-list {
+    padding-inline: var(--tabs-hero-tabs-inset);
+    background-color: var(--brand-red);
   }
 
   .tabs-hero .tabs-hero-list button {
