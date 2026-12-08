@@ -1,9 +1,10 @@
 /* hero-banner: values from the source computed styles (jackson.com spotlight / cta-icon-card) */
 
-/* full-bleed by default; looks that sit on the content gutter add it back below */
-main .section .hero-banner-wrapper {
+/* the banner fills its section's content width; in a "Full width" section it runs edge to edge */
+main > .section.full-width > .hero-banner-wrapper {
   max-width: none;
-  padding: 0;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 
 .hero-banner {
@@ -20,6 +21,12 @@ main .section .hero-banner-wrapper {
 
 .hero-banner .hero-banner-media p {
   margin: 0;
+}
+
+/* the cell (and a paragraph around the picture) passes the full height on to the photo */
+.hero-banner .hero-banner-media > div,
+.hero-banner .hero-banner-media p {
+  height: 100%;
 }
 
 .hero-banner .hero-banner-media picture,
@@ -79,12 +86,12 @@ main .hero-banner .hero-banner-actions a:any-link:focus-visible {
   color: var(--brand-red);
 }
 
-/* look: background-image (source spotlight: cover image inset 20px, white panel on top) */
+/* look: background-image (source spotlight: cover image across the content width, white panel on top) */
 .hero-banner.background-image {
   box-sizing: border-box;
   min-height: 536px;
   margin-top: 32px;
-  padding: 20px 40px;
+  padding: 20px;
 }
 
 .hero-banner.background-image .hero-banner-media,
@@ -92,10 +99,12 @@ main .hero-banner .hero-banner-actions a:any-link:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
 }
 
-.hero-banner.background-image .hero-banner-media {
-  inset: 0 20px;
+/* mobile: the photo is anchored to its right edge, as on the source */
+.hero-banner.background-image .hero-banner-media img {
+  object-position: right center;
 }
 
 .hero-banner.background-image .hero-banner-content {
@@ -330,12 +339,16 @@ main .hero-banner[class*='background-image-inset-panel'] .hero-banner-actions a:
     justify-content: center;
     min-height: 536px;
     margin-top: 92px;
-    padding: 20px 85px;
+    padding: 20px 65px;
   }
 
   .hero-banner.background-image .hero-banner-content {
     width: 574px;
     max-width: 100%;
+  }
+
+  .hero-banner.background-image .hero-banner-media img {
+    object-position: center;
   }
 
   .hero-banner.background-image h2 {

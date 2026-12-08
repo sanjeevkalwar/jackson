@@ -24,7 +24,9 @@ main > .section.full-width > .tabs-hero-wrapper {
 
 .tabs-hero .tabs-hero-panel {
   position: relative;
-  padding-top: 188px;
+
+  /* mobile: room for the photo band (half as tall as the hero is wide) */
+  padding-top: 50%;
 }
 
 .tabs-hero .tabs-hero-panel:not(:has(.tabs-hero-media)) {
@@ -35,11 +37,11 @@ main > .section.full-width > .tabs-hero-wrapper {
   display: none;
 }
 
-/* mobile: the photo shows as a band above the panel */
+/* the photo: anchored to the top and cropped at the bottom, as on the source */
 .tabs-hero .tabs-hero-media {
   position: absolute;
   inset: 0 0 auto;
-  height: 188px;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
 }
 
@@ -48,13 +50,18 @@ main > .section.full-width > .tabs-hero-wrapper {
   height: 100%;
 }
 
-/* the photo fills the whole hero width; any extra height is cropped evenly */
+/* mobile: zoomed in on the right-hand part of the photo (the people) */
 .tabs-hero .tabs-hero-media img {
+  position: absolute;
+  top: 0;
+  left: -96%;
   display: block;
-  width: 100%;
+  width: 222%;
   max-width: none;
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   object-fit: cover;
+  object-position: top center;
 }
 
 .tabs-hero .tabs-hero-content {
@@ -178,34 +185,58 @@ main > .section.full-width > .tabs-hero-wrapper {
   cursor: default;
 }
 
-@media (width >= 900px) {
-  .tabs-hero {
-    font-size: 19px;
-    line-height: 26px;
-  }
-
+/* tablet and desktop: the photo fills the hero behind the text panel */
+@media (width >= 600px) {
   main > .section.full-width .tabs-hero {
     --tabs-hero-panel-inset: max(clamp(0px, (var(--section-max-width) - 100%) * 1000, var(--section-padding-inline) + var(--section-margin-inline)), (100% - var(--section-max-width)) / 2);
-    --tabs-hero-tabs-inset: var(--tabs-hero-panel-inset);
+    --tabs-hero-tabs-inset: max(0px, (100% - var(--section-max-width)) / 2);
   }
 
-  /* desktop: the photo fills the hero behind the panel */
   .tabs-hero .tabs-hero-panel,
   .tabs-hero .tabs-hero-panel:not(:has(.tabs-hero-media)) {
     box-sizing: border-box;
-    min-height: 380px;
+    min-height: max(380px, 26vw);
     padding: 81px var(--tabs-hero-panel-inset) 30px;
   }
 
   .tabs-hero .tabs-hero-media {
     inset: 0;
-    height: auto;
+    aspect-ratio: auto;
   }
 
+  .tabs-hero .tabs-hero-media img {
+    left: -1.5%;
+    width: 113%;
+  }
+
+  /* white panel, centred on tablets */
   .tabs-hero .tabs-hero-content {
-    width: 54%;
+    width: min(762px, 100%);
+    margin-inline: auto;
     border: 1px solid #dadada;
     padding: 30px;
+  }
+
+  /* the red bar spans the block; the tabs sit within the content width */
+  .tabs-hero .tabs-hero-list {
+    padding-inline: var(--tabs-hero-tabs-inset);
+    background-color: var(--brand-red);
+  }
+
+  .tabs-hero .tabs-hero-list button {
+    flex: 1 1 0;
+    padding: 10px 5px;
+  }
+
+  .tabs-hero .tabs-hero-list button[aria-selected='true'] {
+    border-top: 1px solid transparent;
+  }
+}
+
+@media (width >= 900px) {
+  .tabs-hero {
+    font-size: 19px;
+    line-height: 26px;
   }
 
   .tabs-hero .tabs-hero-content h1 {
@@ -226,20 +257,15 @@ main > .section.full-width > .tabs-hero-wrapper {
     margin-top: 21px;
   }
 
-  /* the red bar spans the block; the tabs sit within the content width */
-  .tabs-hero .tabs-hero-list {
-    padding-inline: var(--tabs-hero-tabs-inset);
-    background-color: var(--brand-red);
-  }
-
   .tabs-hero .tabs-hero-list button {
-    flex: 1 1 0;
-    padding: 10px 5px;
     font-size: 19px;
     line-height: 26px;
   }
+}
 
-  .tabs-hero .tabs-hero-list button[aria-selected='true'] {
-    border-top: 1px solid transparent;
+/* desktop: the panel sits on the left, lined up with the page content */
+@media (width >= 1024px) {
+  .tabs-hero .tabs-hero-content {
+    margin-inline: 0;
   }
 }
