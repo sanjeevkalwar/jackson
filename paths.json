@@ -1,0 +1,8 @@
+{
+  "mappings": [
+    "/content/jackson/:/"
+  ],
+  "includes": [
+    "/content/jackson/"
+  ]
+}
