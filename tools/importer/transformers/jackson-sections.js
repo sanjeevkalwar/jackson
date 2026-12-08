@@ -126,6 +126,8 @@ function bandStyle(child) {
     if (node.classList && node.classList.contains('disclosure')) return 'disclosure';
     // article hero + body (title, date, share, floated photo, body text)
     if (node.classList && node.classList.contains('article-hero')) return 'article-hero';
+    // no-image hero (hero-banner "no-image"): the block paints its own band, edge to edge
+    if (node.classList && node.classList.contains('no-image-hero')) return 'full-width';
     const hex = inlineBackground(node);
     if (hex) return `bg-${hex}`;
     if (node.children.length !== 1) break;

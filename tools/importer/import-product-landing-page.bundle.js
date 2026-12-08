@@ -609,13 +609,16 @@ var CustomImportScript = (() => {
     }
     const heroImg = element.querySelector(".image-herospace__image img, .home-page-hero__image img, .product-header__image img");
     if (!bgUrl && heroImg && heroImg.getAttribute("src")) bgUrl = heroImg.getAttribute("src");
+    const noImageHero = element.matches(".no-image-hero") || Boolean(element.querySelector(":scope > .no-image-hero__wrapper"));
+    if (noImageHero) bgUrl = null;
     let variant = bgUrl ? "background-image" : "centered";
+    if (noImageHero) variant = "no-image";
     if (element.matches(".product-header") || element.querySelector(".product-header__block")) variant = "background-image-inset-panel";
     else if (element.matches(".flexible-content-area") || element.querySelector(":scope > .flexible-content-area__wrapper")) variant = "gradient";
-    const content = element.querySelector(".spotlight-wrapper, .cta-icon-card-block .card-content, .card-content, .image-herospace__content") || element;
+    const content = element.querySelector(".no-image-hero__content, .spotlight-wrapper, .cta-icon-card-block .card-content, .card-content, .image-herospace__content") || element;
     const titleEl = content.querySelector(".title h1, .title h2, .title h3, .title h4, h1, h2, h3, h4");
-    const ctas = [...content.querySelectorAll(".action a, .cta-arrow-button-wrapper a, a.primary-cta-button, .image-herospace__cta a, .product-header__link a")].filter((a, i, arr) => arr.indexOf(a) === i && a.textContent.trim());
-    const paras = [...content.querySelectorAll(".header > p, .description p, .description, .image-herospace__description p, .image-herospace__description, .home-page-hero__description p, .product-header__description p, .flexible-content-area__description p")].filter((p) => p.tagName === "P" || !p.querySelector("p")).filter((p) => p.textContent.replace(/ /g, " ").trim()).filter((p) => !ctas.some((a) => p.contains(a)));
+    const ctas = [...content.querySelectorAll(".action a, .cta-arrow-button-wrapper a, a.primary-cta-button, .image-herospace__cta a, .product-header__link a, .no-image-hero__link a")].filter((a, i, arr) => arr.indexOf(a) === i && a.textContent.trim());
+    const paras = [...content.querySelectorAll(".header > p, .description p, .description, .image-herospace__description p, .image-herospace__description, .home-page-hero__description p, .product-header__description p, .flexible-content-area__description p, .no-image-hero__description p")].filter((p) => p.tagName === "P" || !p.querySelector("p")).filter((p) => p.textContent.replace(/ /g, " ").trim()).filter((p) => !ctas.some((a) => p.contains(a)));
     const cells = [];
     const imageFrag = document.createDocumentFragment();
     if (bgUrl) {
@@ -1352,6 +1355,7 @@ var CustomImportScript = (() => {
       if (!/^(DIV|SECTION)$/.test(node.tagName)) break;
       if (node.classList && node.classList.contains("disclosure")) return "disclosure";
       if (node.classList && node.classList.contains("article-hero")) return "article-hero";
+      if (node.classList && node.classList.contains("no-image-hero")) return "full-width";
       const hex = inlineBackground(node);
       if (hex) return `bg-${hex}`;
       if (node.children.length !== 1) break;

@@ -480,7 +480,8 @@ const PAGE_TEMPLATE = {
     {
       "name": "hero-banner",
       "instances": [
-        "div.full-width-image-buffer.v1"
+        "div.full-width-image-buffer.v1",
+        "div.no-image-hero"
       ],
       "pageInstances": {
         "https://www.jackson.com/financial-professional/annuity-products/fixed-index-annuities.html": [

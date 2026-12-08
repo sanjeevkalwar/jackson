@@ -2,14 +2,15 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/resources/retirement-articles.html",
   "path": "financial-professional/resources/retirement-articles",
-  "timestamp": "2026-12-08T00:38:40.239Z",
+  "timestamp": "2026-12-08T12:01:08.540Z",
   "title": "Retirement articles and insights | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
     "article-filter",
     "cards-article",
-    "pagination"
+    "pagination",
+    "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

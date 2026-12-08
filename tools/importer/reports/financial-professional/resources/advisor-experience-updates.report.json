@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/resources/advisor-experience-updates.html",
   "path": "financial-professional/resources/advisor-experience-updates",
-  "timestamp": "2026-12-08T00:37:40.572Z",
+  "timestamp": "2026-12-08T12:00:05.467Z",
   "title": "Advisor experience updates | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
@@ -11,8 +11,9 @@
     "columns-feature",
     "columns-feature",
     "columns-feature",
-    "cards-icon"
+    "cards-icon",
+    "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

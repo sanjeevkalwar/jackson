@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/why-jackson/value-added-services.html",
   "path": "financial-professional/why-jackson/value-added-services",
-  "timestamp": "2026-12-08T00:40:39.246Z",
+  "timestamp": "2026-12-08T12:02:31.348Z",
   "title": "Value-added services | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
@@ -12,8 +12,9 @@
     "columns-feature",
     "cards-icon",
     "contact-form",
+    "hero-banner",
     "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

@@ -25,14 +25,30 @@
           "valueType": "string",
           "name": "image",
           "label": "Image",
-          "multi": false
+          "multi": false,
+          "condition": {
+            "!==": [
+              {
+                "var": "classes"
+              },
+              "no-image"
+            ]
+          }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "imageAlt",
           "label": "Alt",
-          "value": ""
+          "value": "",
+          "condition": {
+            "!==": [
+              {
+                "var": "classes"
+              },
+              "no-image"
+            ]
+          }
         },
         {
           "component": "richtext",
@@ -50,6 +66,10 @@
             {
               "name": "Default",
               "value": ""
+            },
+            {
+              "name": "No image (centred text on a solid background)",
+              "value": "no-image"
             },
             {
               "name": "Background Image",
@@ -83,7 +103,46 @@
               "name": "Background Image Inset Panel Grey",
               "value": "background-image-inset-panel-grey"
             }
-          ]
+          ],
+          "description": "No image: the title, text and button centred on a solid background (choose it below); the image is not used."
+        },
+        {
+          "component": "select",
+          "name": "classes_background",
+          "label": "Background",
+          "description": "Background behind the text of the No image hero. Default: Grey",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Grey (default)",
+              "value": ""
+            },
+            {
+              "name": "Sand",
+              "value": "bg-sand"
+            },
+            {
+              "name": "Blush",
+              "value": "bg-blush"
+            },
+            {
+              "name": "White",
+              "value": "bg-white"
+            },
+            {
+              "name": "Plum (white text)",
+              "value": "bg-plum"
+            }
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "no-image"
+            ]
+          }
         }
       ]
     }

@@ -743,6 +743,7 @@ var CustomImportScript = (() => {
       if (!/^(DIV|SECTION)$/.test(node.tagName)) break;
       if (node.classList && node.classList.contains("disclosure")) return "disclosure";
       if (node.classList && node.classList.contains("article-hero")) return "article-hero";
+      if (node.classList && node.classList.contains("no-image-hero")) return "full-width";
       const hex = inlineBackground(node);
       if (hex) return `bg-${hex}`;
       if (node.children.length !== 1) break;

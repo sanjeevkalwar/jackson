@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/annuity-products/variable-annuities.html",
   "path": "financial-professional/annuity-products/variable-annuities",
-  "timestamp": "2026-12-08T00:35:36.155Z",
+  "timestamp": "2026-12-08T11:57:49.494Z",
   "title": "Variable annuities | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
@@ -11,7 +11,8 @@
     "embed-video",
     "cards-product",
     "cards-product",
-    "tabs-section"
+    "tabs-section",
+    "hero-banner"
   ],
   "fragmentBlocks": [
     "cards-product",
@@ -23,5 +24,5 @@
     "fragments/financial-professional/annuity-products/variable-annuities/all-other-states",
     "fragments/financial-professional/annuity-products/variable-annuities/new-york-only"
   ],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

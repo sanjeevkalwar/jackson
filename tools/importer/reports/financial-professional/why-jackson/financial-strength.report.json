@@ -2,15 +2,16 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/why-jackson/financial-strength.html",
   "path": "financial-professional/why-jackson/financial-strength",
-  "timestamp": "2026-12-08T00:40:30.636Z",
+  "timestamp": "2026-12-08T12:02:24.137Z",
   "title": "Financial strength | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
     "columns-feature",
     "columns-feature",
     "cards-icon",
+    "hero-banner",
     "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

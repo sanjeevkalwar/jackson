@@ -2,12 +2,13 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/resources/retirement-research.html",
   "path": "financial-professional/resources/retirement-research",
-  "timestamp": "2026-12-08T00:38:48.919Z",
+  "timestamp": "2026-12-08T12:01:18.207Z",
   "title": "Retirement research center | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
     "columns-feature",
-    "tabs-section"
+    "tabs-section",
+    "hero-banner"
   ],
   "fragmentBlocks": [
     "cards-product",
@@ -31,5 +32,5 @@
     "fragments/financial-professional/resources/retirement-research/inflation",
     "fragments/financial-professional/resources/retirement-research/longevity"
   ],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

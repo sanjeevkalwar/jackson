@@ -2,15 +2,16 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/annuity-products/client-needs/legacy-planning.html",
   "path": "financial-professional/annuity-products/client-needs/legacy-planning",
-  "timestamp": "2026-12-08T00:30:27.872Z",
+  "timestamp": "2026-12-08T11:53:47.744Z",
   "title": "Legacy planning | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
     "columns-feature",
     "columns-feature",
     "columns-feature",
-    "cards-product"
+    "cards-product",
+    "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }
