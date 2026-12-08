@@ -2,15 +2,16 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/annuity-products/client-needs.html",
   "path": "financial-professional/annuity-products/client-needs",
-  "timestamp": "2026-12-08T00:29:32.607Z",
+  "timestamp": "2026-12-08T11:53:33.885Z",
   "title": "Client needs | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
     "columns-feature",
     "columns-feature",
     "embed-video",
-    "cards-icon"
+    "cards-icon",
+    "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

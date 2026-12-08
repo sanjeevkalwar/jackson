@@ -2,15 +2,16 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/why-jackson/customer-care.html",
   "path": "financial-professional/why-jackson/customer-care",
-  "timestamp": "2026-12-08T00:40:21.782Z",
+  "timestamp": "2026-12-08T12:02:15.949Z",
   "title": "Customer care | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
     "columns-feature",
     "cards-icon",
     "cards-product",
-    "cards-product"
+    "cards-product",
+    "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

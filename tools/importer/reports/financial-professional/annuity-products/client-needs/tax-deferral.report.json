@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/annuity-products/client-needs/tax-deferral.html",
   "path": "financial-professional/annuity-products/client-needs/tax-deferral",
-  "timestamp": "2026-12-08T00:31:34.393Z",
+  "timestamp": "2026-12-08T11:54:55.851Z",
   "title": "Tax deferral | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
@@ -10,7 +10,8 @@
     "columns-feature",
     "columns-feature",
     "cards-product",
-    "tabs-section"
+    "tabs-section",
+    "hero-banner"
   ],
   "fragmentBlocks": [
     "cards-product",
@@ -20,5 +21,5 @@
     "fragments/financial-professional/annuity-products/client-needs/tax-deferral/tax-management-resources",
     "fragments/financial-professional/annuity-products/client-needs/tax-deferral/obbba-resources"
   ],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

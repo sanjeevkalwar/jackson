@@ -8,6 +8,7 @@ var CustomImportScript = (() => {
   var __getOwnPropSymbols = Object.getOwnPropertySymbols;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
   var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __pow = Math.pow;
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __spreadValues = (a, b) => {
     for (var prop in b || (b = {}))
@@ -601,13 +602,16 @@ var CustomImportScript = (() => {
     }
     const heroImg = element.querySelector(".image-herospace__image img, .home-page-hero__image img, .product-header__image img");
     if (!bgUrl && heroImg && heroImg.getAttribute("src")) bgUrl = heroImg.getAttribute("src");
+    const noImageHero = element.matches(".no-image-hero") || Boolean(element.querySelector(":scope > .no-image-hero__wrapper"));
+    if (noImageHero) bgUrl = null;
     let variant = bgUrl ? "background-image" : "centered";
+    if (noImageHero) variant = "no-image";
     if (element.matches(".product-header") || element.querySelector(".product-header__block")) variant = "background-image-inset-panel";
     else if (element.matches(".flexible-content-area") || element.querySelector(":scope > .flexible-content-area__wrapper")) variant = "gradient";
-    const content = element.querySelector(".spotlight-wrapper, .cta-icon-card-block .card-content, .card-content, .image-herospace__content") || element;
+    const content = element.querySelector(".no-image-hero__content, .spotlight-wrapper, .cta-icon-card-block .card-content, .card-content, .image-herospace__content") || element;
     const titleEl = content.querySelector(".title h1, .title h2, .title h3, .title h4, h1, h2, h3, h4");
-    const ctas = [...content.querySelectorAll(".action a, .cta-arrow-button-wrapper a, a.primary-cta-button, .image-herospace__cta a, .product-header__link a")].filter((a, i, arr) => arr.indexOf(a) === i && a.textContent.trim());
-    const paras = [...content.querySelectorAll(".header > p, .description p, .description, .image-herospace__description p, .image-herospace__description, .home-page-hero__description p, .product-header__description p, .flexible-content-area__description p")].filter((p) => p.tagName === "P" || !p.querySelector("p")).filter((p) => p.textContent.replace(/ /g, " ").trim()).filter((p) => !ctas.some((a) => p.contains(a)));
+    const ctas = [...content.querySelectorAll(".action a, .cta-arrow-button-wrapper a, a.primary-cta-button, .image-herospace__cta a, .product-header__link a, .no-image-hero__link a")].filter((a, i, arr) => arr.indexOf(a) === i && a.textContent.trim());
+    const paras = [...content.querySelectorAll(".header > p, .description p, .description, .image-herospace__description p, .image-herospace__description, .home-page-hero__description p, .product-header__description p, .flexible-content-area__description p, .no-image-hero__description p")].filter((p) => p.tagName === "P" || !p.querySelector("p")).filter((p) => p.textContent.replace(/ /g, " ").trim()).filter((p) => !ctas.some((a) => p.contains(a)));
     const cells = [];
     const imageFrag = document.createDocumentFragment();
     if (bgUrl) {
@@ -2150,6 +2154,13 @@ var CustomImportScript = (() => {
       return [];
     }
   }
+  function safeMatches(el, selector) {
+    try {
+      return el.matches(selector);
+    } catch (e) {
+      return false;
+    }
+  }
   function hasAuthorableContent2(el) {
     return Boolean(el.textContent.trim() || el.querySelector("img, picture, video, iframe, table"));
   }
@@ -2199,6 +2210,7 @@ var CustomImportScript = (() => {
       if (!/^(DIV|SECTION)$/.test(node.tagName)) break;
       if (node.classList && node.classList.contains("disclosure")) return "disclosure";
       if (node.classList && node.classList.contains("article-hero")) return "article-hero";
+      if (node.classList && node.classList.contains("no-image-hero")) return "full-width";
       const hex = inlineBackground(node);
       if (hex) return `bg-${hex}`;
       if (node.children.length !== 1) break;
@@ -2209,6 +2221,49 @@ var CustomImportScript = (() => {
   function templateStyleFor(root, resolved) {
     const match = resolved.find(({ el }) => el === root.column || el === root.wrapper || el.parentElement === root.column && el.tagName === "SECTION");
     return match ? match.section.style || null : null;
+  }
+  var BACKGROUNDS = {
+    white: "ffffff",
+    grey: "ebebeb",
+    sand: "f1ece9",
+    tan: "d4b5a3",
+    beige: "dbcfc7",
+    blush: "f8f5f4",
+    "mid-grey": "e2e2e2",
+    silver: "dadada",
+    taupe: "e2d8d2",
+    "light-taupe": "eae2dd",
+    "pale-blush": "f6f0ed",
+    plum: "5c2642",
+    charcoal: "474546"
+  };
+  function backgroundFor(hex) {
+    const rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [r, g, b] = rgb(hex);
+    let best = null;
+    let bestDistance = Infinity;
+    Object.entries(BACKGROUNDS).forEach(([name, value]) => {
+      const [r2, g2, b2] = rgb(value);
+      const distance = __pow(r - r2, 2) + __pow(g - g2, 2) + __pow(b - b2, 2);
+      if (distance < bestDistance) {
+        best = name;
+        bestDistance = distance;
+      }
+    });
+    return best;
+  }
+  function metadataCells(style, url) {
+    const m = /^bg-([0-9a-f]{6})$/.exec(style);
+    if (!m) return { style };
+    let fp = false;
+    try {
+      fp = /\/financial-professional(\/|$)/.test(new URL(url).pathname);
+    } catch (e) {
+    }
+    const cells = {};
+    if (fp) cells.style = "full-width";
+    cells.background = backgroundFor(m[1]);
+    return cells;
   }
   function buildRuns(document, template) {
     const sections = template && template.sections || [];
@@ -2232,6 +2287,12 @@ var CustomImportScript = (() => {
         current = { root, style, isBand, elements: [child] };
         runs.push(current);
       });
+    });
+    const fullWidthSelectors = (template && template.blocks || []).filter((b) => b.name === "tabs-hero").flatMap((b) => b.instances || []);
+    runs.forEach((run) => {
+      if (run.style) return;
+      const hasFullWidthBlock = fullWidthSelectors.some((sel) => run.elements.some((el) => el.matches && safeMatches(el, sel) || safeQuery(el, sel)));
+      if (hasFullWidthBlock) run.style = "full-width";
     });
     return runs;
   }
@@ -2266,7 +2327,7 @@ var CustomImportScript = (() => {
         if (style) {
           const metadata = WebImporter.Blocks.createBlock(document, {
             name: "Section Metadata",
-            cells: { style }
+            cells: metadataCells(style, payload.params && payload.params.originalURL)
           });
           if (next) hr.parentElement.insertBefore(metadata, next);
           else hr.parentElement.appendChild(metadata);

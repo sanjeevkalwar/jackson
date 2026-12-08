@@ -2,12 +2,13 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/accessibility.html",
   "path": "financial-professional/accessibility",
-  "timestamp": "2026-12-08T00:41:04.672Z",
+  "timestamp": "2026-12-08T12:02:55.642Z",
   "title": "Accessibility | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
-    "account-form"
+    "account-form",
+    "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

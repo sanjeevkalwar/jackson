@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/bank/referral.html",
   "path": "financial-professional/bank/referral",
-  "timestamp": "2026-12-08T00:35:53.479Z",
+  "timestamp": "2026-12-08T11:58:06.508Z",
   "title": "Outreach for Growth - Banks | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
@@ -11,8 +11,9 @@
     "columns-feature",
     "cards-icon",
     "cards-icon",
+    "hero-banner",
     "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

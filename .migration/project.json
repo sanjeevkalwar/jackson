@@ -2,10 +2,14 @@
   "type": "xwalk",
   "sites": {
     "jackson": {
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json",
       "previewOrg": "sanjeevkalwar",
       "previewSite": "jackson",
-      "contentHostUrl": "author-p130360-e1272151.adobeaemcloud.com",
-      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+      "contentHostUrl": "author-p229119-e2404813.adobeaemcloud.com",
+      "aemSitePath": "/content/jackson",
+      "aemAssetsFolderPath": "/content/dam/jackson",
+      "aemSiteName": "jackson",
+      "aemSiteTitle": "jackson"
     }
   }
 }

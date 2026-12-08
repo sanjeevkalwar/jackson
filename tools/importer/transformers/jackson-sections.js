@@ -14,9 +14,11 @@
  *   - site rule: page text on a coloured band or in a box keeps its look through a section Style.
  *     Each direct child of a content root whose wrapper chain carries a non-white background
  *     (inline --bg-color / background-color / background, e.g. div.background-container >
- *     div.content-area > div.contents.bg-color) becomes its own section with style "bg-<hex>"
+ *     div.content-area > div.contents.bg-color) becomes its own section marked "bg-<hex>"
  *     (same convention as the template's "bg-dbcfc7"); adjacent bands of the same colour share one
- *     section, and the content between bands forms unstyled sections.
+ *     section, and the content between bands forms unstyled sections. In the Section Metadata a
+ *     "bg-<hex>" mark is written as the closest Section background option (plus the "full-width"
+ *     style on financial-professional pages); other marks (disclosure, article-hero) go to Style.
  *
  * beforeTransform (after block discovery, before parsing): inserts <hr> before every non-first
  * section, marking styled ones with data-excat-section-id / data-excat-section-style. A styled
@@ -43,6 +45,14 @@ function safeQueryAll(root, selector) {
     return Array.from(root.querySelectorAll(selector));
   } catch (e) {
     return [];
+  }
+}
+
+function safeMatches(el, selector) {
+  try {
+    return el.matches(selector);
+  } catch (e) {
+    return false;
   }
 }
 
@@ -116,6 +126,8 @@ function bandStyle(child) {
     if (node.classList && node.classList.contains('disclosure')) return 'disclosure';
     // article hero + body (title, date, share, floated photo, body text)
     if (node.classList && node.classList.contains('article-hero')) return 'article-hero';
+    // no-image hero (hero-banner "no-image"): the block paints its own band, edge to edge
+    if (node.classList && node.classList.contains('no-image-hero')) return 'full-width';
     const hex = inlineBackground(node);
     if (hex) return `bg-${hex}`;
     if (node.children.length !== 1) break;
@@ -131,6 +143,53 @@ function templateStyleFor(root, resolved) {
     || el === root.wrapper
     || (el.parentElement === root.column && el.tagName === 'SECTION'));
   return match ? match.section.style || null : null;
+}
+
+// Section background options (models/_section.json "background") and their colours. Band colours
+// ("bg-<hex>") become the closest option; the section Style field only holds layout styles.
+const BACKGROUNDS = {
+  white: 'ffffff',
+  grey: 'ebebeb',
+  sand: 'f1ece9',
+  tan: 'd4b5a3',
+  beige: 'dbcfc7',
+  blush: 'f8f5f4',
+  'mid-grey': 'e2e2e2',
+  silver: 'dadada',
+  taupe: 'e2d8d2',
+  'light-taupe': 'eae2dd',
+  'pale-blush': 'f6f0ed',
+  plum: '5c2642',
+  charcoal: '474546',
+};
+
+function backgroundFor(hex) {
+  const rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [r, g, b] = rgb(hex);
+  let best = null;
+  let bestDistance = Infinity;
+  Object.entries(BACKGROUNDS).forEach(([name, value]) => {
+    const [r2, g2, b2] = rgb(value);
+    const distance = (r - r2) ** 2 + (g - g2) ** 2 + (b - b2) ** 2;
+    if (distance < bestDistance) {
+      best = name;
+      bestDistance = distance;
+    }
+  });
+  return best;
+}
+
+// Section Metadata cells for a run style: "bg-<hex>" -> Section background (full width on the
+// financial-professional pages, whose bands span the screen), anything else -> Style.
+function metadataCells(style, url) {
+  const m = /^bg-([0-9a-f]{6})$/.exec(style);
+  if (!m) return { style };
+  let fp = false;
+  try { fp = /\/financial-professional(\/|$)/.test(new URL(url).pathname); } catch (e) { /* no URL */ }
+  const cells = {};
+  if (fp) cells.style = 'full-width';
+  cells.background = backgroundFor(m[1]);
+  return cells;
 }
 
 function buildRuns(document, template) {
@@ -161,6 +220,16 @@ function buildRuns(document, template) {
       current = { root, style, isBand, elements: [child] };
       runs.push(current);
     });
+  });
+  // the homepage tabs hero runs edge to edge: its section gets the "full-width" style
+  const fullWidthSelectors = ((template && template.blocks) || [])
+    .filter((b) => b.name === 'tabs-hero')
+    .flatMap((b) => b.instances || []);
+  runs.forEach((run) => {
+    if (run.style) return;
+    const hasFullWidthBlock = fullWidthSelectors.some((sel) => run.elements
+      .some((el) => (el.matches && safeMatches(el, sel)) || safeQuery(el, sel)));
+    if (hasFullWidthBlock) run.style = 'full-width';
   });
   return runs;
 }
@@ -200,7 +269,7 @@ export default function transform(hookName, element, payload) {
       if (style) {
         const metadata = WebImporter.Blocks.createBlock(document, {
           name: 'Section Metadata',
-          cells: { style },
+          cells: metadataCells(style, payload.params && payload.params.originalURL),
         });
         if (next) hr.parentElement.insertBefore(metadata, next);
         else hr.parentElement.appendChild(metadata);

@@ -1,9 +1,10 @@
 /* hero-banner: values from the source computed styles (jackson.com spotlight / cta-icon-card) */
 
-/* full-bleed by default; looks that sit on the content gutter add it back below */
-main .section .hero-banner-wrapper {
+/* the banner fills its section's content width; in a "Full width" section it runs edge to edge */
+main > .section.full-width > .hero-banner-wrapper {
   max-width: none;
-  padding: 0;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 
 .hero-banner {
@@ -20,6 +21,12 @@ main .section .hero-banner-wrapper {
 
 .hero-banner .hero-banner-media p {
   margin: 0;
+}
+
+/* the cell (and a paragraph around the picture) passes the full height on to the photo */
+.hero-banner .hero-banner-media > div,
+.hero-banner .hero-banner-media p {
+  height: 100%;
 }
 
 .hero-banner .hero-banner-media picture,
@@ -79,12 +86,12 @@ main .hero-banner .hero-banner-actions a:any-link:focus-visible {
   color: var(--brand-red);
 }
 
-/* look: background-image (source spotlight: cover image inset 20px, white panel on top) */
+/* look: background-image (source spotlight: cover image across the content width, white panel on top) */
 .hero-banner.background-image {
   box-sizing: border-box;
   min-height: 536px;
   margin-top: 32px;
-  padding: 20px 40px;
+  padding: 20px;
 }
 
 .hero-banner.background-image .hero-banner-media,
@@ -92,10 +99,12 @@ main .hero-banner .hero-banner-actions a:any-link:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
 }
 
-.hero-banner.background-image .hero-banner-media {
-  inset: 0 20px;
+/* mobile: the photo is anchored to its right edge, as on the source */
+.hero-banner.background-image .hero-banner-media img {
+  object-position: right center;
 }
 
 .hero-banner.background-image .hero-banner-content {
@@ -307,6 +316,136 @@ main .hero-banner[class*='background-image-inset-panel'] .hero-banner-actions a:
   line-height: 24px;
 }
 
+/* look: no image (source no-image-hero): title, text and button centred on a solid band.
+   The band fills the block (edge to edge in a "Full width" section); the text stays within
+   the max content width. Background option: bg-sand, bg-blush, bg-white, bg-plum (default grey). */
+.hero-banner.no-image {
+  --hero-banner-no-image-bg: var(--color-grey);
+  --hero-banner-no-image-title-color: var(--color-deep-plum);
+  --hero-banner-no-image-text-color: var(--color-black);
+  --hero-banner-no-image-text-width: 100%;
+
+  min-height: 0;
+  background-color: var(--hero-banner-no-image-bg);
+  color: var(--hero-banner-no-image-text-color);
+  text-align: center;
+}
+
+.hero-banner.no-image.bg-sand { --hero-banner-no-image-bg: var(--color-sand); }
+.hero-banner.no-image.bg-blush { --hero-banner-no-image-bg: var(--color-blush); }
+.hero-banner.no-image.bg-white { --hero-banner-no-image-bg: var(--color-white); }
+
+.hero-banner.no-image.bg-plum {
+  --hero-banner-no-image-bg: var(--color-plum);
+  --hero-banner-no-image-title-color: var(--color-white);
+  --hero-banner-no-image-text-color: var(--color-white);
+}
+
+.hero-banner.no-image .hero-banner-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--section-max-width);
+  margin-inline: auto;
+  padding: 72px 24px;
+}
+
+.hero-banner.no-image .hero-banner-content > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+}
+
+.hero-banner.no-image :is(h1, h2, h3, h4, h5, h6) {
+  width: 100%;
+  margin: 0 0 16px;
+  color: var(--hero-banner-no-image-title-color);
+  font-family: var(--heading-font-family);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 56px;
+}
+
+.hero-banner.no-image .hero-banner-content p {
+  width: var(--hero-banner-no-image-text-width);
+  margin: 0;
+  color: var(--hero-banner-no-image-text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.hero-banner.no-image .hero-banner-actions {
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.hero-banner.no-image .hero-banner-actions p {
+  width: auto;
+}
+
+/* button: the site's outlined pill (source primary-button); a bold link gets the red pill */
+
+/* other variants' button rules above never match a no-image banner */
+/* stylelint-disable no-descending-specificity */
+main .hero-banner.no-image .hero-banner-actions a:any-link {
+  margin: 0;
+  border: var(--button-border-width) solid var(--button-secondary-border);
+  border-radius: var(--button-radius);
+  padding: var(--button-padding);
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-color);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
+  text-transform: none;
+}
+
+main .hero-banner.no-image .hero-banner-actions a:any-link:hover,
+main .hero-banner.no-image .hero-banner-actions a:any-link:focus-visible {
+  border-color: var(--button-secondary-hover-border);
+  background-color: var(--button-secondary-hover-bg);
+  color: var(--button-secondary-hover-color);
+}
+
+main .hero-banner.no-image .hero-banner-actions a.primary:any-link {
+  border-color: var(--button-primary-border);
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-color);
+}
+
+main .hero-banner.no-image .hero-banner-actions a.primary:hover,
+main .hero-banner.no-image .hero-banner-actions a.primary:focus-visible {
+  border-color: var(--button-primary-hover-border);
+  background-color: var(--button-primary-hover-bg);
+  color: var(--button-primary-color);
+}
+/* stylelint-enable no-descending-specificity */
+
+/* no image, tablet: bigger title, text 75% wide */
+@media (width >= 768px) {
+  .hero-banner.no-image {
+    --hero-banner-no-image-text-width: 75%;
+  }
+
+  .hero-banner.no-image :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 72px;
+    line-height: 80px;
+  }
+}
+
+/* no image, desktop: more space around, text 45% wide */
+@media (width >= 1024px) {
+  .hero-banner.no-image {
+    --hero-banner-no-image-text-width: 45%;
+  }
+
+  .hero-banner.no-image .hero-banner-content {
+    padding: 80px 48px;
+  }
+}
+
 @media (width >= 900px) {
   .hero-banner {
     min-height: 300px;
@@ -316,12 +455,12 @@ main .hero-banner[class*='background-image-inset-panel'] .hero-banner-actions a:
     line-height: 26px;
   }
 
-  .hero-banner:not(.background-image, [class*='background-image-inset-panel'], .no-image) {
+  .hero-banner:not(.background-image, [class*='background-image-inset-panel'], .no-image, .hero-banner-no-media) {
     flex-direction: row-reverse;
     align-items: center;
   }
 
-  .hero-banner:not(.background-image, [class*='background-image-inset-panel'], .no-image) > div {
+  .hero-banner:not(.background-image, [class*='background-image-inset-panel'], .no-image, .hero-banner-no-media) > div {
     flex: 1;
   }
 
@@ -330,12 +469,16 @@ main .hero-banner[class*='background-image-inset-panel'] .hero-banner-actions a:
     justify-content: center;
     min-height: 536px;
     margin-top: 92px;
-    padding: 20px 85px;
+    padding: 20px 65px;
   }
 
   .hero-banner.background-image .hero-banner-content {
     width: 574px;
     max-width: 100%;
+  }
+
+  .hero-banner.background-image .hero-banner-media img {
+    object-position: center;
   }
 
   .hero-banner.background-image h2 {

@@ -82,7 +82,7 @@
 
 .cards-product .cards-product-card-link-columns {
   display: grid;
-  gap: 1rem;
+  gap: 16px;
 }
 
 /* default look: the whole product card is one link with a red circled arrow */
@@ -393,7 +393,7 @@ main .cards-product.grey-2 .cards-product-card-body a.button:any-link {
 
   .cards-product.link-columns .cards-product-card-link-columns > :not(:first-child) {
     border-left: 1px solid currentcolor;
-    padding-left: 1rem;
+    padding-left: 16px;
   }
 
   .cards-product.related .cards-product-card-body h3 {

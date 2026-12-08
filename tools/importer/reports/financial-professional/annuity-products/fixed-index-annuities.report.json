@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/annuity-products/fixed-index-annuities.html",
   "path": "financial-professional/annuity-products/fixed-index-annuities",
-  "timestamp": "2026-12-08T00:34:02.907Z",
+  "timestamp": "2026-12-08T11:55:58.813Z",
   "title": "Fixed index annuities | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
@@ -18,8 +18,9 @@
     "hero-banner",
     "hero-banner",
     "hero-banner",
+    "hero-banner",
     "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

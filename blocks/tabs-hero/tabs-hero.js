@@ -41,8 +41,11 @@ export default async function decorate(block) {
   tabBlockCnt += 1;
   const blockId = tabBlockCnt;
 
+  // tab bar (full width in a "Full width" section) holding the tabs (within the content width)
+  const tabbar = document.createElement('div');
+  tabbar.className = 'tabs-hero-list';
   const tablist = document.createElement('div');
-  tablist.className = 'tabs-hero-list';
+  tablist.className = 'tabs-hero-tabs';
   tablist.setAttribute('role', 'tablist');
   tablist.id = `tabs-hero-list-${blockId}`;
 
@@ -131,6 +134,7 @@ export default async function decorate(block) {
   });
 
   // the tab row sits below the hero panels
-  block.append(tablist);
+  tabbar.append(tablist);
+  block.append(tabbar);
   await Promise.all(fragmentLoads);
 }

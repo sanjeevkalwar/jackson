@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/financial-professional/independent.html",
   "path": "financial-professional/independent",
-  "timestamp": "2026-12-08T00:36:32.908Z",
+  "timestamp": "2026-12-08T11:58:48.645Z",
   "title": "Independent broker/dealer | Jackson",
   "template": "advisor-landing-page",
   "blocks": [
@@ -12,8 +12,9 @@
     "columns-feature",
     "cards-icon",
     "cards-product",
+    "hero-banner",
     "hero-banner"
   ],
   "fragmentBlocks": [],
-  "importScript": "0e0c443eeec4"
+  "importScript": "9f7a51743db8"
 }

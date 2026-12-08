@@ -26,6 +26,12 @@
           "description": "The label shown for this section in the Content Tree"
         },
         {
+          "component": "text",
+          "name": "anchor",
+          "label": "Anchor ID",
+          "description": "Optional ID used for same-page links, e.g. 'overview' for a link to #overview"
+        },
+        {
           "component": "multiselect",
           "name": "style",
           "label": "Style",
@@ -35,54 +41,93 @@
               "value": "highlight"
             },
             {
-              "name": "Plum",
-              "value": "bg-5c2642"
-            },
-            {
-              "name": "Tan",
-              "value": "bg-d4b5a3"
-            },
-            {
-              "name": "Mid grey",
-              "value": "bg-dadada"
-            },
-            {
-              "name": "Sand",
-              "value": "bg-dbcfc7"
-            },
-            {
-              "name": "Grey",
-              "value": "bg-e2e2e2"
-            },
-            {
-              "name": "bg-eae2dd",
-              "value": "bg-eae2dd"
-            },
-            {
-              "name": "Light grey",
-              "value": "bg-ebebeb"
-            },
-            {
-              "name": "Beige",
-              "value": "bg-f1ece9"
-            },
-            {
-              "name": "Blush",
-              "value": "bg-f6f0ed"
-            },
-            {
-              "name": "Light beige",
-              "value": "bg-f8f5f4"
-            },
-            {
               "name": "Disclosure",
               "value": "disclosure"
             },
             {
               "name": "Article",
               "value": "article-hero"
+            },
+            {
+              "name": "Narrow (960px desktop / 720px tablet)",
+              "value": "narrow"
+            },
+            {
+              "name": "Full width (background spans the screen)",
+              "value": "full-width"
             }
-          ]
+          ],
+          "description": "Highlight: light grey band. Disclosure: small grey legal text. Article: article title, date and floated photo. Narrow: content at most 960px (desktop) / 720px (tablet) wide. Full width: the section background spans the whole screen (otherwise it stays within the 1440px max section width). Blocks and text always stay within the max content width."
+        },
+        {
+          "component": "select",
+          "name": "background",
+          "label": "Section background",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "None",
+              "value": ""
+            },
+            {
+              "name": "White",
+              "value": "white"
+            },
+            {
+              "name": "Grey",
+              "value": "grey"
+            },
+            {
+              "name": "Sand",
+              "value": "sand"
+            },
+            {
+              "name": "Tan",
+              "value": "tan"
+            },
+            {
+              "name": "Beige",
+              "value": "beige"
+            },
+            {
+              "name": "Blush",
+              "value": "blush"
+            },
+            {
+              "name": "Mid grey",
+              "value": "mid-grey"
+            },
+            {
+              "name": "Silver",
+              "value": "silver"
+            },
+            {
+              "name": "Taupe",
+              "value": "taupe"
+            },
+            {
+              "name": "Light taupe",
+              "value": "light-taupe"
+            },
+            {
+              "name": "Pale blush",
+              "value": "pale-blush"
+            },
+            {
+              "name": "Plum (white text)",
+              "value": "plum"
+            },
+            {
+              "name": "Red gradient (white text)",
+              "value": "red-gradient"
+            },
+            {
+              "name": "Charcoal (white text)",
+              "value": "charcoal"
+            }
+          ],
+          "description": "Background color of the section, within the max section width or, with the Full width style, across the whole screen. Sections with a background get space above and below their content."
         }
       ]
     }

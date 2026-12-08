@@ -8,6 +8,7 @@ var CustomImportScript = (() => {
   var __getOwnPropSymbols = Object.getOwnPropertySymbols;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
   var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __pow = Math.pow;
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __spreadValues = (a, b) => {
     for (var prop in b || (b = {}))
@@ -686,6 +687,13 @@ var CustomImportScript = (() => {
       return [];
     }
   }
+  function safeMatches(el, selector) {
+    try {
+      return el.matches(selector);
+    } catch (e) {
+      return false;
+    }
+  }
   function hasAuthorableContent2(el) {
     return Boolean(el.textContent.trim() || el.querySelector("img, picture, video, iframe, table"));
   }
@@ -735,6 +743,7 @@ var CustomImportScript = (() => {
       if (!/^(DIV|SECTION)$/.test(node.tagName)) break;
       if (node.classList && node.classList.contains("disclosure")) return "disclosure";
       if (node.classList && node.classList.contains("article-hero")) return "article-hero";
+      if (node.classList && node.classList.contains("no-image-hero")) return "full-width";
       const hex = inlineBackground(node);
       if (hex) return `bg-${hex}`;
       if (node.children.length !== 1) break;
@@ -745,6 +754,49 @@ var CustomImportScript = (() => {
   function templateStyleFor(root, resolved) {
     const match = resolved.find(({ el }) => el === root.column || el === root.wrapper || el.parentElement === root.column && el.tagName === "SECTION");
     return match ? match.section.style || null : null;
+  }
+  var BACKGROUNDS = {
+    white: "ffffff",
+    grey: "ebebeb",
+    sand: "f1ece9",
+    tan: "d4b5a3",
+    beige: "dbcfc7",
+    blush: "f8f5f4",
+    "mid-grey": "e2e2e2",
+    silver: "dadada",
+    taupe: "e2d8d2",
+    "light-taupe": "eae2dd",
+    "pale-blush": "f6f0ed",
+    plum: "5c2642",
+    charcoal: "474546"
+  };
+  function backgroundFor(hex) {
+    const rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [r, g, b] = rgb(hex);
+    let best = null;
+    let bestDistance = Infinity;
+    Object.entries(BACKGROUNDS).forEach(([name, value]) => {
+      const [r2, g2, b2] = rgb(value);
+      const distance = __pow(r - r2, 2) + __pow(g - g2, 2) + __pow(b - b2, 2);
+      if (distance < bestDistance) {
+        best = name;
+        bestDistance = distance;
+      }
+    });
+    return best;
+  }
+  function metadataCells(style, url) {
+    const m = /^bg-([0-9a-f]{6})$/.exec(style);
+    if (!m) return { style };
+    let fp = false;
+    try {
+      fp = /\/financial-professional(\/|$)/.test(new URL(url).pathname);
+    } catch (e) {
+    }
+    const cells = {};
+    if (fp) cells.style = "full-width";
+    cells.background = backgroundFor(m[1]);
+    return cells;
   }
   function buildRuns(document, template) {
     const sections = template && template.sections || [];
@@ -768,6 +820,12 @@ var CustomImportScript = (() => {
         current = { root, style, isBand, elements: [child] };
         runs.push(current);
       });
+    });
+    const fullWidthSelectors = (template && template.blocks || []).filter((b) => b.name === "tabs-hero").flatMap((b) => b.instances || []);
+    runs.forEach((run) => {
+      if (run.style) return;
+      const hasFullWidthBlock = fullWidthSelectors.some((sel) => run.elements.some((el) => el.matches && safeMatches(el, sel) || safeQuery(el, sel)));
+      if (hasFullWidthBlock) run.style = "full-width";
     });
     return runs;
   }
@@ -802,7 +860,7 @@ var CustomImportScript = (() => {
         if (style) {
           const metadata = WebImporter.Blocks.createBlock(document, {
             name: "Section Metadata",
-            cells: { style }
+            cells: metadataCells(style, payload.params && payload.params.originalURL)
           });
           if (next) hr.parentElement.insertBefore(metadata, next);
           else hr.parentElement.appendChild(metadata);
