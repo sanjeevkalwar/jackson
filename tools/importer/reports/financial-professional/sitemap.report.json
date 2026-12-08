@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/sitemap.html",
+  "path": "financial-professional/sitemap",
+  "timestamp": "2026-12-08T00:40:14.715Z",
+  "title": "Sitemap | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

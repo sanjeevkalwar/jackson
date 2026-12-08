@@ -1,0 +1,19 @@
+{
+  "variantName": "embed-video",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + video"
+  },
+  "contentPattern": "Optional placeholder image row and a video URL row (YouTube, Vimeo, Brightcove/other player URL, or .mp4/.webm file).",
+  "options": [],
+  "memberVariantIds": [
+    "v_ed7ad9c5cc43"
+  ],
+  "usage": "Use for a single embedded video or video player/playlist from a hosted player URL.",
+  "reuseGuidance": "Reuse for any third-party video; the player (and any playlist) is provided by the embedded URL, not rebuilt."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities/elite-access-suite.html",
+  "path": "annuities/variable-annuities/elite-access-suite",
+  "timestamp": "2026-12-08T00:26:16.862Z",
+  "title": "Elite Access Suite | Jackson",
+  "template": "product-landing-page",
+  "blocks": [
+    "tabs-product",
+    "columns-feature",
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "hero-banner",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-product",
+    "cards-product"
+  ],
+  "fragments": [
+    "fragments/annuities/variable-annuities/elite-access-suite/overview",
+    "fragments/annuities/variable-annuities/elite-access-suite/product-highlights",
+    "fragments/annuities/variable-annuities/elite-access-suite/product-comparison",
+    "fragments/annuities/variable-annuities/elite-access-suite/all-other-states",
+    "fragments/annuities/variable-annuities/elite-access-suite/new-york-only"
+  ],
+  "importScript": "ebcf826ec970"
+}

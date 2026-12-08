@@ -1,0 +1,142 @@
+{
+  "definitions": [
+    {
+      "title": "Account Form",
+      "id": "account-form",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Account Form",
+              "model": "account-form",
+              "filter": "account-form"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Account Form Field",
+      "id": "account-form-field",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Account Form Field",
+              "model": "account-form-field"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "account-form",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Intro Text",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "submitLabel",
+          "label": "Submit Button Label",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "resetLabel",
+          "label": "Reset Button Label",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "account-form-field",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "label",
+          "label": "Label",
+          "value": "",
+          "required": true
+        },
+        {
+          "component": "select",
+          "name": "kind",
+          "value": "text",
+          "label": "Field Kind",
+          "options": [
+            {
+              "name": "Text",
+              "value": "text"
+            },
+            {
+              "name": "Email",
+              "value": "email"
+            },
+            {
+              "name": "Tel",
+              "value": "tel"
+            },
+            {
+              "name": "Number",
+              "value": "number"
+            },
+            {
+              "name": "Date",
+              "value": "date"
+            },
+            {
+              "name": "Textarea",
+              "value": "textarea"
+            },
+            {
+              "name": "Select",
+              "value": "select"
+            },
+            {
+              "name": "Radio",
+              "value": "radio"
+            },
+            {
+              "name": "Checkbox",
+              "value": "checkbox"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "options",
+          "label": "Choices (comma separated)",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "help",
+          "label": "Help Text",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "account-form",
+      "components": [
+        "account-form-field"
+      ]
+    }
+  ]
+}

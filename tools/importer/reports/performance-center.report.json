@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/performance-center.html",
+  "path": "performance-center",
+  "timestamp": "2026-12-08T00:14:42.964Z",
+  "title": "Performance center | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

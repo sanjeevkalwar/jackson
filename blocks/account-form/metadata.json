@@ -1,0 +1,22 @@
+{
+  "variantName": "account-form",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "field + text + video + button",
+    "purpose": "static shell of the account/contact message form (name, email, message, response method, reset/send)"
+  },
+  "contentPattern": {
+    "structure": "single-cell rows: intro text, submit label, reset label; then one row per form field: label | kind | choices | help text"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_b625863efd96"
+  ],
+  "usage": "Use for simple stacked contact/account request forms. Fields are authored as items; submission is not wired to a back end (an account-form:submit event is dispatched).",
+  "reuseGuidance": "Reuse for any single-column stacked form. Use contact-form for intro + form side by side, contact-us when a contact-details column (call/mail/fax) sits beside the form."
+}

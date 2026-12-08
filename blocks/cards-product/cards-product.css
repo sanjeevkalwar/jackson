@@ -1,0 +1,508 @@
+/* cards-product: values from the captured source looks (default, alt, magenta, gradient, grey, related) */
+
+.cards-product {
+  color: rgb(0 0 0);
+}
+
+.cards-product .cards-product-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-product .cards-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 318px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  background-color: #fff;
+}
+
+.cards-product .cards-product-card-image {
+  line-height: 0;
+}
+
+.cards-product .cards-product-card-image p {
+  margin: 0;
+}
+
+.cards-product .cards-product-card-image img {
+  width: 100%;
+  height: auto;
+}
+
+.cards-product .cards-product-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.cards-product .cards-product-card-body:empty {
+  display: none;
+}
+
+.cards-product .cards-product-card-body h3 {
+  margin: 0 0 8px;
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.cards-product .cards-product-card-body p {
+  margin: 0;
+  color: rgb(0 0 0);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-product .cards-product-card-body a:any-link {
+  color: rgb(0 0 0);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.cards-product .cards-product-card-cta:last-child {
+  margin-top: auto;
+}
+
+.cards-product .cards-product-card-links {
+  list-style: none;
+  padding: 0;
+}
+
+.cards-product .cards-product-card-link-columns {
+  display: grid;
+  gap: 1rem;
+}
+
+/* default look: the whole product card is one link with a red circled arrow */
+.cards-product .cards-product-card-link:any-link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  color: rgb(0 0 0);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.cards-product .cards-product-card-link .cards-product-card-body {
+  padding: 60px 32px 40px;
+}
+
+.cards-product .cards-product-card-link::after {
+  content: '';
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M1 6h11M7.5 1.5 12 6l-4.5 4.5' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 14px 12px;
+  transition: background-color 0.2s ease;
+}
+
+.cards-product .cards-product-card-link:hover::after,
+.cards-product .cards-product-card-link:focus-visible::after {
+  background-color: var(--brand-plum);
+}
+
+.cards-product .cards-product-card-link p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* alt: centered logo tiles, three per row */
+.cards-product.alt .cards-product-list {
+  gap: 40px;
+  padding: 65px 0 30px;
+}
+
+.cards-product.alt .cards-product-card {
+  flex: 0 0 256px;
+  justify-content: center;
+  min-height: 210px;
+  padding: 10px 30px;
+}
+
+.cards-product.alt .cards-product-card-image {
+  text-align: center;
+}
+
+/* magenta: dark plum promo cards with image, serif title and red CTA */
+.cards-product.magenta {
+  margin-top: 32px;
+}
+
+.cards-product.magenta .cards-product-list {
+  gap: 40px;
+  padding: 20px 0;
+}
+
+.cards-product.magenta .cards-product-card {
+  flex: 0 0 100%;
+  background-color: var(--brand-plum-dark);
+}
+
+.cards-product.magenta .cards-product-card-body {
+  padding: 30px 20px 20px;
+  color: rgb(255 255 255);
+  text-align: center;
+}
+
+.cards-product.magenta .cards-product-card-body h3 {
+  margin: 0 10px;
+  padding: 5px;
+  color: var(--brand-beige);
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+}
+
+.cards-product.magenta .cards-product-card-body p {
+  margin: 0 10px;
+  padding: 5px;
+  color: rgb(255 255 255);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+}
+
+.cards-product.magenta .cards-product-card-body .cards-product-card-cta {
+  margin: auto 0 0;
+  padding: 24px 0 0;
+}
+
+.cards-product.magenta .cards-product-card-cta a:any-link,
+main .cards-product.magenta .cards-product-card-cta a.button:any-link {
+  display: block;
+  box-sizing: border-box;
+  margin: 5px 0;
+  border: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 25px;
+  background-color: var(--brand-red);
+  color: rgb(255 255 255);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.cards-product.magenta .cards-product-card-cta a:hover,
+.cards-product.magenta .cards-product-card-cta a:focus-visible {
+  border-color: var(--brand-red);
+  background-color: #fff;
+  color: var(--brand-red);
+}
+
+/* grey (and grey-2): FP feature cards with image, white text and icon link on grey */
+.cards-product.grey .cards-product-list,
+.cards-product.grey-2 .cards-product-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.cards-product.grey .cards-product-card,
+.cards-product.grey-2 .cards-product-card {
+  background-color: var(--brand-grey);
+  color: rgb(255 255 255);
+}
+
+.cards-product.grey .cards-product-card-body,
+.cards-product.grey-2 .cards-product-card-body {
+  padding: 32px;
+}
+
+.cards-product.grey .cards-product-card-body h3,
+.cards-product.grey-2 .cards-product-card-body h3 {
+  margin: 0 0 16px;
+  color: rgb(255 255 255);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.cards-product.grey .cards-product-card-body p,
+.cards-product.grey-2 .cards-product-card-body p {
+  color: rgb(255 255 255);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-product.grey .cards-product-card-body .cards-product-card-cta,
+.cards-product.grey-2 .cards-product-card-body .cards-product-card-cta {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.cards-product.grey .cards-product-card-body a:any-link,
+.cards-product.grey-2 .cards-product-card-body a:any-link,
+main .cards-product.grey .cards-product-card-body a.button:any-link,
+main .cards-product.grey-2 .cards-product-card-body a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 1px 0;
+  background: none;
+  color: rgb(255 255 255);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: start;
+  text-decoration: none;
+  text-transform: none;
+}
+
+/* forward link: circled chevron after the label */
+.cards-product.grey .cards-product-card-cta a::after,
+.cards-product.grey-2 .cards-product-card-cta a::after {
+  content: '';
+  flex: 0 0 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8.25' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M7.5 5.5 11 9l-3.5 3.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* download link (PDF): down arrow to a bar before the label */
+.cards-product.grey .cards-product-card-cta a[href$=".pdf"],
+.cards-product.grey-2 .cards-product-card-cta a[href$=".pdf"] {
+  gap: 9px;
+}
+
+.cards-product.grey .cards-product-card-cta a[href$=".pdf"]::after,
+.cards-product.grey-2 .cards-product-card-cta a[href$=".pdf"]::after {
+  content: none;
+}
+
+.cards-product.grey .cards-product-card-cta a[href$=".pdf"]::before,
+.cards-product.grey-2 .cards-product-card-cta a[href$=".pdf"]::before {
+  content: '';
+  flex: 0 0 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5v10M3.75 7.25 8 11.5l4.25-4.25M2 14.75h12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.cards-product.grey .cards-product-card-cta a:hover,
+.cards-product.grey .cards-product-card-cta a:focus-visible,
+.cards-product.grey-2 .cards-product-card-cta a:hover,
+.cards-product.grey-2 .cards-product-card-cta a:focus-visible {
+  text-decoration: underline;
+}
+
+/* related: "You may also like" article tiles, beige, red underlined serif title, no badge */
+.cards-product.related .cards-product-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  padding: 0 30px;
+}
+
+.cards-product.related .cards-product-card {
+  padding: 20px;
+  background-color: var(--light-color);
+}
+
+.cards-product.related .cards-product-card-link::after {
+  content: none;
+}
+
+.cards-product.related .cards-product-card-link .cards-product-card-body {
+  padding: 0;
+}
+
+.cards-product.related .cards-product-card-body h3 {
+  margin: 0 0 5px;
+  color: var(--brand-red);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: underline;
+}
+
+.cards-product.related .cards-product-card-body p {
+  display: block;
+  overflow: visible;
+  font-size: 12.8px;
+  line-height: 16px;
+}
+
+/* gradient: FP icon-card tiles, red-to-plum diagonal, white title and description */
+.cards-product.gradient .cards-product-card {
+  flex-basis: 100%;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, var(--brand-red) 0%, #780018 50%, var(--brand-plum) 100%);
+}
+
+.cards-product.gradient .cards-product-card-link::after {
+  content: none;
+}
+
+/* the source link keeps black; its title and description are white */
+.cards-product.gradient .cards-product-card-body h3,
+.cards-product.gradient .cards-product-card-body p {
+  color: rgb(255 255 255);
+}
+
+.cards-product.gradient .cards-product-card-link .cards-product-card-body {
+  padding: 40px 36px;
+}
+
+.cards-product.gradient .cards-product-card-body h3 {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.cards-product.gradient .cards-product-card-link:hover h3,
+.cards-product.gradient .cards-product-card-link:focus-visible h3 {
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  .cards-product .cards-product-card-link-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-product.grey .cards-product-list,
+  .cards-product.grey-2 .cards-product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards-product.link-columns .cards-product-card-link-columns > :not(:first-child) {
+    border-left: 1px solid currentcolor;
+    padding-left: 1rem;
+  }
+
+  .cards-product.related .cards-product-card-body h3 {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .cards-product.related .cards-product-card-body p {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-product .cards-product-list {
+    justify-content: flex-start;
+  }
+
+  .cards-product .cards-product-card-body h3 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .cards-product .cards-product-card-link .cards-product-card-body {
+    padding: 136px 40px 40px;
+  }
+
+  .cards-product .cards-product-card-link::after {
+    top: 40px;
+    right: 40px;
+  }
+
+  .cards-product .cards-product-card-link p {
+    display: block;
+    overflow: visible;
+  }
+
+  .cards-product.alt .cards-product-list {
+    justify-content: center;
+  }
+
+  .cards-product.alt .cards-product-card {
+    flex-basis: 358px;
+    padding: 10px 15px;
+  }
+
+  .cards-product.magenta {
+    margin-top: 92px;
+  }
+
+  .cards-product.magenta .cards-product-list {
+    justify-content: center;
+  }
+
+  .cards-product.magenta .cards-product-card {
+    flex-basis: 371px;
+  }
+
+  .cards-product.magenta .cards-product-card-body p {
+    line-height: 26px;
+  }
+
+  .cards-product.magenta .cards-product-card-cta a:any-link,
+  main .cards-product.magenta .cards-product-card-cta a.button:any-link {
+    display: inline-block;
+    line-height: 26px;
+  }
+
+  .cards-product.gradient .cards-product-list {
+    justify-content: center;
+  }
+
+  .cards-product.gradient .cards-product-card {
+    flex-basis: 318px;
+  }
+
+  .cards-product.gradient .cards-product-card-link .cards-product-card-body {
+    padding: 184px 40px 40px;
+  }
+
+  .cards-product.gradient .cards-product-card-body h3 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .cards-product.grey .cards-product-list,
+  .cards-product.grey-2 .cards-product-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards-product.grey .cards-product-card-body h3,
+  .cards-product.grey-2 .cards-product-card-body h3 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .cards-product.grey .cards-product-card-body .cards-product-card-cta,
+  .cards-product.grey-2 .cards-product-card-body .cards-product-card-cta {
+    padding-top: 24px;
+  }
+
+  .cards-product.related .cards-product-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 60px;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-product.related .cards-product-list {
+    padding: 0;
+  }
+}

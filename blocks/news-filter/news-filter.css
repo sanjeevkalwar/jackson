@@ -1,0 +1,99 @@
+/* news-filter: press-release listing header (heading + "View by Year" select) */
+.news-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid #cdc9c8;
+  background-color: #f8f5f4;
+  color: var(--text-color);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.news-filter .news-filter-heading h1,
+.news-filter .news-filter-heading h2,
+.news-filter .news-filter-heading h3,
+.news-filter .news-filter-heading h4,
+.news-filter .news-filter-heading h5,
+.news-filter .news-filter-heading h6 {
+  margin: 5px;
+  color: var(--brand-plum);
+  font-family: var(--heading-font-family);
+  font-size: 27.2px;
+  font-weight: 700;
+  line-height: 35.2px;
+  text-align: left;
+}
+
+.news-filter .news-filter-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 10px;
+}
+
+.news-filter .news-filter-control select {
+  appearance: none;
+  box-sizing: border-box;
+  width: 130px;
+  height: 61px;
+  margin: 0;
+  padding: 0 44px 0 10px;
+  border: 1px solid #e2e2e2;
+  border-bottom: 4px solid #4c516d;
+  border-radius: 3px 3px 0 0;
+  background: #f8f8f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7' viewBox='0 0 14 7'%3E%3Cpath d='M0 0h14L7 7z' fill='%234c516d'/%3E%3C/svg%3E") no-repeat right 20px center / 14px 7px;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.news-filter .news-filter-control select:focus-visible {
+  outline: 2px solid #4c516d;
+  outline-offset: 2px;
+}
+
+.news-filter .news-filter-control label {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding-right: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20.8px;
+}
+
+@media (width >= 900px) {
+  .news-filter {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .news-filter .news-filter-heading h1,
+  .news-filter .news-filter-heading h2,
+  .news-filter .news-filter-heading h3,
+  .news-filter .news-filter-heading h4,
+  .news-filter .news-filter-heading h5,
+  .news-filter .news-filter-heading h6 {
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  .news-filter .news-filter-control {
+    padding-left: 15px;
+    border-left: 1px solid #cdc9c8;
+  }
+
+  .news-filter .news-filter-control select {
+    height: 66px;
+  }
+
+  .news-filter .news-filter-control label {
+    margin-bottom: 5px;
+    font-size: 20px;
+    line-height: 26px;
+  }
+}

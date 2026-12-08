@@ -1,0 +1,19 @@
+{
+  "variantName": "accordion-tiles",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading"
+  },
+  "contentPattern": "Item rows of [logo image | label | body]; renders as a responsive 1/2/3-column grid of tiles that expand to show the body.",
+  "options": [],
+  "memberVariantIds": [
+    "v_77d5b6d33fc0"
+  ],
+  "usage": "Use for partner/manager logo grids where each tile reveals details on click.",
+  "reuseGuidance": "Reuse for any logo or icon tile grid with expandable detail; logo and body are optional."
+}

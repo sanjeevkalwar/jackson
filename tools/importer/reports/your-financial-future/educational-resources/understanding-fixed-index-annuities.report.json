@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/understanding-fixed-index-annuities.html",
+  "path": "your-financial-future/educational-resources/understanding-fixed-index-annuities",
+  "timestamp": "2026-12-08T00:20:50.493Z",
+  "title": "Fixed index annuities for retirement | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product",
+    "columns-feature"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

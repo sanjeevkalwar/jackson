@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/fixed-index-annuities/jackson-fixed-index-accumulation.html",
+  "path": "annuities/fixed-index-annuities/jackson-fixed-index-accumulation",
+  "timestamp": "2026-12-08T00:27:54.832Z",
+  "title": "Jackson Fixed Index Accumulation Suite | Jackson",
+  "template": "product-landing-page",
+  "blocks": [
+    "tabs-product",
+    "columns-feature",
+    "cards-product"
+  ],
+  "fragmentBlocks": [
+    "hero-banner",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragments": [
+    "fragments/annuities/fixed-index-annuities/jackson-fixed-index-accumulation/overview",
+    "fragments/annuities/fixed-index-annuities/jackson-fixed-index-accumulation/product-highlights",
+    "fragments/annuities/fixed-index-annuities/jackson-fixed-index-accumulation/product-comparison"
+  ],
+  "importScript": "ebcf826ec970"
+}

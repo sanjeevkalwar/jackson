@@ -1,0 +1,59 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "heading + text + link"
+  },
+  "contentPattern": "Row 1: image (optional). Row 2: heading, text, CTA links.",
+  "options": [
+    {
+      "class": "background-image",
+      "label": "Background Image"
+    },
+    {
+      "class": "centered",
+      "label": "Centered"
+    },
+    {
+      "class": "gradient",
+      "label": "Gradient"
+    },
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "background-image-inset-panel",
+      "label": "Background Image Inset Panel"
+    },
+    {
+      "class": "background-image-inset-panel-blue",
+      "label": "Background Image Inset Panel Blue"
+    },
+    {
+      "class": "background-image-inset-panel-2",
+      "label": "Background Image Inset Panel 2"
+    },
+    {
+      "class": "background-image-inset-panel-grey",
+      "label": "Background Image Inset Panel Grey"
+    }
+  ],
+  "memberVariantIds": [
+    "v_94020c7dbd6a",
+    "v_6f87b7a6361b",
+    "v_5625ab7891ac",
+    "v_abcd6e7c0165",
+    "v_3c7cb897641c",
+    "v_512553cd140d",
+    "v_5cbafd7a724d",
+    "v_a7a9bcab151c"
+  ],
+  "usage": "Page-top banner with optional image and a text panel (heading, text, CTA links).",
+  "reuseGuidance": "background-image: image fills the block, text on a white panel at left. background-image-inset-panel(-2/-blue/-grey): wide coloured panel over the image with CTA on the right. centered/gradient/dark: text-only banners."
+}

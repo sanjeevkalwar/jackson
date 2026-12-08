@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professionals/get-appointed.html",
+  "path": "financial-professionals/get-appointed",
+  "timestamp": "2026-12-08T00:12:54.836Z",
+  "title": "Get appointed | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "columns-feature",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

@@ -1,0 +1,81 @@
+/* source: .pagination-control__items / .pagination-control__item */
+.pagination {
+  width: fit-content;
+  margin-inline: auto;
+  color: rgb(0 0 0);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.pagination .pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination .pagination-list li {
+  display: flex;
+  margin: 0;
+}
+
+.pagination .pagination-page > a,
+.pagination .pagination-page > span,
+.pagination .pagination-step > a,
+.pagination .pagination-step > span {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 10px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* first / previous / next / last */
+.pagination .pagination-step > a,
+.pagination .pagination-step > span {
+  width: 30px;
+  height: 30px;
+  color: var(--brand-red);
+
+  /* source uses Line Awesome angle glyphs; text glyphs stand in, lighter weight */
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.pagination .pagination-step > [aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* page numbers */
+.pagination .pagination-page > a,
+.pagination .pagination-page > span {
+  width: 48px;
+  height: 48px;
+  color: var(--text-color);
+  font-weight: 400;
+}
+
+.pagination .pagination-page > a:hover {
+  color: var(--brand-red);
+}
+
+.pagination .pagination-page.active > span {
+  border-color: var(--brand-red);
+  font-weight: 700;
+}
+
+.pagination .pagination-list a:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}

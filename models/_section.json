@@ -33,6 +33,54 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Plum",
+              "value": "bg-5c2642"
+            },
+            {
+              "name": "Tan",
+              "value": "bg-d4b5a3"
+            },
+            {
+              "name": "Mid grey",
+              "value": "bg-dadada"
+            },
+            {
+              "name": "Sand",
+              "value": "bg-dbcfc7"
+            },
+            {
+              "name": "Grey",
+              "value": "bg-e2e2e2"
+            },
+            {
+              "name": "bg-eae2dd",
+              "value": "bg-eae2dd"
+            },
+            {
+              "name": "Light grey",
+              "value": "bg-ebebeb"
+            },
+            {
+              "name": "Beige",
+              "value": "bg-f1ece9"
+            },
+            {
+              "name": "Blush",
+              "value": "bg-f6f0ed"
+            },
+            {
+              "name": "Light beige",
+              "value": "bg-f8f5f4"
+            },
+            {
+              "name": "Disclosure",
+              "value": "disclosure"
+            },
+            {
+              "name": "Article",
+              "value": "article-hero"
             }
           ]
         }
@@ -50,7 +98,39 @@
         "hero",
         "cards",
         "columns",
-        "fragment"
+        "fragment",
+        "accordion-image",
+        "accordion-tiles",
+        "accordion-toggle",
+        "account-form",
+        "article-filter",
+        "cards-article",
+        "cards-icon",
+        "cards-leader",
+        "cards-partner",
+        "cards-product",
+        "cards-tool",
+        "cards-video",
+        "columns-feature",
+        "columns-sidebar",
+        "contact-form",
+        "contact-us",
+        "embed-video",
+        "expense-calculator",
+        "forms-finder",
+        "hero-banner",
+        "hero-page",
+        "integration-filter",
+        "news-filter",
+        "office-locations",
+        "pagination",
+        "product-match-gate",
+        "product-toolbar",
+        "social-share",
+        "table-comparison",
+        "tabs-hero",
+        "tabs-product",
+        "tabs-section"
       ]
     }
   ]

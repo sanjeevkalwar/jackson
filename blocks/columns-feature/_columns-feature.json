@@ -1,0 +1,100 @@
+{
+  "definitions": [
+    {
+      "title": "Columns Feature",
+      "id": "columns-feature",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/columns/v1/columns",
+            "template": {
+              "columns": "2",
+              "rows": "1"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "columns-feature",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "columns",
+          "value": "",
+          "label": "Columns"
+        },
+        {
+          "component": "text",
+          "valueType": "number",
+          "name": "rows",
+          "value": "",
+          "label": "Rows"
+        },
+        {
+          "component": "select",
+          "name": "classes",
+          "value": "",
+          "label": "Options",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Image Left",
+              "value": "image-left"
+            },
+            {
+              "name": "Alt",
+              "value": "alt"
+            },
+            {
+              "name": "Wide Media",
+              "value": "wide-media"
+            },
+            {
+              "name": "Dark",
+              "value": "dark"
+            },
+            {
+              "name": "Grey",
+              "value": "grey"
+            },
+            {
+              "name": "Video Right",
+              "value": "video-right"
+            },
+            {
+              "name": "Wide Media 2",
+              "value": "wide-media-2"
+            },
+            {
+              "name": "Wide Text 2",
+              "value": "wide-text-2"
+            },
+            {
+              "name": "Wide Text",
+              "value": "wide-text"
+            },
+            {
+              "name": "Stats",
+              "value": "stats"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "columns-feature",
+      "components": [
+        "column"
+      ]
+    }
+  ]
+}

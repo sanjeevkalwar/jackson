@@ -1,0 +1,507 @@
+/*
+ * cards-icon: icon + heading + text cards (source: jackson.com .cta-icon-card).
+ * Values come from the source computed styles (migration-work/cards-icon-extracted.css).
+ * Mobile first; desktop layout in @media (width >= 900px).
+ *   default      three-column row of icon-left cards
+ *   icon-left-2  single card, icon outside a light box with an arrow link
+ *   icon-left-3  two vertically centred cards with a red primary CTA
+ */
+
+.cards-icon {
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  line-height: 20.8px;
+  text-align: left;
+}
+
+.cards-icon ul:has(.cards-icon-card) {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-icon .cards-icon-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 40px 0 40px 20px;
+}
+
+/* icon */
+.cards-icon .cards-icon-card-image {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.cards-icon .cards-icon-card-image p {
+  margin: 0;
+}
+
+.cards-icon .cards-icon-card-image img {
+  display: block;
+  width: 45px;
+  height: 45px;
+  object-fit: fill;
+}
+
+/* text */
+.cards-icon .cards-icon-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cards-icon .cards-icon-card-body:empty {
+  display: none;
+}
+
+.cards-icon .cards-icon-card-body h1,
+.cards-icon .cards-icon-card-body h2,
+.cards-icon .cards-icon-card-body h3,
+.cards-icon .cards-icon-card-body h4,
+.cards-icon .cards-icon-card-body h5,
+.cards-icon .cards-icon-card-body h6 {
+  margin: 0 0 10px;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: 19.2px;
+  font-weight: 400;
+  line-height: 27.2px;
+}
+
+.cards-icon .cards-icon-card-body p,
+.cards-icon .cards-icon-card-body ul,
+.cards-icon .cards-icon-card-body ol {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+/* icon-left-2: icon beside a light box, uppercase underlined arrow link */
+.cards-icon.icon-left-2 {
+  margin-top: 32px;
+}
+
+.cards-icon.icon-left-2 .cards-icon-card {
+  gap: 15px;
+  padding: 40px 12px 40px 20px;
+}
+
+.cards-icon.icon-left-2 .cards-icon-card-image {
+  padding-top: 30px;
+}
+
+.cards-icon.icon-left-2 .cards-icon-card-body {
+  padding: 30px 10px 30px 25px;
+  background-color: #f8f5f4;
+}
+
+.cards-icon.icon-left-2 .cards-icon-card-cta {
+  margin-top: 10px;
+}
+
+.cards-icon.icon-left-2 .cards-icon-card-cta a:any-link {
+  position: relative;
+  display: inline-block;
+  padding: 3px 0 0 22px;
+  color: #000;
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-decoration: underline 1px;
+  text-transform: uppercase;
+}
+
+.cards-icon.icon-left-2 .cards-icon-card-cta a:any-link::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-40%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='none' stroke='%23eb0028' stroke-width='2'/%3E%3Cpath d='M6 10h7M10 6.5l3.5 3.5-3.5 3.5' fill='none' stroke='%23eb0028' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.cards-icon.icon-left-2 .cards-icon-card-cta a:hover,
+.cards-icon.icon-left-2 .cards-icon-card-cta a:focus-visible {
+  color: var(--brand-red);
+}
+
+/* icon-left-3: stacked on mobile, two centred columns on desktop, red primary CTA */
+.cards-icon.icon-left-3 .cards-icon-card {
+  gap: 40px;
+  padding: 65px 42px 65px 0;
+}
+
+.cards-icon.icon-left-3 .cards-icon-card-cta {
+  margin-top: 46px;
+}
+
+.cards-icon.icon-left-3 .cards-icon-card-cta a:any-link {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 100%;
+  margin: 5px 0;
+  border: 2px solid transparent;
+  padding: 8px 25px;
+  background-color: var(--brand-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cards-icon.icon-left-3 .cards-icon-card-cta a:hover,
+.cards-icon.icon-left-3 .cards-icon-card-cta a:focus-visible {
+  border-color: var(--brand-red);
+  background-color: #fff;
+  color: var(--brand-red);
+}
+
+/*
+ * icon-top: icon centred above centred text (source .cta-icon-card .icon-layout-top).
+ * The icon keeps the asset's own size (56px or 136px in the source) and shows at half size on mobile.
+ */
+.cards-icon.icon-top ul:has(.cards-icon-card) {
+  row-gap: 40px;
+}
+
+.cards-icon.icon-top .cards-icon-card {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 10px;
+  text-align: center;
+}
+
+.cards-icon.icon-top .cards-icon-card-image img {
+  width: auto;
+  max-width: 50%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.cards-icon.icon-top .cards-icon-card-body {
+  align-self: stretch;
+  padding: 10px;
+}
+
+.cards-icon.icon-top .cards-icon-card-body h1,
+.cards-icon.icon-top .cards-icon-card-body h2,
+.cards-icon.icon-top .cards-icon-card-body h3,
+.cards-icon.icon-top .cards-icon-card-body h4,
+.cards-icon.icon-top .cards-icon-card-body h5,
+.cards-icon.icon-top .cards-icon-card-body h6 {
+  margin: 0;
+}
+
+.cards-icon.icon-top .cards-icon-card-body p {
+  margin-top: 15px;
+}
+
+.cards-icon.icon-top .cards-icon-card-cta a:any-link,
+.cards-icon.icon-top .cards-icon-card-cta a:hover {
+  position: relative;
+  display: inline-block;
+  padding: 3px 0 0 22px;
+  color: #000;
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-decoration: underline 1px;
+  text-transform: uppercase;
+}
+
+.cards-icon.icon-top .cards-icon-card-cta a:any-link::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-40%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='none' stroke='%23eb0028' stroke-width='2'/%3E%3Cpath d='M6 10h7M10 6.5l3.5 3.5-3.5 3.5' fill='none' stroke='%23eb0028' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/*
+ * Default look, two-card rows with icons and CTAs (source .two-column .cta-icon-card,
+ * e.g. /financial-professionals/insurance-professionals): bold titles, red outlined CTA.
+ */
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image):has(.cards-icon-card-cta) .cards-icon-card {
+  position: relative;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image):has(.cards-icon-card-cta) .cards-icon-card-body h3 {
+  font-size: 27.2px;
+  font-weight: 700;
+  line-height: 35.2px;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image):has(.cards-icon-card-cta) .cards-icon-card-cta {
+  margin-top: 10px;
+}
+
+main .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image) .cards-icon-card-cta a:any-link {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 100%;
+  margin: 5px 0;
+  border: 2px solid var(--brand-red);
+  padding: 10px 25px;
+  background-color: #fff;
+  color: var(--brand-red);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+main .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image) .cards-icon-card-cta a:hover,
+main .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image) .cards-icon-card-cta a:focus-visible {
+  border-color: #3b052e;
+  color: #3b052e;
+  text-decoration: underline;
+}
+
+/*
+ * Default look, two text-only feature cards with one CTA each (source .card-container two-column
+ * .icon-feature, the financial-professional pages): bold plum titles, gradient divider, outline pill CTA.
+ * Excludes rows with icons, lists or sub-headings (disclosure and product highlight cards).
+ */
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) ul:has(.cards-icon-card) {
+  row-gap: 104px;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card:first-child {
+  padding-bottom: 64px;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, #eb0028, #760014, #5c2642) 1;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-body:not(:empty) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-body h3 {
+  margin: 0 0 16px;
+  color: #3b052e;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 38px;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-body p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-cta {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+main .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-cta a:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #000;
+  border-radius: 27px;
+  padding: 15px 32px 14px;
+  background-color: #fff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+main .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-cta a:hover,
+main .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-cta a:focus-visible {
+  border-color: #fff;
+  background-color: var(--brand-red);
+  color: #fff;
+}
+
+@media (width >= 900px) {
+  .cards-icon {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .cards-icon .cards-icon-card-body h1,
+  .cards-icon .cards-icon-card-body h2,
+  .cards-icon .cards-icon-card-body h3,
+  .cards-icon .cards-icon-card-body h4,
+  .cards-icon .cards-icon-card-body h5,
+  .cards-icon .cards-icon-card-body h6 {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .cards-icon .cards-icon-card-body p,
+  .cards-icon .cards-icon-card-body ul,
+  .cards-icon .cards-icon-card-body ol {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  /* default: three columns; the gap keeps the source's 410px column pitch in the 1200px section */
+  .cards-icon ul:has(.cards-icon-card) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 27px;
+  }
+
+  .cards-icon .cards-icon-card {
+    padding: 40px 0 40px 34px;
+  }
+
+  .cards-icon.icon-left-2 {
+    margin-top: 92px;
+  }
+
+  .cards-icon.icon-left-2 ul:has(.cards-icon-card),
+  .cards-icon.icon-left-3 ul:has(.cards-icon-card) {
+    column-gap: 0;
+  }
+
+  .cards-icon.icon-left-2 ul:has(.cards-icon-card) {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-icon.icon-left-2 .cards-icon-card {
+    padding: 40px 60px 40px 93px;
+  }
+
+  .cards-icon.icon-left-2 .cards-icon-card-body {
+    padding: 30px 10px 30px 45px;
+  }
+
+  .cards-icon.icon-left-2 .cards-icon-card-cta a:any-link {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .cards-icon.icon-left-3 {
+    padding: 35px 15px;
+  }
+
+  .cards-icon.icon-left-3 ul:has(.cards-icon-card) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .cards-icon.icon-left-3 .cards-icon-card {
+    gap: 60px;
+    padding: 70px 70px 70px 20px;
+  }
+
+  .cards-icon.icon-left-3 .cards-icon-card-cta {
+    margin-top: 51px;
+  }
+
+  .cards-icon.icon-left-3 .cards-icon-card-cta a:any-link {
+    width: auto;
+    line-height: 26px;
+  }
+
+  /* icon-top: three centred cards of the source width with 1px separators when the cards link out */
+  .cards-icon.icon-top ul:has(.cards-icon-card) {
+    grid-template-columns: repeat(3, minmax(0, 371px));
+    justify-content: center;
+    column-gap: 40px;
+  }
+
+  /* default with two cards: two equal columns instead of two thirds of a three-column grid */
+  .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top) ul:has(.cards-icon-card:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  .cards-icon.icon-top .cards-icon-card {
+    padding: 10px;
+  }
+
+  .cards-icon.icon-top .cards-icon-card-image img {
+    max-width: 100%;
+  }
+
+  .cards-icon.icon-top:has(.cards-icon-card-cta) .cards-icon-card:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -12px;
+    width: 1px;
+    background-color: #ccc;
+  }
+
+  .cards-icon.icon-top .cards-icon-card-cta a:any-link,
+  .cards-icon.icon-top .cards-icon-card-cta a:hover {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  /* default two-card rows with icons: 1px separator in the column gap, larger titles */
+  .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image):has(.cards-icon-card-cta) .cards-icon-card:last-child::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -20px;
+    width: 1px;
+    background-color: #ccc;
+  }
+
+  .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image):has(.cards-icon-card-cta) .cards-icon-card-body h3 {
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  main .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-image) .cards-icon-card-cta a:any-link {
+    width: auto;
+    line-height: 26px;
+  }
+
+  /* default two text-only feature cards: side by side with a vertical gradient divider */
+  .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) ul:has(.cards-icon-card) {
+    column-gap: 0;
+  }
+
+  .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card {
+    padding: 0 125px;
+  }
+
+  .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card:first-child {
+    padding-bottom: 0;
+    border-right: 2px solid;
+    border-bottom: 0;
+    border-image: linear-gradient(#eb0028, #760014, #5c2642) 1;
+  }
+
+  .cards-icon:not(.icon-left-2, .icon-left-3, .icon-top):has(.cards-icon-card:nth-child(2):last-child):has(.cards-icon-card-body h3):has(.cards-icon-card-cta):not(:has(.cards-icon-card-image, .cards-icon-card-body h4, .cards-icon-card-body ul, .cards-icon-card-body ol)) .cards-icon-card-body h3 {
+    font-size: 34px;
+    line-height: 46px;
+  }
+}

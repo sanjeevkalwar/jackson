@@ -1,0 +1,62 @@
+/*
+ * Table Comparison Block
+ * Renders authored rows as an accessible table.
+ * - Default: first row is the header row; first column cells are row headers.
+ * - An empty first cell continues the row header above it (rowspan).
+ * - A row with fewer cells than the widest row spans its last cell across the rest
+ *   (e.g. a closing "Have questions? Call us" row).
+ * - Option `dark`: no header row; first column cells are row headers (key/value style).
+ */
+
+import { moveInstrumentation } from '../../scripts/scripts.js';
+
+const isEmpty = (cell) => !cell || (!cell.textContent.trim() && !cell.querySelector('img, picture'));
+
+export default function decorate(block) {
+  const rows = [...block.children];
+  const hasHeader = !block.classList.contains('dark');
+  // widest row, ignoring trailing empty cells (Universal Editor renders every model column)
+  const filled = (r) => {
+    const cells = [...r.children];
+    while (cells.length > 1 && isEmpty(cells[cells.length - 1])) cells.pop();
+    return cells.length;
+  };
+  const width = Math.max(...rows.map(filled), 1);
+  const table = document.createElement('table');
+  const thead = document.createElement('thead');
+  const tbody = document.createElement('tbody');
+  let spanCell = null;
+
+  rows.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    moveInstrumentation(row, tr);
+    const cells = [...row.children];
+    const isHead = i === 0 && hasHeader;
+    // drop trailing empty cells so short rows can span
+    while (cells.length > 1 && isEmpty(cells[cells.length - 1])) cells.pop();
+
+    cells.forEach((cell, c) => {
+      if (!isHead && c === 0 && cells.length > 1 && isEmpty(cell) && spanCell) {
+        spanCell.rowSpan += 1;
+        return;
+      }
+      const rowHeader = !isHead && c === 0 && cells.length > 1;
+      const td = document.createElement(isHead || rowHeader ? 'th' : 'td');
+      if (isHead) td.scope = 'col';
+      if (rowHeader) {
+        td.scope = 'row';
+        spanCell = td;
+      }
+      if (c === cells.length - 1 && cells.length < width) td.colSpan = width - cells.length + 1;
+      moveInstrumentation(cell, td);
+      td.append(...cell.childNodes);
+      tr.append(td);
+    });
+    if (isHead) thead.append(tr);
+    else tbody.append(tr);
+  });
+
+  if (thead.children.length) table.append(thead);
+  table.append(tbody);
+  block.replaceChildren(table);
+}

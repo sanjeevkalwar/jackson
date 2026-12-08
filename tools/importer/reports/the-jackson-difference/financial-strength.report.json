@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/the-jackson-difference/financial-strength.html",
+  "path": "the-jackson-difference/financial-strength",
+  "timestamp": "2026-12-08T00:10:28.517Z",
+  "title": "Financial strength | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "columns-sidebar",
+    "cards-tool"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities.html",
+  "path": "annuities",
+  "timestamp": "2026-12-07T23:56:53.990Z",
+  "title": "What is an annuity? | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "columns-sidebar",
+    "cards-product",
+    "cards-tool"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

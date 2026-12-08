@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/find-your-wholesaler.html",
+  "path": "financial-professional/find-your-wholesaler",
+  "timestamp": "2026-12-08T00:36:24.313Z",
+  "title": "Find your wholesaler | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "cards-icon",
+    "account-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

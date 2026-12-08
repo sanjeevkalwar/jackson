@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/where-to-retire.html",
+  "path": "your-financial-future/educational-resources/where-to-retire",
+  "timestamp": "2026-12-08T00:21:49.712Z",
+  "title": "Where to live out your retirement | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

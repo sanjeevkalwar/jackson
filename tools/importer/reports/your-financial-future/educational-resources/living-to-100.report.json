@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/living-to-100.html",
+  "path": "your-financial-future/educational-resources/living-to-100",
+  "timestamp": "2026-12-08T00:19:04.457Z",
+  "title": "Living to 100: the rise of the centenarian era | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

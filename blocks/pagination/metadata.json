@@ -1,0 +1,20 @@
+{
+  "variantName": "pagination",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "memberVariantIds": ["v_e4db00948b47"],
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button",
+    "purpose": "listing pagination: first/previous arrows, page numbers with the current page circled, next/last arrows"
+  },
+  "contentPattern": {
+    "structure": "one rich-text cell holding a list of page-number links; the bold/unlinked item (or the link to the current URL) is the current page"
+  },
+  "options": [],
+  "usage": "Place below a listing. Author the page numbers as a list of links to each listing page.",
+  "reuseGuidance": "Static shell: first/previous/next/last controls are derived from the authored list; disabled at the ends. No dynamic page counting or back-end calls."
+}

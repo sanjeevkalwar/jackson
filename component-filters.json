@@ -15,13 +15,129 @@
       "hero",
       "cards",
       "columns",
-      "fragment"
+      "fragment",
+      "accordion-image",
+      "accordion-tiles",
+      "accordion-toggle",
+      "account-form",
+      "article-filter",
+      "cards-article",
+      "cards-icon",
+      "cards-leader",
+      "cards-partner",
+      "cards-product",
+      "cards-tool",
+      "cards-video",
+      "columns-feature",
+      "columns-sidebar",
+      "contact-form",
+      "contact-us",
+      "embed-video",
+      "expense-calculator",
+      "forms-finder",
+      "hero-banner",
+      "hero-page",
+      "integration-filter",
+      "news-filter",
+      "office-locations",
+      "pagination",
+      "product-match-gate",
+      "product-toolbar",
+      "social-share",
+      "table-comparison",
+      "tabs-hero",
+      "tabs-product",
+      "tabs-section"
+    ]
+  },
+  {
+    "id": "accordion-image",
+    "components": [
+      "accordion-image-item"
+    ]
+  },
+  {
+    "id": "accordion-tiles",
+    "components": [
+      "accordion-tiles-item"
+    ]
+  },
+  {
+    "id": "accordion-toggle",
+    "components": [
+      "accordion-toggle-item"
+    ]
+  },
+  {
+    "id": "account-form",
+    "components": [
+      "account-form-field"
+    ]
+  },
+  {
+    "id": "article-filter",
+    "components": [
+      "article-filter-item"
+    ]
+  },
+  {
+    "id": "cards-article",
+    "components": [
+      "cards-article-card"
+    ]
+  },
+  {
+    "id": "cards-icon",
+    "components": [
+      "cards-icon-card"
+    ]
+  },
+  {
+    "id": "cards-leader",
+    "components": [
+      "cards-leader-card"
+    ]
+  },
+  {
+    "id": "cards-partner",
+    "components": [
+      "cards-partner-card"
+    ]
+  },
+  {
+    "id": "cards-product",
+    "components": [
+      "cards-product-card"
+    ]
+  },
+  {
+    "id": "cards-tool",
+    "components": [
+      "cards-tool-card"
+    ]
+  },
+  {
+    "id": "cards-video",
+    "components": [
+      "cards-video-item"
     ]
   },
   {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "columns-feature",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-sidebar",
+    "components": [
+      "column"
     ]
   },
   {
@@ -37,6 +153,122 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "contact-form",
+    "components": [
+      "contact-form-field"
+    ]
+  },
+  {
+    "id": "contact-us",
+    "components": [
+      "contact-us-field"
+    ]
+  },
+  {
+    "id": "expense-calculator",
+    "components": [
+      "expense-calculator-item"
+    ]
+  },
+  {
+    "id": "forms-finder",
+    "components": [
+      "forms-finder-field"
+    ]
+  },
+  {
+    "id": "integration-filter",
+    "components": [
+      "integration-filter-item"
+    ]
+  },
+  {
+    "id": "office-locations",
+    "components": [
+      "office-location"
+    ]
+  },
+  {
+    "id": "table-comparison",
+    "components": [
+      "table-comparison-col-12",
+      "table-comparison-col-8",
+      "table-comparison-col-7",
+      "table-comparison-col-6",
+      "table-comparison-col-5",
+      "table-comparison-col-4",
+      "table-comparison-col-3",
+      "table-comparison-col-2",
+      "table-comparison-row"
+    ]
+  },
+  {
+    "id": "table-comparison-2-columns",
+    "components": [
+      "table-comparison-col-2"
+    ]
+  },
+  {
+    "id": "table-comparison-3-columns",
+    "components": [
+      "table-comparison-col-3"
+    ]
+  },
+  {
+    "id": "table-comparison-4-columns",
+    "components": [
+      "table-comparison-col-4"
+    ]
+  },
+  {
+    "id": "table-comparison-5-columns",
+    "components": [
+      "table-comparison-col-5"
+    ]
+  },
+  {
+    "id": "table-comparison-6-columns",
+    "components": [
+      "table-comparison-col-6"
+    ]
+  },
+  {
+    "id": "table-comparison-7-columns",
+    "components": [
+      "table-comparison-col-7"
+    ]
+  },
+  {
+    "id": "table-comparison-8-columns",
+    "components": [
+      "table-comparison-col-8"
+    ]
+  },
+  {
+    "id": "table-comparison-12-columns",
+    "components": [
+      "table-comparison-col-12"
+    ]
+  },
+  {
+    "id": "tabs-hero",
+    "components": [
+      "tabs-hero-item"
+    ]
+  },
+  {
+    "id": "tabs-product",
+    "components": [
+      "tabs-product-item"
+    ]
+  },
+  {
+    "id": "tabs-section",
+    "components": [
+      "tabs-section-item"
     ]
   }
 ]

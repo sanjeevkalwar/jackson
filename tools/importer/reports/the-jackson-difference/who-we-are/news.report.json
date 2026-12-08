@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/the-jackson-difference/who-we-are/news.html",
+  "path": "the-jackson-difference/who-we-are/news",
+  "timestamp": "2026-12-08T00:08:11.751Z",
+  "title": "News | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "news-filter"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

@@ -1,0 +1,20 @@
+{
+  "variantName": "office-locations",
+  "baseBlock": "custom",
+  "canonicalModel": "collection",
+  "memberVariantIds": ["v_caae22e90d76"],
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + text + link",
+    "purpose": "row of office location tiles (building photo with a location caption bar); the expanded tile reveals a description and a jobs search link"
+  },
+  "contentPattern": {
+    "structure": "one row per office: [image] [location name] [description + link]"
+  },
+  "options": [],
+  "usage": "Careers/about pages listing company offices. Author one item per office; the first is expanded by default and clicking a tile expands it.",
+  "reuseGuidance": "Use for any small set (2-5) of image tiles where one expands to show supporting text and a link. Not for large grids; use a cards block instead."
+}

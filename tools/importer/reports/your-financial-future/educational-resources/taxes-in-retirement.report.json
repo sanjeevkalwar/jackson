@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/taxes-in-retirement.html",
+  "path": "your-financial-future/educational-resources/taxes-in-retirement",
+  "timestamp": "2026-12-08T00:20:43.855Z",
+  "title": "8 simple ways to reduce taxes in retirement | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

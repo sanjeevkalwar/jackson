@@ -22,7 +22,12 @@ export async function loadFragment(path) {
   if (path && path.startsWith('/') && !path.startsWith('//')) {
     // eslint-disable-next-line no-param-reassign
     path = path.replace(/(\.plain)?\.html/, '');
-    const resp = await fetch(`${path}.plain.html`);
+    let resp = await fetch(`${path}.plain.html`);
+    // workspace preview serves pages under /content/: try the fragment there as well
+    if (!resp.ok && window.location.pathname.startsWith('/content/') && !path.startsWith('/content/')) {
+      const local = await fetch(`/content${path}.plain.html`);
+      if (local.ok) resp = local;
+    }
     if (resp.ok) {
       const main = document.createElement('main');
       main.innerHTML = await resp.text();

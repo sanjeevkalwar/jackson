@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/fixed-index-annuities.html",
+  "path": "annuities/fixed-index-annuities",
+  "timestamp": "2026-12-08T00:00:05.522Z",
+  "title": "Fixed index annuities for investors | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

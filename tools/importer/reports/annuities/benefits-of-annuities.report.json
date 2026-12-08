@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/benefits-of-annuities.html",
+  "path": "annuities/benefits-of-annuities",
+  "timestamp": "2026-12-07T23:57:05.189Z",
+  "title": "Benefits of annuities | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "embed-video",
+    "hero-banner",
+    "accordion-image"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

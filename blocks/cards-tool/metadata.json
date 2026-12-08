@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-tool",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + text + link",
+    "purpose": "Tool / resource cards: image on top, a solid content panel with centered heading, text and a button pinned to the bottom"
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: image. Cell 2: richtext with heading, text and a button link"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_5d985532d984"
+  ],
+  "usage": "About-us and resource sections (newsroom, corporate responsibility, careers).",
+  "reuseGuidance": "Use for 2-4 equal-height image + text + button cards. Use cards-article when the whole card should link."
+}

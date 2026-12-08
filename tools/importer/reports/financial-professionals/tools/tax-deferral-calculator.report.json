@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professionals/tools/tax-deferral-calculator.html",
+  "path": "financial-professionals/tools/tax-deferral-calculator",
+  "timestamp": "2026-12-08T00:05:58.296Z",
+  "title": "Tax deferral calculator | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "embed-video"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

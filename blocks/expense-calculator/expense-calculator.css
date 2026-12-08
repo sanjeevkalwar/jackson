@@ -1,0 +1,492 @@
+/*
+ * Expense Calculator — static shell of jackson.com's retirement expense calculator.
+ * Values come from the source's computed styles (migration-work/expense-calculator-extracted.css).
+ * Looks: default = category list + monthly total, .red = step indicator, .red-2 = results banner.
+ */
+
+/* look-specific rules are mutually exclusive (:not(.red, .red-2) vs .red / .red-2) */
+/* stylelint-disable no-descending-specificity */
+
+.expense-calculator {
+  --expense-calculator-plum: #5c2642;
+  --expense-calculator-tan: #e5d3c8;
+  --expense-calculator-tan-dark: #d4b5a3;
+  --expense-calculator-rule: #ecdfd8;
+  --expense-calculator-cream: #f6f0ed;
+  --expense-calculator-step-grey: #474546;
+  --expense-calculator-figure: #3b052e;
+
+  color: #333;
+  font-family: var(--body-font-family);
+}
+
+.expense-calculator p {
+  margin: 0;
+}
+
+.expense-calculator .expense-calculator-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expense-calculator .expense-calculator-item-icon img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.expense-calculator .expense-calculator-cta {
+  margin: 16px 0 0;
+}
+
+main .expense-calculator a.button:any-link {
+  display: inline-block;
+  border: 0;
+  color: #000;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* ---------- default: category list + monthly total ---------- */
+
+.expense-calculator:not(.red, .red-2) {
+  border-inline: 1px solid #9a7f94;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-intro {
+  position: relative;
+  padding: 15px 20px 16px;
+  border-bottom: 1px solid var(--expense-calculator-tan-dark);
+  background-color: var(--expense-calculator-tan);
+  text-align: center;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-intro::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border-top: 16px solid var(--expense-calculator-tan);
+  border-right: 16px solid transparent;
+  border-left: 16px solid transparent;
+  transform: translateX(-50%);
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-intro :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: var(--expense-calculator-plum);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item {
+  --expense-calculator-accent: rgb(31 102 89);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px 24px;
+  align-items: center;
+  padding: 20px 40px 20px 45px;
+  border-bottom: 1px solid var(--expense-calculator-rule);
+  color: var(--expense-calculator-accent);
+}
+
+/* colour-coded categories, cycling like the source's five expense groups */
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:nth-child(5n + 2) {
+  --expense-calculator-accent: rgb(167 35 35);
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:nth-child(5n + 3) {
+  --expense-calculator-accent: rgb(112 112 112);
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:nth-child(5n + 4) {
+  --expense-calculator-accent: rgb(190 122 11);
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:nth-child(5n) {
+  --expense-calculator-accent: rgb(38 79 112);
+}
+
+/* chevron in front of each category label */
+.expense-calculator:not(.red, .red-2) .expense-calculator-item::before {
+  content: '';
+  position: absolute;
+  top: 27px;
+  left: 22px;
+  width: 7px;
+  height: 7px;
+  border-top: 2.5px solid currentcolor;
+  border-right: 2.5px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item-icon {
+  display: none;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item-label {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 20.7px;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item-value,
+.expense-calculator:not(.red, .red-2) .expense-calculator-item-note {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 20.7px;
+  text-align: right;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item-value {
+  grid-column: 2;
+}
+
+/* last row = Monthly Total */
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:last-child:not(:first-child) {
+  margin-top: -1px;
+  padding: 16px 40px 16px 20px;
+  border-top: 2px solid var(--expense-calculator-tan);
+  border-bottom: 0;
+  background-color: var(--expense-calculator-cream);
+  color: var(--expense-calculator-plum);
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:last-child:not(:first-child)::before {
+  content: none;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:last-child:not(:first-child) .expense-calculator-item-label {
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.expense-calculator:not(.red, .red-2) .expense-calculator-item:last-child:not(:first-child) :is(.expense-calculator-item-value, .expense-calculator-item-note) {
+  font-size: 20px;
+  line-height: 23px;
+}
+
+/* ---------- red: step indicator ---------- */
+
+.expense-calculator.red {
+  padding: 0 20px;
+  background-color: #fff;
+  box-shadow: 0 0 10px 0 #999;
+}
+
+.expense-calculator.red .expense-calculator-items {
+  display: flex;
+  padding: 15px 0 11px;
+}
+
+.expense-calculator.red .expense-calculator-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: #333;
+  font-size: 14px;
+  line-height: 16.1px;
+  text-align: center;
+}
+
+/* connector line from this step's centre to the next step's centre */
+.expense-calculator.red .expense-calculator-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 25px;
+  left: 50%;
+  width: 100%;
+  height: 4px;
+  background-color: var(--expense-calculator-step-grey);
+}
+
+/* step circle (source font icons are not migrated) */
+.expense-calculator.red .expense-calculator-item::before {
+  content: '';
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin: 7px 0;
+  border: 2px solid var(--expense-calculator-step-grey);
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.expense-calculator.red .expense-calculator-item.active::before {
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  background-color: var(--brand-red);
+}
+
+.expense-calculator.red .expense-calculator-item-icon {
+  position: absolute;
+  z-index: 2;
+  top: 25px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.expense-calculator.red .expense-calculator-item-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.expense-calculator.red .expense-calculator-item-label {
+  margin-top: 4px;
+  padding: 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.expense-calculator.red .expense-calculator-item.active .expense-calculator-item-label {
+  color: var(--expense-calculator-plum);
+}
+
+.expense-calculator.red :is(.expense-calculator-item-value, .expense-calculator-item-note) {
+  display: none;
+}
+
+/* ---------- red-2: results banner ---------- */
+
+.expense-calculator.red-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 10px;
+  background-color: var(--brand-red);
+  color: var(--expense-calculator-figure);
+}
+
+.expense-calculator.red-2 .expense-calculator-intro {
+  align-self: stretch;
+  margin: 0 20px;
+}
+
+.expense-calculator.red-2 .expense-calculator-intro :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding: 0 5px 5px;
+  border-bottom: 1px solid #fff;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 100;
+  line-height: 23px;
+}
+
+.expense-calculator.red-2 .expense-calculator-cta a:any-link {
+  color: #fff;
+}
+
+.expense-calculator.red-2 .expense-calculator-items {
+  display: flex;
+  align-self: stretch;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.expense-calculator.red-2 .expense-calculator-item {
+  display: flex;
+  align-items: center;
+}
+
+/* room the source gives the (unmigrated) state icon */
+.expense-calculator.red-2 .expense-calculator-item:first-child {
+  margin-right: 30px;
+}
+
+.expense-calculator.red-2 .expense-calculator-item:last-child:not(:nth-child(-n + 2)) {
+  flex-basis: 100%;
+  justify-content: center;
+}
+
+.expense-calculator.red-2 .expense-calculator-item-icon img {
+  width: 50px;
+  height: 50px;
+}
+
+.expense-calculator.red-2 .expense-calculator-item-label {
+  margin-right: 20px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 20.7px;
+  text-align: right;
+}
+
+.expense-calculator.red-2 .expense-calculator-item-label p::after {
+  content: ':';
+}
+
+/* the source shows the state and year without captions; keep them for screen readers */
+.expense-calculator.red-2 .expense-calculator-item:nth-child(-n + 2) .expense-calculator-item-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.expense-calculator.red-2 .expense-calculator-item-value {
+  font-family: arial, sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+.expense-calculator.red-2 .expense-calculator-item:first-child .expense-calculator-item-value {
+  padding-right: 18px;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 24px;
+  line-height: 27.6px;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.expense-calculator.red-2 .expense-calculator-item-note {
+  margin-left: 12px;
+  color: #fff;
+  font-size: 16px;
+}
+
+@media (width >= 900px) {
+  /* default */
+  .expense-calculator:not(.red, .red-2) .expense-calculator-intro :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 20px;
+  }
+
+  .expense-calculator:not(.red, .red-2) .expense-calculator-item {
+    grid-template-columns: minmax(0, 1fr) minmax(151px, auto) minmax(151px, auto);
+    gap: 0 24px;
+    padding: 21px 41px 20px 61px;
+  }
+
+  .expense-calculator:not(.red, .red-2) .expense-calculator-item::before {
+    top: 28px;
+    left: 44px;
+  }
+
+  .expense-calculator:not(.red, .red-2) .expense-calculator-item-label {
+    grid-column: 1;
+    font-size: 20px;
+    line-height: 23px;
+  }
+
+  .expense-calculator:not(.red, .red-2) .expense-calculator-item-value,
+  .expense-calculator:not(.red, .red-2) .expense-calculator-item-note {
+    font-size: 20px;
+    line-height: 23px;
+  }
+
+  .expense-calculator:not(.red, .red-2) .expense-calculator-item:last-child:not(:first-child) {
+    padding: 28px 41px 29px 31px;
+  }
+
+  .expense-calculator:not(.red, .red-2) .expense-calculator-item:last-child:not(:first-child) :is(.expense-calculator-item-value, .expense-calculator-item-note) {
+    font-size: 24px;
+    line-height: 27.6px;
+  }
+
+  /* red */
+  .expense-calculator.red {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .expense-calculator.red .expense-calculator-items {
+    padding: 30px 0 20px;
+  }
+
+  .expense-calculator.red .expense-calculator-item {
+    font-size: 18px;
+    line-height: 20.7px;
+  }
+
+  .expense-calculator.red .expense-calculator-item:not(:last-child)::after {
+    top: 35px;
+  }
+
+  .expense-calculator.red .expense-calculator-item::before {
+    width: 50px;
+    height: 50px;
+    margin: 10px 0;
+  }
+
+  .expense-calculator.red .expense-calculator-item.active::before {
+    width: 70px;
+    height: 70px;
+    margin: 0;
+  }
+
+  .expense-calculator.red .expense-calculator-item-icon {
+    top: 35px;
+  }
+
+  .expense-calculator.red .expense-calculator-item-icon img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .expense-calculator.red .expense-calculator-item-label {
+    margin-top: 5px;
+  }
+
+  /* red-2 */
+  .expense-calculator.red-2 {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .expense-calculator.red-2 .expense-calculator-intro {
+    flex: 1 1 auto;
+    align-self: auto;
+    margin: 0 20px;
+  }
+
+  .expense-calculator.red-2 .expense-calculator-intro :is(h1, h2, h3, h4, h5, h6) {
+    padding: 0;
+    border-bottom: 0;
+    font-size: 30px;
+    line-height: 34.5px;
+  }
+
+  .expense-calculator.red-2 .expense-calculator-items {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 15px;
+    align-self: auto;
+    margin-top: 0;
+  }
+
+  .expense-calculator.red-2 .expense-calculator-item:first-child {
+    margin-right: 35px;
+  }
+
+  .expense-calculator.red-2 .expense-calculator-item:last-child:not(:nth-child(-n + 2)) {
+    flex-basis: auto;
+  }
+
+  .expense-calculator.red-2 .expense-calculator-item-value {
+    font-size: 100px;
+    line-height: 50px;
+  }
+}

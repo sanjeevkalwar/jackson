@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/bank.html",
+  "path": "financial-professional/bank",
+  "timestamp": "2026-12-08T00:35:44.793Z",
+  "title": "Bank | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-product",
+    "hero-banner"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

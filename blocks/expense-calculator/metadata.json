@@ -1,0 +1,33 @@
+{
+  "variantName": "expense-calculator",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + field + button + icon",
+    "purpose": "retirement expense calculator shell: expense categories, step indicator (red), banner summary (red-2)"
+  },
+  "contentPattern": {
+    "structure": "single-cell rows: intro text, calculator link; then one row per item: icon | label | value | note"
+  },
+  "options": [
+    {
+      "class": "red",
+      "label": "Red"
+    },
+    {
+      "class": "red-2",
+      "label": "Red 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_82713101398f",
+    "v_92c544569cc5",
+    "v_bedc667c759d"
+  ],
+  "usage": "Default: expense category list (icon, label, value, note). Option red: step progress indicator, first step active. Option red-2: banner heading with inline label/value facts. The calculation engine is not rebuilt; link to the live tool.",
+  "reuseGuidance": "Reuse for calculator/tool summaries, step indicators and inline fact banners on calculator tool pages."
+}

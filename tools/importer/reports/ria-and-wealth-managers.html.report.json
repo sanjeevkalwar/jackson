@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "url": "https://www.jackson.com/ria-and-wealth-managers.html",
+  "path": "ria-and-wealth-managers.html",
+  "timestamp": "2026-12-07T13:27:07.522Z",
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errorStack": "page.goto: Target page, context or browser has been closed\n    at processUrl (/home/node/.excat-marketplaces/excat-marketplace/excat/skills/excat-content-import/scripts/run-bulk-import.js:1087:20)\n    at async main (/home/node/.excat-marketplaces/excat-marketplace/excat/skills/excat-content-import/scripts/run-bulk-import.js:1514:22)",
+  "template": "content-page-sidebar",
+  "importScript": "7b755a7f87e4"
+}

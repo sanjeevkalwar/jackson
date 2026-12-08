@@ -1,0 +1,397 @@
+/* contact-us: values from the source computed styles (jackson.com/contact-us.html) */
+
+.contact-us {
+  color: rgb(0 0 0);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+/* ---------- intro (Email / All fields are required.) ---------- */
+
+.contact-us .contact-us-intro h3 {
+  margin: 0 0 29px;
+  color: var(--brand-plum);
+  font-family: var(--heading-font-family);
+  font-size: 27.2px;
+  font-weight: 400;
+  line-height: 35.2px;
+}
+
+.contact-us .contact-us-intro p {
+  margin: 0;
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+/* ---------- form ---------- */
+
+.contact-us .contact-us-form {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.contact-us .form-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* floating label: sits inside the control, moves up once the control is focused or filled */
+.contact-us .form-field > label {
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  z-index: 1;
+  max-width: calc(100% - 60px);
+  overflow: hidden;
+  color: rgb(0 0 0);
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: top 0.15s ease, font-size 0.15s ease, line-height 0.15s ease;
+}
+
+.contact-us .form-field:where(
+  :focus-within,
+  :has(input:not(:placeholder-shown)),
+  :has(textarea:not(:placeholder-shown)),
+  :has(select option:not([value=""]):checked)
+) > label {
+  top: 3px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.contact-us .form-field input,
+.contact-us .form-field select,
+.contact-us .form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 60px;
+  margin: 0;
+  border: 1px solid #e2e2e2;
+  border-bottom: 4px solid #4c516d;
+  border-radius: 0;
+  padding: 0 9px;
+  background-color: #f8f8f8;
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.contact-us .form-field input::placeholder,
+.contact-us .form-field textarea::placeholder {
+  color: transparent;
+}
+
+.contact-us .form-field select {
+  appearance: none;
+  padding-right: 45px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 8'%3E%3Cpath d='M0 0h16L8 8z' fill='%234c516d'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 21px center;
+  background-size: 14px 7px;
+  cursor: pointer;
+}
+
+.contact-us .form-field textarea {
+  height: 81px;
+  min-height: 81px;
+  margin-bottom: 6px;
+  padding-top: 18px;
+  resize: vertical;
+}
+
+.contact-us .form-field select:where(:has(option[value=""]:checked)) {
+  color: transparent;
+}
+
+.contact-us .form-field select option {
+  color: rgb(0 0 0);
+}
+
+.contact-us .form-field input:focus-visible,
+.contact-us .form-field select:focus-visible,
+.contact-us .form-field textarea:focus-visible {
+  outline: 2px solid #4c516d;
+  outline-offset: 0;
+}
+
+.contact-us .form-field-help {
+  margin: 0 13px 2px;
+  color: rgb(102 102 102);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.contact-us .form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.contact-us .form-actions .button {
+  margin: 0;
+  border: 2px solid rgb(235 0 40);
+  border-radius: 0;
+  padding: 8px 25px;
+  background-color: rgb(235 0 40);
+  color: rgb(255 255 255);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-transform: uppercase;
+}
+
+.contact-us .form-actions .button:hover,
+.contact-us .form-actions .button:focus-visible {
+  background-color: rgb(255 255 255);
+  color: rgb(235 0 40);
+}
+
+.contact-us .form-actions .button[type="reset"] {
+  background-color: rgb(255 255 255);
+  color: rgb(235 0 40);
+}
+
+.contact-us .form-actions .button[type="reset"]:hover,
+.contact-us .form-actions .button[type="reset"]:focus-visible {
+  background-color: rgb(235 0 40);
+  color: rgb(255 255 255);
+}
+
+/* ---------- contact details (Call / Mail / Fax) ---------- */
+
+/* the 35px gap below a heading lives on the h3 itself (no sibling selectors: they break in the editor) */
+.contact-us .contact-us-details h3 {
+  margin: 85px 0 35px;
+  padding: 0 50px 0 0;
+  color: var(--brand-plum);
+  font-family: var(--heading-font-family);
+  font-size: 27.2px;
+  font-weight: 700;
+  line-height: 35.2px;
+}
+
+.contact-us .contact-us-details > h3:first-child,
+.contact-us .contact-us-details > .prosemirror-editor:first-child h3 {
+  margin-top: 0;
+}
+
+.contact-us .contact-us-details h4 {
+  margin: 40px 0 10px;
+  color: var(--brand-plum);
+  font-family: var(--heading-font-family);
+  font-size: 19.2px;
+  font-weight: 600;
+  line-height: 27.2px;
+}
+
+.contact-us .contact-us-details p {
+  margin: 0;
+  padding: 5px 10px;
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.contact-us .contact-us-details strong {
+  font-weight: 600;
+}
+
+.contact-us .contact-us-details em {
+  color: rgb(102 102 102);
+}
+
+.contact-us .contact-us-details table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.contact-us .contact-us-details td {
+  padding: 5px 10px;
+  vertical-align: top;
+}
+
+/* form beside the directory */
+.contact-us:has(.contact-us-details) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 53px;
+}
+
+/* ---------- dark / dark-red: contact-reason choice rows ---------- */
+
+.contact-us:is(.dark, .dark-red) .contact-us-form {
+  gap: 0;
+}
+
+.contact-us.dark {
+  margin-top: 30px;
+}
+
+.contact-us:is(.dark, .dark-red) fieldset {
+  display: grid;
+  grid-template-columns: minmax(90px, max-content) minmax(0, 1fr);
+  column-gap: 25px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.contact-us:is(.dark, .dark-red) legend {
+  float: left;
+  grid-row: 1 / span 20;
+  margin: 0;
+  padding: 0;
+  font-family: var(--body-font-family);
+  font-size: 17.6px;
+  font-weight: 700;
+  line-height: 27.2px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.contact-us:is(.dark, .dark-red) .form-field fieldset label {
+  display: flex;
+  justify-self: start;
+  align-items: center;
+  gap: 4px;
+  font-size: 15.2px;
+  line-height: 30px;
+  cursor: pointer;
+}
+
+.contact-us:is(.dark, .dark-red) .form-field fieldset input {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .contact-us {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .contact-us .contact-us-intro h3 {
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  .contact-us .contact-us-intro p {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .contact-us .form-field > label {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .contact-us .form-field:where(
+    :focus-within,
+    :has(input:not(:placeholder-shown)),
+    :has(textarea:not(:placeholder-shown)),
+    :has(select option:not([value=""]):checked)
+  ) > label {
+    top: 4px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .contact-us .form-field input,
+  .contact-us .form-field select,
+  .contact-us .form-field textarea {
+    height: 66px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .contact-us .form-field select {
+    background-position: right 20px center;
+    background-size: 16px 8px;
+  }
+
+  .contact-us .form-field textarea {
+    height: 81px;
+    margin-bottom: 8px;
+    padding-top: 16px;
+  }
+
+  .contact-us .form-field-help {
+    margin-bottom: 0;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .contact-us .form-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .contact-us .form-actions .button {
+    line-height: 26px;
+  }
+
+  .contact-us:has(.contact-us-details) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 60px;
+    align-items: start;
+  }
+
+  .contact-us .contact-us-details h3 {
+    padding: 0 50px;
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  .contact-us .contact-us-details h4 {
+    margin-left: 70px;
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .contact-us .contact-us-details p {
+    margin-right: 50px;
+    margin-left: 50px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .contact-us:is(.dark, .dark-red) fieldset {
+    grid-template-columns: 256px;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+    column-gap: 41px;
+  }
+
+  .contact-us:is(.dark, .dark-red) legend {
+    grid-row: auto;
+    font-size: 22px;
+    line-height: 34px;
+    white-space: normal;
+  }
+
+  .contact-us:is(.dark, .dark-red) .form-field fieldset label {
+    align-items: flex-start;
+    padding-top: 0;
+    padding-right: 24px;
+    font-size: 19px;
+  }
+
+  .contact-us:is(.dark, .dark-red) .form-field fieldset label input {
+    margin-top: 3px;
+  }
+}

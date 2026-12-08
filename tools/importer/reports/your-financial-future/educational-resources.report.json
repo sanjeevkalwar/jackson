@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources.html",
+  "path": "your-financial-future/educational-resources",
+  "timestamp": "2026-12-08T00:08:36.849Z",
+  "title": "Educational resources | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "cards-tool",
+    "hero-page",
+    "columns-feature",
+    "cards-article",
+    "accordion-toggle"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

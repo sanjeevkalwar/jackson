@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/causes-of-inflation.html",
+  "path": "your-financial-future/educational-resources/causes-of-inflation",
+  "timestamp": "2026-12-08T00:17:22.870Z",
+  "title": "Causes of inflation in retirement | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

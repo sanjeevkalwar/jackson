@@ -1,0 +1,20 @@
+{
+  "variantName": "article-filter",
+  "baseBlock": "custom",
+  "canonicalModel": "collection",
+  "memberVariantIds": ["v_711fd3e7113e"],
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button",
+    "purpose": "horizontal row of article category pills (All categories, Annuities, Financial trends, ...) with the active category highlighted"
+  },
+  "contentPattern": {
+    "structure": "one row per category: [label] [optional link]; linked items navigate, unlinked items act as toggle buttons"
+  },
+  "options": [],
+  "usage": "Place above an article listing to let readers switch article category. Author one item per category; the first item (or the item linking to the current page) is shown active.",
+  "reuseGuidance": "Static shell only. Unlinked items dispatch a bubbling `article-filter:change` CustomEvent with { category, label } for a listing block to consume; no back-end query is performed."
+}

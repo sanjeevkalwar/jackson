@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/ria-and-wealth-manager/making-it-easier.html",
+  "path": "financial-professional/ria-and-wealth-manager/making-it-easier",
+  "timestamp": "2026-12-08T00:39:58.559Z",
+  "title": "Making it easier to do business | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "cards-icon",
+    "cards-icon",
+    "cards-product",
+    "contact-form",
+    "contact-form",
+    "contact-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

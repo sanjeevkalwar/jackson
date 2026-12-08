@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/how-long-will-my-money-last.html",
+  "path": "your-financial-future/educational-resources/how-long-will-my-money-last",
+  "timestamp": "2026-12-08T00:18:15.935Z",
+  "title": "How long will my money last? | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product",
+    "table-comparison"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

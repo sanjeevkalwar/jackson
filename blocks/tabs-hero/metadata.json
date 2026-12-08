@@ -1,0 +1,19 @@
+{
+  "variantName": "tabs-hero",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link + list"
+  },
+  "contentPattern": "Rows = tabs. Cell 1: tab label. Cell 2: hero panel content (image, heading, text, link) or a single link to a /fragments/ page.",
+  "options": [],
+  "memberVariantIds": [
+    "v_0569c6523b03"
+  ],
+  "usage": "Homepage hero: a full-width image with a text panel, switched by a row of tabs below it.",
+  "reuseGuidance": "Use for a hero where several product lines share one slot. For a single static hero use hero-banner."
+}

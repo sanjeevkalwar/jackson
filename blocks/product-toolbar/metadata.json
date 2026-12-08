@@ -1,0 +1,19 @@
+{
+  "variantName": "product-toolbar",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + link"
+  },
+  "contentPattern": "One rich-text cell holding a bulleted list of links. A list item with a nested list becomes a dropdown; PDF/prospectus links get a download marker.",
+  "options": [],
+  "memberVariantIds": [
+    "v_b96311568eb6"
+  ],
+  "usage": "Product pages: horizontal resource bar (Summary Prospectus downloads, More About ..., Explore Performance Centers dropdowns).",
+  "reuseGuidance": "Use for a short horizontal row of product resource links/dropdowns under a product hero."
+}

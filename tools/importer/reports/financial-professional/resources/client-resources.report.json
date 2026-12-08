@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/client-resources.html",
+  "path": "financial-professional/resources/client-resources",
+  "timestamp": "2026-12-08T00:38:31.618Z",
+  "title": "Client resources | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "embed-video",
+    "tabs-section"
+  ],
+  "fragmentBlocks": [
+    "cards-product",
+    "cards-product",
+    "cards-product",
+    "cards-product",
+    "cards-product",
+    "cards-product"
+  ],
+  "fragments": [
+    "fragments/financial-professional/resources/client-resources/thought-leadership-insights",
+    "fragments/financial-professional/resources/client-resources/tax-management-strategies",
+    "fragments/financial-professional/resources/client-resources/ria-and-wealth-managers-resources"
+  ],
+  "importScript": "0e0c443eeec4"
+}

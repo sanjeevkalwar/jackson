@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/resources/retirement-articles/are-annuities-a-good-investment.html",
+  "path": "financial-professional/resources/retirement-articles/are-annuities-a-good-investment",
+  "timestamp": "2026-12-08T00:22:38.435Z",
+  "title": "Are annuities a good investment for your client? | Jackson",
+  "template": "advisor-article",
+  "blocks": [
+    "columns-feature",
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "5652f66f707b"
+}

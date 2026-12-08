@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/how-does-an-annuity-work.html",
+  "path": "your-financial-future/educational-resources/how-does-an-annuity-work",
+  "timestamp": "2026-12-08T00:18:06.827Z",
+  "title": "How does an annuity work? | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

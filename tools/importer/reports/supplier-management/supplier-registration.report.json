@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/supplier-management/supplier-registration.html",
+  "path": "supplier-management/supplier-registration",
+  "timestamp": "2026-12-08T00:10:02.823Z",
+  "title": "Register your business | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "account-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

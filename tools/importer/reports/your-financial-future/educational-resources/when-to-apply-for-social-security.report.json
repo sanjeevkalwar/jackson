@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/when-to-apply-for-social-security.html",
+  "path": "your-financial-future/educational-resources/when-to-apply-for-social-security",
+  "timestamp": "2026-12-08T00:21:32.800Z",
+  "title": "When to apply for Social Security (and other common questions) | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

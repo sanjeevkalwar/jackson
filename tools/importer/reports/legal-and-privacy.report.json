@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/legal-and-privacy.html",
+  "path": "legal-and-privacy",
+  "timestamp": "2026-12-08T00:14:35.887Z",
+  "title": "Legal & privacy | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "tabs-section"
+  ],
+  "fragmentBlocks": [],
+  "fragments": [
+    "fragments/legal-and-privacy/privacy",
+    "fragments/legal-and-privacy/business-continuity",
+    "fragments/legal-and-privacy/social-media",
+    "fragments/legal-and-privacy/customer-relationship-summary",
+    "fragments/legal-and-privacy/regulation-best-interest-disclosure",
+    "fragments/legal-and-privacy/additional-information"
+  ],
+  "importScript": "24dd59ef23ac"
+}

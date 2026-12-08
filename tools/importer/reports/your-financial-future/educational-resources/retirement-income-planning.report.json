@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/retirement-income-planning.html",
+  "path": "your-financial-future/educational-resources/retirement-income-planning",
+  "timestamp": "2026-12-08T00:19:54.817Z",
+  "title": "Step-by-step basics of retirement income planning | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

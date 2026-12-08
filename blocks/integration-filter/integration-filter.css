@@ -1,0 +1,142 @@
+/* integration-filter: Deselect-all toggle bar + one checkbox per integration type.
+   Values from the source capture (jackson.com integrations-filter-container). */
+.integration-filter {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 40px;
+  color: rgb(0 0 0);
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.integration-filter .integration-filter-toggle,
+.integration-filter .integration-filter-item {
+  display: flex;
+  align-items: center;
+}
+
+/* the toggle's border paints the white panel the source draws around the bar */
+.integration-filter .integration-filter-toggle {
+  box-sizing: content-box;
+  height: 46px;
+  padding-left: 10px;
+  border: 0 solid #fff;
+  border-bottom-width: 20px;
+  background-clip: padding-box;
+  line-height: 20.8px;
+}
+
+.integration-filter .integration-filter-options {
+  margin: 0;
+  padding: 36px 15px;
+  border: 0;
+  min-width: 0;
+}
+
+.integration-filter .integration-filter-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.integration-filter .integration-filter-item {
+  box-sizing: border-box;
+  height: 35px;
+  padding-left: 16px;
+}
+
+.integration-filter input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #fff;
+  cursor: pointer;
+}
+
+.integration-filter label {
+  display: block;
+  box-sizing: border-box;
+  margin-bottom: 5px;
+  padding: 7px 0 0 10px;
+  cursor: pointer;
+}
+
+.integration-filter .integration-filter-item label {
+  width: 200px;
+}
+
+.integration-filter .integration-filter-toggle label {
+  color: rgb(255 255 255);
+}
+
+/* option: light-blue-orange-magenta (plum toggle bar, light panel, colour-coded items) */
+.integration-filter.light-blue-orange-magenta .integration-filter-toggle {
+  background-color: var(--brand-plum);
+}
+
+.integration-filter.light-blue-orange-magenta .integration-filter-options {
+  background-color: #f8f5f4;
+}
+
+.integration-filter.light-blue-orange-magenta .integration-filter-item-1 {
+  background-color: #fcbf7e;
+}
+
+.integration-filter.light-blue-orange-magenta .integration-filter-item-2 {
+  background-color: #8aced3;
+}
+
+.integration-filter.light-blue-orange-magenta .integration-filter-item-3 {
+  background-color: #b5bbe6;
+}
+
+@media (width >= 900px) {
+  .integration-filter {
+    /* the source filter is 1400px wide (1334px visible panel) at a 1440px viewport:
+       bleed up to 37px past the section content width only where the viewport has room */
+    --integration-filter-bleed: clamp(0px, (100vw - 1366px) / 2, 37px);
+
+    flex-direction: row;
+    align-items: stretch;
+    margin-inline: calc(var(--integration-filter-bleed) * -1);
+    padding: 0;
+    line-height: 26px;
+  }
+
+  .integration-filter .integration-filter-toggle {
+    flex: 0 0 auto;
+    width: 250px;
+    height: 33px;
+    margin-left: max(0px, var(--integration-filter-bleed) - 4px);
+    border-width: 30px 37px 29px;
+    line-height: 26px;
+  }
+
+  .integration-filter .integration-filter-options {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: max(0px, var(--integration-filter-bleed) - 4px);
+    padding: 30px 0 29px;
+  }
+
+  .integration-filter .integration-filter-list {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .integration-filter .integration-filter-item {
+    flex: 0 0 260px;
+    height: 33px;
+    padding-left: 14px;
+  }
+
+  .integration-filter .integration-filter-item label {
+    width: auto;
+  }
+}

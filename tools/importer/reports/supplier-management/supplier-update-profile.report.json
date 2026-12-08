@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/supplier-management/supplier-update-profile.html",
+  "path": "supplier-management/supplier-update-profile",
+  "timestamp": "2026-12-08T00:10:12.021Z",
+  "title": "Update your business profile | Jackson",
+  "template": "content-page-sidebar",
+  "blocks": [
+    "hero-page",
+    "account-form"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "6677fe7409ab"
+}

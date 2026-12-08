@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities/jackson-retirement-investment-annuity-performance-center.html",
+  "path": "annuities/variable-annuities/jackson-retirement-investment-annuity-performance-center",
+  "timestamp": "2026-12-08T00:15:29.920Z",
+  "title": "Jackson Retirement Investment Annuity performance center | Jackson",
+  "template": "text-page",
+  "blocks": [
+    "account-form",
+    "product-toolbar"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "24dd59ef23ac"
+}

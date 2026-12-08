@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/deferred-annuity.html",
+  "path": "your-financial-future/educational-resources/deferred-annuity",
+  "timestamp": "2026-12-08T00:17:31.173Z",
+  "title": "Should a deferred annuity be part of your financial plan? | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

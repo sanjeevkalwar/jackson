@@ -1,0 +1,230 @@
+/* homepage hero: background photo, white text panel, row of tabs (source: .hero-space.v3) */
+
+/* the hero runs edge to edge, like the source */
+main .section .tabs-hero-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.tabs-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 -2px;
+  color: #000;
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.tabs-hero .tabs-hero-panel {
+  position: relative;
+  padding-top: 188px;
+}
+
+.tabs-hero .tabs-hero-panel:not(:has(.tabs-hero-media)) {
+  padding-top: 0;
+}
+
+.tabs-hero .tabs-hero-panel[aria-hidden='true'] {
+  display: none;
+}
+
+/* mobile: the photo shows as a band above the panel */
+.tabs-hero .tabs-hero-media {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 188px;
+  overflow: hidden;
+}
+
+.tabs-hero .tabs-hero-media picture {
+  display: block;
+  height: 100%;
+}
+
+.tabs-hero .tabs-hero-media img {
+  position: absolute;
+  top: 0;
+  right: -98px;
+  width: max(833px, calc(100% + 98px));
+  max-width: none;
+  height: auto;
+}
+
+.tabs-hero .tabs-hero-content {
+  position: relative;
+  box-sizing: border-box;
+  padding: 40px 35px 30px;
+  background-color: #fff;
+}
+
+/* headline with the red rule under it */
+.tabs-hero .tabs-hero-content h1,
+.tabs-hero .tabs-hero-content h2 {
+  position: relative;
+  margin: 0 0 23px;
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+}
+
+.tabs-hero .tabs-hero-content h1::after,
+.tabs-hero .tabs-hero-content h2::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -13px;
+  left: 0;
+  height: 3px;
+  background-color: var(--brand-red);
+}
+
+.tabs-hero .tabs-hero-content h1 {
+  color: var(--heading-accent-color);
+  font-size: 28.8px;
+  line-height: 36.8px;
+}
+
+.tabs-hero .tabs-hero-content h2 {
+  color: var(--heading-color);
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.25;
+}
+
+.tabs-hero .tabs-hero-content p {
+  margin: 0;
+  color: #000;
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+/* CTA: uppercase underlined link with a red circled arrow */
+.tabs-hero .tabs-hero-content p:has(> a:only-child) {
+  margin-top: 20px;
+}
+
+.tabs-hero .tabs-hero-content a:any-link {
+  position: relative;
+  display: inline-block;
+  padding: 3px 0 0 22px;
+  color: #000;
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-transform: uppercase;
+}
+
+.tabs-hero .tabs-hero-content a:any-link::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-40%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.5' fill='none' stroke='%23eb0028' stroke-width='2'/%3E%3Cpath d='M6 10h7M10 6.5l3.5 3.5-3.5 3.5' fill='none' stroke='%23eb0028' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.tabs-hero .tabs-hero-content a:any-link:hover,
+.tabs-hero .tabs-hero-content a:any-link:focus-visible {
+  color: var(--brand-red);
+}
+
+/* tab row: active white, inactive red */
+.tabs-hero .tabs-hero-list {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  background-color: #fff;
+  scrollbar-width: none;
+}
+
+.tabs-hero .tabs-hero-list button {
+  display: flex;
+  flex: 0 0 40%;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 20px;
+  background-color: var(--brand-red);
+  color: #fff;
+  font: inherit;
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.tabs-hero .tabs-hero-list button[aria-selected='true'] {
+  border-top: 3px solid var(--brand-red);
+  border-bottom-color: var(--brand-red);
+  background-color: #fff;
+  color: var(--dark-color);
+  cursor: default;
+}
+
+@media (width >= 900px) {
+  .tabs-hero {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  /* desktop: the photo fills the hero behind the panel */
+  .tabs-hero .tabs-hero-panel,
+  .tabs-hero .tabs-hero-panel:not(:has(.tabs-hero-media)) {
+    box-sizing: border-box;
+    min-height: 380px;
+    padding: 81px 0 30px 20px;
+  }
+
+  .tabs-hero .tabs-hero-media {
+    inset: 0;
+    height: auto;
+  }
+
+  .tabs-hero .tabs-hero-media img {
+    right: auto;
+    left: -1.53%;
+    width: 113%;
+  }
+
+  .tabs-hero .tabs-hero-content {
+    width: 54%;
+    border: 1px solid #dadada;
+    padding: 30px;
+  }
+
+  .tabs-hero .tabs-hero-content h1 {
+    font-size: 46px;
+    line-height: 56px;
+  }
+
+  .tabs-hero .tabs-hero-content h2 {
+    line-height: 50px;
+  }
+
+  .tabs-hero .tabs-hero-content p {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .tabs-hero .tabs-hero-content p:has(> a:only-child) {
+    margin-top: 21px;
+  }
+
+  .tabs-hero .tabs-hero-list button {
+    flex: 1 1 0;
+    padding: 10px 5px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .tabs-hero .tabs-hero-list button[aria-selected='true'] {
+    border-top: 1px solid transparent;
+  }
+}

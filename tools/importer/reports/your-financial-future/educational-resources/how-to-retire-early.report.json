@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/how-to-retire-early.html",
+  "path": "your-financial-future/educational-resources/how-to-retire-early",
+  "timestamp": "2026-12-08T00:18:48.963Z",
+  "title": "How to retire early | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

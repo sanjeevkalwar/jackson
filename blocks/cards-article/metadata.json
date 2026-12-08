@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + text",
+    "purpose": "Grid of article teaser cards: image on top, then a content-type tag, publish date, linked title and summary. The whole card is clickable through the title link"
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: image. Cell 2: richtext with optional tag paragraph (e.g. \"Article\"), optional date paragraph, a linked heading and a summary paragraph"
+  },
+  "options": [
+    {
+      "class": "image-magenta-shadow",
+      "label": "Image Magenta Shadow"
+    }
+  ],
+  "memberVariantIds": [
+    "v_111be63a6dd8-1",
+    "v_b81b1ea08ea2"
+  ],
+  "usage": "Article listings and related-article grids (Article, advisor article and landing templates).",
+  "reuseGuidance": "Use for any image-led teaser grid where each card links to one destination. Use cards-product for text-only product tiles."
+}

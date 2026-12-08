@@ -1,0 +1,22 @@
+{
+  "variantName": "integration-filter",
+  "baseBlock": "custom",
+  "canonicalModel": "collection",
+  "memberVariantIds": ["v_26007a568bb5", "v_7a70381be7bb"],
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "field",
+    "purpose": "checkbox filter bar with a Deselect all toggle and one colour-coded checkbox per integration type with a count"
+  },
+  "contentPattern": {
+    "structure": "first row: toggle label (e.g. Deselect all); then one row per integration type: [label] [optional count]"
+  },
+  "options": [
+    { "class": "light-blue-orange-magenta", "label": "Light Blue Orange Magenta" }
+  ],
+  "usage": "Place above an integrations listing. Author the toggle label, then one item per integration type with its count.",
+  "reuseGuidance": "Static shell: all checkboxes start checked; changes dispatch a bubbling `integration-filter:change` CustomEvent with { selected: [slugs] } for a listing to consume. The light-blue-orange-magenta option colour-codes items in a repeating 3-colour cycle."
+}

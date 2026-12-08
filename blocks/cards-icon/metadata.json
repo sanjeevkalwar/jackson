@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list + link + image",
+    "purpose": "Row of feature cards led by an icon or image, with heading, text, optional list and a call-to-action link"
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: icon/image (optional). Cell 2: richtext with heading, text, optional list and a link"
+  },
+  "options": [
+    {
+      "class": "icon-left-2",
+      "label": "Icon Left 2"
+    },
+    {
+      "class": "icon-left-3",
+      "label": "Icon Left 3"
+    }
+  ],
+  "memberVariantIds": [
+    "v_a6d9a47899aa",
+    "v_1961eda70e3b",
+    "v_34da2f1980ed",
+    "v_18c396eaca5e"
+  ],
+  "usage": "Feature/benefit rows on homepage, landing and product pages; event or date rows use the icon-left layouts.",
+  "reuseGuidance": "Use when each card is a small icon (or illustration) plus short copy. Use icon-left-2 / icon-left-3 to place the icon (or first cell) left of the text."
+}

@@ -1,0 +1,229 @@
+/* contact-form: intro copy beside a static lead-capture form shell */
+.contact-form .contact-form-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+}
+
+.contact-form .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-form .form-field > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contact-form .form-field input,
+.contact-form .form-field select,
+.contact-form .form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+}
+
+.contact-form .form-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.contact-form .form-field fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-form .form-field fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-form .form-field fieldset input {
+  width: auto;
+}
+
+.contact-form .form-field-help {
+  margin: 0;
+}
+
+.contact-form .form-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.contact-form .form-actions .button {
+  margin: 0;
+}
+
+.contact-form > .contact-form-intro {
+  margin-bottom: 24px;
+}
+
+/* alt: "Connect with a consultant" (source: comparison-highlight-layout + marketo-form v2) */
+.contact-form.alt {
+  margin-top: 32px;
+  padding: 55px 20px 42px;
+  color: var(--text-color);
+}
+
+.contact-form.alt > .contact-form-intro {
+  margin-bottom: 63px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.contact-form.alt .contact-form-intro h2 {
+  margin: 0 0 10px;
+  color: var(--heading-color);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.contact-form.alt .contact-form-intro p {
+  margin: 15px 0 0;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.contact-form.alt .contact-form-intro h2 + p,
+.contact-form.alt .contact-form-intro .prosemirror-editor:has(h2) + .prosemirror-editor p {
+  margin-top: 0;
+}
+
+.contact-form.alt .contact-form-intro strong,
+.contact-form.alt .contact-form-intro b {
+  font-weight: 600;
+}
+
+.contact-form.alt .contact-form-intro a:any-link {
+  padding: 0 1px;
+  color: var(--brand-red);
+  font-weight: 600;
+  text-decoration: underline 1px;
+}
+
+.contact-form.alt .contact-form-form {
+  gap: 17px;
+}
+
+.contact-form.alt .form-field input,
+.contact-form.alt .form-field select,
+.contact-form.alt .form-field textarea {
+  height: 46px;
+  border: 1px solid var(--dark-color);
+  border-radius: 30px;
+  padding: 10px 20px;
+  background-color: #fff;
+  color: #333;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.contact-form.alt .form-field textarea {
+  height: 78px;
+  min-height: 0;
+}
+
+.contact-form.alt .form-field input::placeholder,
+.contact-form.alt .form-field textarea::placeholder {
+  color: #757575;
+  opacity: 1;
+}
+
+.contact-form.alt .form-actions {
+  margin-top: 2px;
+}
+
+.contact-form.alt .form-actions button.button {
+  border: 1px solid #000;
+  border-radius: 21.6px;
+  padding: 15px 32px 14px;
+  background-color: #fff;
+  color: #000;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20.8px;
+  text-transform: none;
+}
+
+.contact-form.alt .form-actions button.button:hover,
+.contact-form.alt .form-actions button.button:focus-visible {
+  background-color: #000;
+  color: #fff;
+}
+
+@media (width >= 600px) {
+  .contact-form.alt .contact-form-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .contact-form.alt .form-field-textarea,
+  .contact-form.alt .form-field-radio,
+  .contact-form.alt .form-field-checkbox,
+  .contact-form.alt .form-actions {
+    grid-column: 1 / -1;
+  }
+
+  .contact-form.alt .form-actions {
+    margin-top: -1px;
+  }
+}
+
+@media (width >= 900px) {
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .contact-form > .contact-form-intro {
+    margin-bottom: 0;
+  }
+
+  .contact-form > .contact-form-form:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact-form.alt {
+    max-width: 1290px;
+    margin: 92px auto 0;
+    padding: 88px 0;
+  }
+
+  .contact-form.alt > .contact-form-intro {
+    margin-bottom: 0;
+  }
+
+  .contact-form.alt .contact-form-intro h2 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .contact-form.alt .contact-form-intro p {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .contact-form.alt .form-actions button.button {
+    border-radius: 27px;
+    line-height: 26px;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variantName": "tabs-product",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + list + image + text + link"
+  },
+  "contentPattern": "Rows = tabs. Cell 1: tab label (optional icon + text). Cell 2: panel content (heading, image, rich text with lists/links) or a single link to a /fragments/ page holding complex content.",
+  "options": [
+    {
+      "class": "magenta",
+      "label": "Magenta"
+    }
+  ],
+  "memberVariantIds": [
+    "v_e7799d730d73",
+    "v_e7799d730d73-1",
+    "v_e7799d730d73-2",
+    "v_ebd6a3990a4f"
+  ],
+  "usage": "Product landing pages: Overview / Product highlights / Product comparison tab bar.",
+  "reuseGuidance": "Use for product-suite pages with a centered tab bar. Put block-heavy panels in fragments."
+}

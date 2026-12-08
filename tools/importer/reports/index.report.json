@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/",
+  "path": "index",
+  "timestamp": "2026-12-08T00:13:13.456Z",
+  "title": "Jackson - Clarity for all | Jackson",
+  "template": "homepage",
+  "blocks": [
+    "tabs-hero",
+    "hero-banner",
+    "columns-feature",
+    "columns-feature",
+    "cards-icon",
+    "cards-tool"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "f5f53a56dab3"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/retirement-age.html",
+  "path": "your-financial-future/educational-resources/retirement-age",
+  "timestamp": "2026-12-08T00:19:47.116Z",
+  "title": "What is the average retirement age? | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

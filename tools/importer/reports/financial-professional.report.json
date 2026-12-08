@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional.html",
+  "path": "financial-professional",
+  "timestamp": "2026-12-08T00:27:10.069Z",
+  "title": "Financial professional | Jackson",
+  "template": "product-landing-page",
+  "blocks": [
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "columns-feature",
+    "cards-product",
+    "hero-banner"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "ebcf826ec970"
+}

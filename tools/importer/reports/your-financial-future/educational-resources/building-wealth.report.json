@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/building-wealth.html",
+  "path": "your-financial-future/educational-resources/building-wealth",
+  "timestamp": "2026-12-08T00:16:56.369Z",
+  "title": "Building wealth for your retirement | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

@@ -1,0 +1,19 @@
+{
+  "variantName": "accordion-toggle",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button"
+  },
+  "contentPattern": "Item rows of [label | body]; each renders as a centered button-style toggle that reveals the body.",
+  "options": [],
+  "memberVariantIds": [
+    "v_73cce7700691"
+  ],
+  "usage": "Use for a single call-to-action style toggle (e.g. \"Print client report\") that reveals extra content.",
+  "reuseGuidance": "Reuse for button-styled disclosures; use accordion-image for list-style FAQs."
+}

@@ -1,0 +1,19 @@
+{
+  "variantName": "accordion-image",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button + image"
+  },
+  "contentPattern": "Optional image row (picture only), then item rows of [summary | body]. Items stack on the left, image sits on the right on desktop.",
+  "options": [],
+  "memberVariantIds": [
+    "v_347d912a1ec2"
+  ],
+  "usage": "Use for a short list of expandable topics paired with a single supporting photo.",
+  "reuseGuidance": "Reuse for any accordion with a side image; without an image it renders as a plain accordion."
+}

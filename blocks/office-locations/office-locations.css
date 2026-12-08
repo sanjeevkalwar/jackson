@@ -1,0 +1,158 @@
+/* office-locations: values from the source capture (careers page, jackson-locations) */
+.office-locations {
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+}
+
+.office-locations .office-locations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-locations .office-locations-item {
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+  background-color: var(--background-color);
+}
+
+.office-locations .office-locations-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.office-locations .office-locations-image {
+  display: flex;
+  justify-content: center;
+  height: 326px;
+  overflow: hidden;
+}
+
+/* source renders the 360x326 photo at its natural size, centred and clipped by the tile */
+.office-locations .office-locations-image picture {
+  display: contents;
+}
+
+.office-locations .office-locations-image img {
+  display: block;
+  flex: none;
+  width: max(360px, 100%);
+  max-width: none;
+  height: auto;
+  align-self: flex-start;
+}
+
+.office-locations .office-locations-name {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  padding: 20px 15px 10px;
+  background-color: var(--brand-red);
+  color: rgb(255 255 255);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.office-locations .office-locations-details,
+.office-locations .office-locations-details[hidden] {
+  display: block;
+  padding: 20px;
+  border: 1px solid rgb(204 204 204);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.office-locations .office-locations-details p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.office-locations .office-locations-details p:has(a) {
+  margin-top: 20px;
+}
+
+.office-locations .office-locations-details a:any-link {
+  padding: 0 1px;
+  color: rgb(235 0 40);
+  font-weight: 600;
+  text-decoration: underline 1px;
+}
+
+.office-locations .office-locations-tile:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+@media (width >= 900px) {
+  .office-locations .office-locations-list {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .office-locations .office-locations-item {
+    flex: 1 0 120px;
+    flex-direction: row;
+    min-width: 0;
+  }
+
+  /* source expanded tile: 2px + 360px photo + 550px description + 2px */
+  .office-locations .office-locations-item.expanded {
+    flex: 0 1 914px;
+  }
+
+  .office-locations .office-locations-tile {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .office-locations .office-locations-item.expanded .office-locations-tile {
+    flex: 0 0 360px;
+  }
+
+  .office-locations .office-locations-image {
+    justify-content: flex-start;
+  }
+
+  .office-locations .office-locations-name {
+    font-size: 20px;
+    line-height: 30px;
+    text-align: left;
+  }
+
+  .office-locations .office-locations-details {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 20px 25px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .office-locations .office-locations-details[hidden] {
+    display: none;
+  }
+
+  .office-locations .office-locations-details p:has(a) {
+    margin-top: 55px;
+  }
+}

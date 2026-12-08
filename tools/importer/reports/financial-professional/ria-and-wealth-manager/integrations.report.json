@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/financial-professional/ria-and-wealth-manager/integrations.html",
+  "path": "financial-professional/ria-and-wealth-manager/integrations",
+  "timestamp": "2026-12-08T00:39:04.878Z",
+  "title": "Integration with your practice | Jackson",
+  "template": "advisor-landing-page",
+  "blocks": [
+    "columns-feature",
+    "cards-product",
+    "contact-form",
+    "integration-filter",
+    "cards-partner",
+    "cards-partner"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "0e0c443eeec4"
+}

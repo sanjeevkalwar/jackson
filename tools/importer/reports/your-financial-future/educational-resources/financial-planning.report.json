@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/financial-planning.html",
+  "path": "your-financial-future/educational-resources/financial-planning",
+  "timestamp": "2026-12-08T00:17:49.433Z",
+  "title": "Financial planning for your retirement nest egg | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

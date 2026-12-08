@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "url": "https://www.jackson.com/financial-professional/annuity-products/fixed-index-annuities.html",
+  "path": "financial-professional/annuity-products/fixed-index-annuities.html",
+  "timestamp": "2026-12-07T20:06:36.355Z",
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errorStack": "page.goto: Target page, context or browser has been closed\n    at processUrl (/home/node/.excat-marketplaces/excat-marketplace/excat/skills/excat-content-import/scripts/run-bulk-import.js:1087:20)\n    at async main (/home/node/.excat-marketplaces/excat-marketplace/excat/skills/excat-content-import/scripts/run-bulk-import.js:1514:22)",
+  "template": "advisor-landing-page",
+  "importScript": "001cae5162c7"
+}

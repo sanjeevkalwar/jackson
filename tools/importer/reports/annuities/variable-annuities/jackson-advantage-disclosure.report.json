@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/annuities/variable-annuities/jackson-advantage-disclosure.html",
+  "path": "annuities/variable-annuities/jackson-advantage-disclosure",
+  "timestamp": "2026-12-08T00:42:04.550Z",
+  "title": "Jackson Advantage disclosure documentation | Jackson",
+  "template": "centered-intro-page",
+  "blocks": [
+    "cards-icon"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "26c59e62442b"
+}

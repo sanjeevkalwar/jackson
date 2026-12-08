@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/caregiving-and-respite-care.html",
+  "path": "your-financial-future/educational-resources/caregiving-and-respite-care",
+  "timestamp": "2026-12-08T00:17:13.242Z",
+  "title": "Caregiving and respite care | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

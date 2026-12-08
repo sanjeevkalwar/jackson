@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/when-will-inflation-go-down.html",
+  "path": "your-financial-future/educational-resources/when-will-inflation-go-down",
+  "timestamp": "2026-12-08T00:21:41.820Z",
+  "title": "Will inflation go down this year? | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

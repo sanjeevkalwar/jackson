@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/best-places-to-retire.html",
+  "path": "your-financial-future/educational-resources/best-places-to-retire",
+  "timestamp": "2026-12-08T00:16:38.318Z",
+  "title": "The best places to retire in the U.S. | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product",
+    "table-comparison"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}

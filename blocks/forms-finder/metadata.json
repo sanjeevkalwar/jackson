@@ -1,0 +1,29 @@
+{
+  "variantName": "forms-finder",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "button + field",
+    "purpose": "forms library search controls (keyword search with clear/search, product type/name filters, results toolbar)"
+  },
+  "contentPattern": {
+    "structure": "single-cell rows: intro text, submit label, reset label; then one row per control: label | kind | choices | help text"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_23a18fa8e636",
+    "v_1e0fe369fdb5",
+    "v_88b53fa0318c"
+  ],
+  "usage": "Default: keyword input with Clear All / Search buttons, or a results toolbar (display select + action button). Option alt: inline select filters with no buttons. Search/filter results are not rebuilt.",
+  "reuseGuidance": "Reuse for any inline search/filter control bar."
+}

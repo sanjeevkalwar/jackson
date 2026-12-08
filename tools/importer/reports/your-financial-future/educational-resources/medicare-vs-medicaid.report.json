@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/your-financial-future/educational-resources/medicare-vs-medicaid.html",
+  "path": "your-financial-future/educational-resources/medicare-vs-medicaid",
+  "timestamp": "2026-12-08T00:19:21.204Z",
+  "title": "Medicare vs Medicaid | Jackson",
+  "template": "article",
+  "blocks": [
+    "social-share",
+    "cards-product"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "395ec27e6bc3"
+}
