@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-mellon-sp-400-midcap-index-fund.html",
+  "path": "fund-literature/jnl-mellon-sp-400-midcap-index-fund",
+  "timestamp": "2026-12-09T04:38:59.904Z",
+  "title": "JNL/Mellon S&P 400 MidCap Index Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

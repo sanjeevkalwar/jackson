@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-trowe-price-growth-stock-fund.html",
+  "path": "fund-literature/jnl-trowe-price-growth-stock-fund",
+  "timestamp": "2026-12-09T04:42:34.826Z",
+  "title": "JNL/T. Rowe Price Growth Stock Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

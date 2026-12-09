@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-trowe-price-mid-cap-growth-fund.html",
+  "path": "fund-literature/jnl-trowe-price-mid-cap-growth-fund",
+  "timestamp": "2026-12-09T04:42:39.057Z",
+  "title": "JNL/T. Rowe Price Mid-Cap Growth Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

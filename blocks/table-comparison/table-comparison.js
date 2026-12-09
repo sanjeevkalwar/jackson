@@ -6,15 +6,25 @@
  * - A row with fewer cells than the widest row spans its last cell across the rest
  *   (e.g. a closing "Have questions? Call us" row).
  * - Option `dark`: no header row; first column cells are row headers (key/value style).
+ * - Option `striped`: header row, plain first column (no row headers), alternate rows tinted.
  */
 
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 const isEmpty = (cell) => !cell || (!cell.textContent.trim() && !cell.querySelector('img, picture'));
 
+// Universal Editor fills unused row fields with the model defaults ("Column7" .. "Column12"):
+// a cell holding only its own column's default label is an empty cell.
+const isPlaceholder = (cell, index) => !cell.querySelector('a, img, picture')
+  && cell.textContent.trim() === `Column${index + 1}`;
+
 export default function decorate(block) {
   const rows = [...block.children];
+  rows.forEach((row) => [...row.children].forEach((cell, c) => {
+    if (isPlaceholder(cell, c)) cell.textContent = '';
+  }));
   const hasHeader = !block.classList.contains('dark');
+  const rowHeaders = !block.classList.contains('striped');
   // widest row, ignoring trailing empty cells (Universal Editor renders every model column)
   const filled = (r) => {
     const cells = [...r.children];
@@ -36,11 +46,11 @@ export default function decorate(block) {
     while (cells.length > 1 && isEmpty(cells[cells.length - 1])) cells.pop();
 
     cells.forEach((cell, c) => {
-      if (!isHead && c === 0 && cells.length > 1 && isEmpty(cell) && spanCell) {
+      if (rowHeaders && !isHead && c === 0 && cells.length > 1 && isEmpty(cell) && spanCell) {
         spanCell.rowSpan += 1;
         return;
       }
-      const rowHeader = !isHead && c === 0 && cells.length > 1;
+      const rowHeader = rowHeaders && !isHead && c === 0 && cells.length > 1;
       const td = document.createElement(isHead || rowHeader ? 'th' : 'td');
       if (isHead) td.scope = 'col';
       if (rowHeader) {

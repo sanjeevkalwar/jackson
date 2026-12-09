@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-sp-500-index-fund.html",
+  "path": "fund-literature/jnl-sp-500-index-fund",
+  "timestamp": "2026-12-09T04:40:40.204Z",
+  "title": "JNL S&P 500 Index Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

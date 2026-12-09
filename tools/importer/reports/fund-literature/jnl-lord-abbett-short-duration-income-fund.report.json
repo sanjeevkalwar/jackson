@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-lord-abbett-short-duration-income-fund.html",
+  "path": "fund-literature/jnl-lord-abbett-short-duration-income-fund",
+  "timestamp": "2026-12-09T04:38:45.878Z",
+  "title": "JNL/Lord Abbett Short Duration Income Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

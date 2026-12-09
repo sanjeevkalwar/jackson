@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-cohen-steers-us-realty-fund.html",
+  "path": "fund-literature/jnl-cohen-steers-us-realty-fund",
+  "timestamp": "2026-12-09T04:36:46.634Z",
+  "title": "JNL/Cohen & Steers U.S. Realty Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

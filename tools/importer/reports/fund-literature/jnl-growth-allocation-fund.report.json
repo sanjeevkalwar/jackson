@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-growth-allocation-fund.html",
+  "path": "fund-literature/jnl-growth-allocation-fund",
+  "timestamp": "2026-12-09T04:44:20.829Z",
+  "title": "JNL Growth Allocation Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-doubleline-shiller-enhanced-cape-fund.html",
+  "path": "fund-literature/jnl-doubleline-shiller-enhanced-cape-fund",
+  "timestamp": "2026-12-09T04:37:17.548Z",
+  "title": "JNL/DoubleLine® Shiller Enhanced CAPE® Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

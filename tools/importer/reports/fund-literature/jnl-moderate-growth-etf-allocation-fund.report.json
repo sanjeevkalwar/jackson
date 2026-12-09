@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-moderate-growth-etf-allocation-fund.html",
+  "path": "fund-literature/jnl-moderate-growth-etf-allocation-fund",
+  "timestamp": "2026-12-09T04:35:59.601Z",
+  "title": "JNL Moderate Growth ETF Allocation Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -45,6 +45,7 @@
       "product-toolbar",
       "social-share",
       "table-comparison",
+      "fund-viewer",
       "tabs-hero",
       "tabs-product",
       "tabs-section"
@@ -177,6 +178,12 @@
     "id": "forms-finder",
     "components": [
       "forms-finder-field"
+    ]
+  },
+  {
+    "id": "fund-viewer",
+    "components": [
+      "fund-viewer-document"
     ]
   },
   {

@@ -283,7 +283,18 @@ export default async function decorate(block) {
   const brandLink = brandSection ? brandSection.querySelector('a') : null;
   const brand = document.createElement('div');
   brand.className = 'nav-brand';
-  if (brandLink) brand.append(brandLink);
+  if (brandLink) {
+    // a text-only brand link ("Jackson Logo") shows the logo, with the text as its alt
+    if (!brandLink.querySelector('img, picture, svg')) {
+      const logo = document.createElement('img');
+      logo.src = `${window.hlx.codeBasePath}/icons/jackson-logo.svg`;
+      logo.alt = brandLink.textContent.trim() || 'Jackson';
+      logo.width = 205;
+      logo.height = 39;
+      brandLink.replaceChildren(logo);
+    }
+    brand.append(brandLink);
+  }
   primary.append(brand);
 
   const navEl = document.createElement('nav');

@@ -1299,6 +1299,43 @@
     ]
   },
   {
+    "id": "fund-viewer",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "value": "",
+        "label": "Fund Name"
+      }
+    ]
+  },
+  {
+    "id": "fund-viewer-document",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tabid",
+        "value": "",
+        "label": "Tab ID",
+        "description": "Used in links that open this document, e.g. sai for ?tabId=sai"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Document (PDF)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "value": "",
+        "label": "Tab Label"
+      }
+    ]
+  },
+  {
     "id": "hero-banner",
     "fields": [
       {
@@ -1767,6 +1804,10 @@
           {
             "name": "Dark",
             "value": "dark"
+          },
+          {
+            "name": "Striped",
+            "value": "striped"
           }
         ]
       }

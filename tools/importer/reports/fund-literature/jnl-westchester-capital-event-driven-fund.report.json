@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-westchester-capital-event-driven-fund.html",
+  "path": "fund-literature/jnl-westchester-capital-event-driven-fund",
+  "timestamp": "2026-12-09T04:43:17.571Z",
+  "title": "JNL/Westchester Capital Event Driven Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

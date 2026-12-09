@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-rafi-fundamental-us-small-cap-fund.html",
+  "path": "fund-literature/jnl-rafi-fundamental-us-small-cap-fund",
+  "timestamp": "2026-12-09T04:42:13.960Z",
+  "title": "JNL/RAFI® Fundamental U.S. Small Cap Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

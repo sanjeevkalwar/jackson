@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-pimco-investment-grade-credit-bond-fund.html",
+  "path": "fund-literature/jnl-pimco-investment-grade-credit-bond-fund",
+  "timestamp": "2026-12-09T04:41:39.247Z",
+  "title": "JNL/PIMCO Investment Grade Credit Bond Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

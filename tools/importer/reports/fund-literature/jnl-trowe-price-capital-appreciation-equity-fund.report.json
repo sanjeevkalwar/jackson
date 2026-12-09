@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-trowe-price-capital-appreciation-equity-fund.html",
+  "path": "fund-literature/jnl-trowe-price-capital-appreciation-equity-fund",
+  "timestamp": "2026-12-09T04:42:29.794Z",
+  "title": "JNL/T. Rowe Price Capital Appreciation Equity Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-dfa-international-core-equity-fund.html",
+  "path": "fund-literature/jnl-dfa-international-core-equity-fund",
+  "timestamp": "2026-12-09T04:36:51.772Z",
+  "title": "JNL/DFA International Core Equity Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

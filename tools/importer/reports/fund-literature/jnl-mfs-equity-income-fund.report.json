@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-mfs-equity-income-fund.html",
+  "path": "fund-literature/jnl-mfs-equity-income-fund",
+  "timestamp": "2026-12-09T04:40:46.477Z",
+  "title": "JNL/MFS Equity Income Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

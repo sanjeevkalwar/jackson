@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-jpmorgan-managed-moderate-fund.html",
+  "path": "fund-literature/jnl-jpmorgan-managed-moderate-fund",
+  "timestamp": "2026-12-09T04:43:41.536Z",
+  "title": "JNL/JPMorgan Managed Moderate Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

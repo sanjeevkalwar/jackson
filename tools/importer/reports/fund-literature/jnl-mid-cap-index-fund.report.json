@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-mid-cap-index-fund.html",
+  "path": "fund-literature/jnl-mid-cap-index-fund",
+  "timestamp": "2026-12-09T04:44:49.296Z",
+  "title": "JNL Mid Cap Index Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

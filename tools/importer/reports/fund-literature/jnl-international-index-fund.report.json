@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-international-index-fund.html",
+  "path": "fund-literature/jnl-international-index-fund",
+  "timestamp": "2026-12-09T04:44:43.368Z",
+  "title": "JNL International Index Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

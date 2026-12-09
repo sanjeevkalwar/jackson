@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-morningstar-wide-moat-index-fund.html",
+  "path": "fund-literature/jnl-morningstar-wide-moat-index-fund",
+  "timestamp": "2026-12-09T04:41:06.516Z",
+  "title": "JNL/Morningstar Wide Moat Index Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

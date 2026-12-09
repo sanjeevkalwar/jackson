@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-emerging-markets-index-fund.html",
+  "path": "fund-literature/jnl-emerging-markets-index-fund",
+  "timestamp": "2026-12-09T04:44:36.783Z",
+  "title": "JNL Emerging Markets Index Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}
