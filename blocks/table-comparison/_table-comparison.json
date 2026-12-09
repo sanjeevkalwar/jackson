@@ -25,8 +25,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Row",
-              "model": "table-comparison-row",
-              "column1text": "Column1"
+              "model": "table-comparison-row"
             }
           }
         }
@@ -41,9 +40,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 2",
-              "model": "table-comparison-col-2",
-              "column1text": "Column1",
-              "column2text": "Column2"
+              "model": "table-comparison-col-2"
             }
           }
         }
@@ -58,10 +55,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 3",
-              "model": "table-comparison-col-3",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3"
+              "model": "table-comparison-col-3"
             }
           }
         }
@@ -76,11 +70,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 4",
-              "model": "table-comparison-col-4",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3",
-              "column4text": "Column4"
+              "model": "table-comparison-col-4"
             }
           }
         }
@@ -95,12 +85,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 5",
-              "model": "table-comparison-col-5",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3",
-              "column4text": "Column4",
-              "column5text": "Column5"
+              "model": "table-comparison-col-5"
             }
           }
         }
@@ -115,13 +100,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 6",
-              "model": "table-comparison-col-6",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3",
-              "column4text": "Column4",
-              "column5text": "Column5",
-              "column6text": "Column6"
+              "model": "table-comparison-col-6"
             }
           }
         }
@@ -136,14 +115,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 7",
-              "model": "table-comparison-col-7",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3",
-              "column4text": "Column4",
-              "column5text": "Column5",
-              "column6text": "Column6",
-              "column7text": "Column7"
+              "model": "table-comparison-col-7"
             }
           }
         }
@@ -158,15 +130,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 8",
-              "model": "table-comparison-col-8",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3",
-              "column4text": "Column4",
-              "column5text": "Column5",
-              "column6text": "Column6",
-              "column7text": "Column7",
-              "column8text": "Column8"
+              "model": "table-comparison-col-8"
             }
           }
         }
@@ -181,19 +145,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table Comparison Col 12",
-              "model": "table-comparison-col-12",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3",
-              "column4text": "Column4",
-              "column5text": "Column5",
-              "column6text": "Column6",
-              "column7text": "Column7",
-              "column8text": "Column8",
-              "column9text": "Column9",
-              "column10text": "Column10",
-              "column11text": "Column11",
-              "column12text": "Column12"
+              "model": "table-comparison-col-12"
             }
           }
         }
