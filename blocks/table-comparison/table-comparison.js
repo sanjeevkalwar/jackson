@@ -68,5 +68,12 @@ export default function decorate(block) {
 
   if (thead.children.length) table.append(thead);
   table.append(tbody);
+  // striped document lists (fund literature) open each document in a new tab, as on the source
+  if (!rowHeaders) {
+    tbody.querySelectorAll('a[href]').forEach((a) => {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    });
+  }
   block.replaceChildren(table);
 }
