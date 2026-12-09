@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/annuities/variable-annuities/elite-access-ii-disclosure.html",
   "path": "annuities/variable-annuities/elite-access-ii-disclosure",
-  "timestamp": "2026-12-08T00:41:55.282Z",
+  "timestamp": "2026-12-09T14:17:12.294Z",
   "title": "Elite Access II disclosure documentation | Jackson",
   "template": "centered-intro-page",
   "blocks": [
@@ -13,5 +13,5 @@
     "fragments/annuities/variable-annuities/elite-access-ii-disclosure/all-other-states",
     "fragments/annuities/variable-annuities/elite-access-ii-disclosure/new-york-only"
   ],
-  "importScript": "26c59e62442b"
+  "importScript": "8468c828a8fa"
 }

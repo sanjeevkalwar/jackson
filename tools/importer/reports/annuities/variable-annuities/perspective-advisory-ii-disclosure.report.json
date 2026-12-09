@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.jackson.com/annuities/variable-annuities/perspective-advisory-ii-disclosure.html",
   "path": "annuities/variable-annuities/perspective-advisory-ii-disclosure",
-  "timestamp": "2026-12-08T00:42:19.524Z",
+  "timestamp": "2026-12-09T14:17:36.443Z",
   "title": "Perspective Advisory II disclosure documentation | Jackson",
   "template": "centered-intro-page",
   "blocks": [
@@ -13,5 +13,5 @@
     "fragments/annuities/variable-annuities/perspective-advisory-ii-disclosure/all-other-states",
     "fragments/annuities/variable-annuities/perspective-advisory-ii-disclosure/new-york-only"
   ],
-  "importScript": "26c59e62442b"
+  "importScript": "8468c828a8fa"
 }

@@ -1222,6 +1222,9 @@ var CustomImportScript = (() => {
         }
         h.replaceWith(...h.childNodes);
       });
+      safeQueryAll(element, "h1 sup, h2 sup, h3 sup, h4 sup, h5 sup, h6 sup").forEach((sup) => {
+        if (/^[\s®™℠©]+$/.test(sup.textContent)) sup.replaceWith(document.createTextNode(sup.textContent.trim()));
+      });
       removeChrome(element, document);
     }
   }

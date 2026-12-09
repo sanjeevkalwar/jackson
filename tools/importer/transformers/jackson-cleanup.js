@@ -372,6 +372,10 @@ export default function transform(hookName, element, payload) {
       }
       h.replaceWith(...h.childNodes);
     });
+    // AEM stores headings as plain text and drops <sup>: keep trademark symbols as plain characters
+    safeQueryAll(element, 'h1 sup, h2 sup, h3 sup, h4 sup, h5 sup, h6 sup').forEach((sup) => {
+      if (/^[\s®™℠©]+$/.test(sup.textContent)) sup.replaceWith(document.createTextNode(sup.textContent.trim()));
+    });
     removeChrome(element, document);
   }
 }
