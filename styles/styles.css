@@ -250,9 +250,19 @@ h6 {
   scroll-margin: calc(var(--nav-height) + var(--space-xs));
 }
 
+/* page titles, as on the source site: red, 36.8px on small phones and 46px from 476px wide.
+   Blocks that style their own title (hero banners) keep their sizes. */
 h1 {
-  font-size: var(--heading-font-size-xxl);
-  line-height: var(--heading-line-height-xxl);
+  color: var(--color-red);
+  font-size: 3.68rem;
+  line-height: 4.48rem;
+}
+
+@media (width >= 476px) {
+  h1 {
+    font-size: 4.6rem;
+    line-height: 5.6rem;
+  }
 }
 
 h2 {
