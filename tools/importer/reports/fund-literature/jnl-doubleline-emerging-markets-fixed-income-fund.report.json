@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-doubleline-emerging-markets-fixed-income-fund.html",
+  "path": "fund-literature/jnl-doubleline-emerging-markets-fixed-income-fund",
+  "timestamp": "2026-12-09T04:37:11.851Z",
+  "title": "JNL/DoubleLine® Emerging Markets Fixed Income Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

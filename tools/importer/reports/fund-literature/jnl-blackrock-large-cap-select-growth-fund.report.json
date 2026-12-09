@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-blackrock-large-cap-select-growth-fund.html",
+  "path": "fund-literature/jnl-blackrock-large-cap-select-growth-fund",
+  "timestamp": "2026-12-09T04:36:30.177Z",
+  "title": "JNL/BlackRock Large Cap Select Growth Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

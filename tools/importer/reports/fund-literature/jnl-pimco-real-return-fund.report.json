@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-pimco-real-return-fund.html",
+  "path": "fund-literature/jnl-pimco-real-return-fund",
+  "timestamp": "2026-12-09T04:41:44.245Z",
+  "title": "JNL/PIMCO Real Return Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

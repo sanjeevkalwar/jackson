@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-mellon-healthcare-sector-fund.html",
+  "path": "fund-literature/jnl-mellon-healthcare-sector-fund",
+  "timestamp": "2026-12-09T04:40:10.977Z",
+  "title": "JNL/Mellon Healthcare Sector Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

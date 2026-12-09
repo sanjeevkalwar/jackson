@@ -425,7 +425,8 @@ var CustomImportScript = (() => {
         cells.push(out);
       });
     }
-    const name = keyValue ? "table-comparison (dark)" : "table-comparison";
+    const striped = !keyValue && Boolean(element.closest("div.table.v4") || element.querySelector("div.table.v4"));
+    const name = keyValue ? "table-comparison (dark)" : `table-comparison${striped ? " (striped)" : ""}`;
     const block = WebImporter.Blocks.createBlock(document, { name, cells });
     let target = element;
     if (table && table !== element) {

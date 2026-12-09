@@ -169,6 +169,38 @@ main .section .table-comparison th a:any-link {
   background-color: var(--light-color);
 }
 
+/* striped: document index list (source div.table.v4, e.g. fund literature): grey header row,
+   plain first column, body rows tinted from the first, black links; scrolls sideways on small screens */
+.table-comparison.striped :is(thead, tbody) > tr > :is(th, td) {
+  padding: 10px;
+  vertical-align: top;
+}
+
+.table-comparison.striped thead > tr > th {
+  background-color: #918f90;
+  color: #fff;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+
+main .section .table-comparison.striped tbody tr:nth-child(odd) {
+  background-color: var(--light-color);
+}
+
+main .section .table-comparison.striped tbody tr:nth-child(even) {
+  background-color: transparent;
+}
+
+main .section .table-comparison.striped td a:any-link {
+  padding: 0;
+  color: var(--link-color);
+  white-space: nowrap;
+}
+
+main .section .table-comparison.striped td a:hover {
+  color: var(--link-hover-color);
+}
+
 @media (width >= 900px) {
   .table-comparison {
     font-size: 19px;

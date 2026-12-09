@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-multi-manager-alternative-fund.html",
+  "path": "fund-literature/jnl-multi-manager-alternative-fund",
+  "timestamp": "2026-12-09T04:34:57.939Z",
+  "title": "JNL Multi-Manager Alternative Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

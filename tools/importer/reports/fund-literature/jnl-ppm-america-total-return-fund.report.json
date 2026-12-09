@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-ppm-america-total-return-fund.html",
+  "path": "fund-literature/jnl-ppm-america-total-return-fund",
+  "timestamp": "2026-12-09T04:42:07.766Z",
+  "title": "JNL/PPM America Total Return Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-vanguard-moderate-etf-allocation-fund.html",
+  "path": "fund-literature/jnl-vanguard-moderate-etf-allocation-fund",
+  "timestamp": "2026-12-09T04:42:54.522Z",
+  "title": "JNL/Vanguard Moderate ETF Allocation Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

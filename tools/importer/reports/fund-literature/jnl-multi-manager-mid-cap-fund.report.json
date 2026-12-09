@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-multi-manager-mid-cap-fund.html",
+  "path": "fund-literature/jnl-multi-manager-mid-cap-fund",
+  "timestamp": "2026-12-09T04:35:31.740Z",
+  "title": "JNL Multi-Manager Mid Cap Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

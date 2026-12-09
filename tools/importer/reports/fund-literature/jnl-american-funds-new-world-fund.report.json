@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-american-funds-new-world-fund.html",
+  "path": "fund-literature/jnl-american-funds-new-world-fund",
+  "timestamp": "2026-12-09T04:34:46.955Z",
+  "title": "JNL/American Funds New World Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-american-funds-global-growth-fund.html",
+  "path": "fund-literature/jnl-american-funds-global-growth-fund",
+  "timestamp": "2026-12-09T04:34:24.173Z",
+  "title": "JNL/American Funds Global Growth Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

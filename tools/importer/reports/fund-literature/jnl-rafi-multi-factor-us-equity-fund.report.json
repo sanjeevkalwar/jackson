@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-rafi-multi-factor-us-equity-fund.html",
+  "path": "fund-literature/jnl-rafi-multi-factor-us-equity-fund",
+  "timestamp": "2026-12-09T04:42:19.487Z",
+  "title": "JNL/RAFI® Multi-Factor U.S. Equity Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

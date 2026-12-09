@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-multi-manager-floating-rate-income-fund.html",
+  "path": "fund-literature/jnl-multi-manager-floating-rate-income-fund",
+  "timestamp": "2026-12-09T04:35:08.326Z",
+  "title": "JNL Multi-Manager Floating Rate Income Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

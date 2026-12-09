@@ -1,0 +1,82 @@
+{
+  "definitions": [
+    {
+      "title": "Fund Viewer",
+      "id": "fund-viewer",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Fund Viewer",
+              "model": "fund-viewer",
+              "filter": "fund-viewer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Fund Document",
+      "id": "fund-viewer-document",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Fund Document",
+              "model": "fund-viewer-document"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "fund-viewer",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Fund Name"
+        }
+      ]
+    },
+    {
+      "id": "fund-viewer-document",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "tabid",
+          "value": "",
+          "label": "Tab ID",
+          "description": "Used in links that open this document, e.g. sai for ?tabId=sai"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Document (PDF)"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkText",
+          "value": "",
+          "label": "Tab Label"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "fund-viewer",
+      "components": [
+        "fund-viewer-document"
+      ]
+    }
+  ]
+}

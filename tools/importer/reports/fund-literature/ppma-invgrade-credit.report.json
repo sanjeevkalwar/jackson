@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/ppma-invgrade-credit.html",
+  "path": "fund-literature/ppma-invgrade-credit",
+  "timestamp": "2026-12-09T04:42:01.326Z",
+  "title": "JNL/PPM America Investment Grade Credit Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

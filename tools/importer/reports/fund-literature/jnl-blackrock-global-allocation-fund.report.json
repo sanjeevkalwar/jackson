@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-blackrock-global-allocation-fund.html",
+  "path": "fund-literature/jnl-blackrock-global-allocation-fund",
+  "timestamp": "2026-12-09T04:36:24.335Z",
+  "title": "JNL/BlackRock Global Allocation Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-first-sentier-global-infrastructure-fund.html",
+  "path": "fund-literature/jnl-first-sentier-global-infrastructure-fund",
+  "timestamp": "2026-12-09T04:37:46.504Z",
+  "title": "JNL/First Sentier Global Infrastructure Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

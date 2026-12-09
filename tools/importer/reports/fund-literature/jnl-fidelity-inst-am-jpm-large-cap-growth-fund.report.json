@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-fidelity-inst-am-jpm-large-cap-growth-fund.html",
+  "path": "fund-literature/jnl-fidelity-inst-am-jpm-large-cap-growth-fund",
+  "timestamp": "2026-12-09T04:37:34.067Z",
+  "title": "JNL/Fidelity Institutional AM® & JPMorgan Large Cap Growth Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-dreyfus-gov-money-market-fund.html",
+  "path": "fund-literature/jnl-dreyfus-gov-money-market-fund",
+  "timestamp": "2026-12-09T04:37:28.502Z",
+  "title": "JNL/Dreyfus Government Money Market Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

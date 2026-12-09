@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-american-funds-washington-mutual-investors-fund.html",
+  "path": "fund-literature/jnl-american-funds-washington-mutual-investors-fund",
+  "timestamp": "2026-12-09T04:34:52.330Z",
+  "title": "JNL/American Funds Washington Mutual Investors Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

@@ -138,7 +138,9 @@ export default function parse(element, { document }) {
     });
   }
 
-  const name = keyValue ? 'table-comparison (dark)' : 'table-comparison';
+  // div.table.v4 (document index lists such as fund literature): grey header, striped rows
+  const striped = !keyValue && Boolean(element.closest('div.table.v4') || element.querySelector('div.table.v4'));
+  const name = keyValue ? 'table-comparison (dark)' : `table-comparison${striped ? ' (striped)' : ''}`;
   const block = WebImporter.Blocks.createBlock(document, { name, cells });
   // the instance can be a wider container (article body: image, text, then the table); only the
   // table becomes the block, the content around it stays as page content

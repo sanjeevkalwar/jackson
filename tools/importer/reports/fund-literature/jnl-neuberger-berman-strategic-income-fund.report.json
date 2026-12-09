@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-neuberger-berman-strategic-income-fund.html",
+  "path": "fund-literature/jnl-neuberger-berman-strategic-income-fund",
+  "timestamp": "2026-12-09T04:41:20.697Z",
+  "title": "JNL/Neuberger Berman Strategic Income Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

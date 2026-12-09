@@ -1,0 +1,143 @@
+/* fund-viewer: values from the source computed styles (jackson.com .pdf-fund-navigation) */
+
+/* the viewer is the whole page, as on the source: no site header or footer */
+body.fund-viewer-page > header,
+body.fund-viewer-page > footer {
+  display: none;
+}
+
+.fund-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ededf0;
+  font-family: Arial, sans-serif;
+}
+
+.fund-viewer .fund-viewer-bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 16px;
+  background-color: #3b3b3b;
+}
+
+.fund-viewer .fund-viewer-logo {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.fund-viewer .fund-viewer-logo img {
+  display: block;
+  width: auto;
+  height: 20px;
+
+  /* the colour logo reads as white on the dark bar */
+  filter: brightness(0) invert(1);
+}
+
+.fund-viewer .fund-viewer-name {
+  margin: 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.fund-viewer .fund-viewer-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  overflow-x: auto;
+  background-color: #cb2e2e;
+  scrollbar-width: thin;
+}
+
+.fund-viewer .fund-viewer-tab {
+  flex: 0 0 auto;
+  width: 112px;
+  min-height: 64px;
+  margin: 0;
+  padding: 5px 12px;
+  border: 0;
+  border-right: 1px solid #a31906;
+  border-radius: 0;
+  background-color: #cb2e2e;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.fund-viewer .fund-viewer-tab:hover,
+.fund-viewer .fund-viewer-tab.active {
+  background-color: #a31906;
+}
+
+.fund-viewer .fund-viewer-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.fund-viewer .fund-viewer-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fund-viewer .fund-viewer-fallback {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 16px;
+  border-bottom: 1px solid #d7d7db;
+  background-color: #f9f9fa;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.fund-viewer .fund-viewer-fallback a:any-link {
+  color: #000;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.fund-viewer .fund-viewer-frame {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background-color: #ededf0;
+}
+
+@media (width >= 900px) {
+  .fund-viewer .fund-viewer-bar {
+    padding: 20px 40px;
+  }
+
+  .fund-viewer .fund-viewer-logo img {
+    height: 24px;
+  }
+
+  .fund-viewer .fund-viewer-name {
+    font-size: 20px;
+  }
+
+  /* desktop: the tabs share the full width */
+  .fund-viewer .fund-viewer-tab {
+    flex: 1 1 auto;
+    width: auto;
+    min-height: 82px;
+    padding: 5px 20px;
+  }
+}

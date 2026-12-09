@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-ppm-america-emerging-markets-debt-fund.html",
+  "path": "fund-literature/jnl-ppm-america-emerging-markets-debt-fund",
+  "timestamp": "2026-12-09T04:41:49.743Z",
+  "title": "JNL/PPM America Emerging Markets Debt Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

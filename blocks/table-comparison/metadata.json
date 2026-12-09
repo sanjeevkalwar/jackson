@@ -9,11 +9,15 @@
     "imagePattern": "noimg",
     "structure": "table"
   },
-  "contentPattern": "Rows of cells. Default: first row is the header; first column cells are row headers; an empty first cell extends the row header above (rowspan); a short row spans the full width. Option dark: no header row, key/value rows, striped.",
+  "contentPattern": "Rows of cells. Default: first row is the header; first column cells are row headers; an empty first cell extends the row header above (rowspan); a short row spans the full width. Option dark: no header row, key/value rows, striped. Option striped: plain grey header row, no row headers, alternate rows tinted (document index lists, e.g. fund literature).",
   "options": [
     {
       "class": "dark",
       "label": "Dark"
+    },
+    {
+      "class": "striped",
+      "label": "Striped"
     }
   ],
   "memberVariantIds": [

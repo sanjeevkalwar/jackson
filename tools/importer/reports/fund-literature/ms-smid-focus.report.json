@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/ms-smid-focus.html",
+  "path": "fund-literature/ms-smid-focus",
+  "timestamp": "2026-12-09T04:40:56.356Z",
+  "title": "JNL/Morningstar SMID Moat Focus Index Fund | Jackson",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}

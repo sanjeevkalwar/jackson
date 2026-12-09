@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.jackson.com/fund-literature/jnl-mellon-consumer-staples-sector-fund.html",
+  "path": "fund-literature/jnl-mellon-consumer-staples-sector-fund",
+  "timestamp": "2026-12-09T04:39:54.399Z",
+  "title": "JNL/Mellon Consumer Staples Sector Fund",
+  "template": "fund-viewer",
+  "blocks": [
+    "fund-viewer"
+  ],
+  "fragmentBlocks": [],
+  "importScript": "82a289313067"
+}
