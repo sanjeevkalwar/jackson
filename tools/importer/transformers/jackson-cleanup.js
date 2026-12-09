@@ -353,9 +353,24 @@ export default function transform(hookName, element, payload) {
   if (hookName === 'afterTransform') {
     rewriteLinks(element);
     convertSourceTables(element, document);
-    // a heading that wraps paragraphs is styled as body text on the source (disclaimers): unwrap it
+    // a heading that wraps paragraphs is styled as body text on the source (disclaimers): unwrap it.
+    // A page title (h1) stays a heading: subpage headers wrap it as <h1><p>&nbsp;</p><p>Title</p></h1>
     safeQueryAll(element, 'h1, h2, h3, h4, h5, h6').forEach((h) => {
-      if (h.querySelector(':scope > p')) h.replaceWith(...h.childNodes);
+      if (!h.querySelector(':scope > p')) return;
+      if (h.tagName === 'H1') {
+        const parts = [...h.querySelectorAll(':scope > p')]
+          .filter((p) => p.textContent.replace(/\u00a0/g, ' ').trim());
+        if (parts.length) {
+          const kept = [];
+          parts.forEach((p, i) => {
+            if (i) kept.push(document.createTextNode(' '));
+            kept.push(...p.childNodes);
+          });
+          h.replaceChildren(...kept);
+          return;
+        }
+      }
+      h.replaceWith(...h.childNodes);
     });
     removeChrome(element, document);
   }
