@@ -1,5 +1,6 @@
 
 export default function decorate(block) {
+    console.log(blocks)
   const children = [...block.children];
 
   // Read the authored fields in the same order as the JSON model.
