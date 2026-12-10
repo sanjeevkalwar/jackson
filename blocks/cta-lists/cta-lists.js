@@ -1,6 +1,6 @@
 
 export default function decorate(block) {
-    console.log(blocks)
+    console.log(block)
   const children = [...block.children];
 
   // Read the authored fields in the same order as the JSON model.
@@ -25,6 +25,11 @@ export default function decorate(block) {
   const addBackgroundColor = getBoolean(getField(6));
   const backgroundColor = getText(getField(7));
   const ctaField = getField(8);
+
+  console.log(ctaField);
+
+
+
 
   // Create the main wrapper.
   const wrapper = document.createElement('div');
@@ -81,6 +86,7 @@ export default function decorate(block) {
     description.className = 'cta-lists__description';
     description.innerHTML = getHTML(descriptionField);
     wrapper.append(description);
+    wrapper.append(document.createElement('br')); // added to give an extra space between description and CTA container 
   }
 
   // Create CTA container.
@@ -89,21 +95,18 @@ export default function decorate(block) {
 
   // Read the repeated CTA entries.
   if (ctaField) {
-    const rows = [
-      ...ctaField.querySelectorAll(
-        ':scope > ul > li, :scope > div > ul > li',
-      ),
-    ];
+    const rows = getCtaRows(ctaField);
 
+    console.log(rows);
     rows.forEach((row) => {
-      const fields = [...row.children];
+      // const fields = [...row.children];
 
-      const ctaText = getText(fields[0]);
-      const accessibleText = getText(fields[1]);
-      let ctaLinkUrl = getText(fields[2]);
-      const openInNewTab = getBoolean(fields[3], true);
-      const ctaAlign = getText(fields[4]) || 'left';
-      const ctaType = getText(fields[5]) || 'primary-button';
+      const ctaText = row.ctaText;
+      const accessibleText = row.accessibleText;
+      let ctaLinkUrl = row.ctaLinkUrl;
+      const openInNewTab = row.openInNewTab;
+      const ctaAlign = row.ctaAlign;
+      const ctaType = row.ctaType;
 
       if (!ctaText || !ctaLinkUrl) return;
 
@@ -158,3 +161,42 @@ export default function decorate(block) {
   // Replace the authoring-generated markup with the final block markup.
   block.replaceChildren(wrapper);
 }
+
+
+
+
+function getCtaRows(ctaField) {
+  const container = ctaField.querySelector(':scope > div') || ctaField;
+
+  const rows = [];
+  let currentRow = [];
+
+  [...container.children].forEach((element) => {
+    if (element.tagName === 'HR') {
+      if (currentRow.length) {
+        rows.push(currentRow);
+        currentRow = [];
+      }
+    } else if (element.tagName === 'P') {
+      currentRow.push(element);
+    }
+  });
+
+  return rows.map((fields) => ({
+    ctaText: fields[0]?.textContent.trim() || '',
+    accessibleText: fields[1]?.textContent.trim() || '',
+    ctaLinkUrl: fields[2]?.querySelector('a')?.getAttribute('href') || '',
+    openInNewTab: fields[3]?.textContent.trim().toLowerCase() === 'true',
+    ctaAlign: fields[4]?.textContent.trim() || 'left',
+    ctaType: fields[5]?.textContent.trim() || 'primary-button',
+  }));
+}
+
+
+
+// export default function decorate(block) { 
+//   console.log(block);
+// }
+
+
+

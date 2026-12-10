@@ -1163,12 +1163,36 @@
             "value": "not-set"
           },
           {
-            "name": "White",
+            "name": "#ffffff",
             "value": "#ffffff"
           },
           {
-            "name": "Grey",
+            "name": "#dadada",
             "value": "#dadada"
+          },
+          {
+            "name": "#f6f0ed",
+            "value": "#f6f0ed"
+          },
+          {
+            "name": "#eee1da",
+            "value": "#eee1da"
+          },
+          {
+            "name": "#f8f5f4",
+            "value": "#f8f5f4"
+          },
+          {
+            "name": "#f1ece9",
+            "value": "#f1ece9"
+          },
+          {
+            "name": "#eae2dd",
+            "value": "#eae2dd"
+          },
+          {
+            "name": "#001337",
+            "value": "#001337"
           }
         ]
       },

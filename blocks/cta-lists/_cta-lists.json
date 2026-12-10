@@ -1,4 +1,3 @@
-
 {
   "definitions": [
     {
@@ -65,10 +64,22 @@
           "valueType": "string",
           "value": "h3",
           "options": [
-            { "name": "H3", "value": "h3" },
-            { "name": "H4", "value": "h4" },
-            { "name": "H5", "value": "h5" },
-            { "name": "H6", "value": "h6" }
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
           ]
         },
         {
@@ -109,12 +120,36 @@
               "value": "not-set"
             },
             {
-              "name": "White",
+              "name": "#ffffff",
               "value": "#ffffff"
             },
             {
-              "name": "Grey",
+              "name": "#dadada",
               "value": "#dadada"
+            },
+            {
+              "name": "#f6f0ed",
+              "value": "#f6f0ed"
+            },
+            {
+              "name": "#eee1da",
+              "value": "#eee1da"
+            },
+            {
+              "name": "#f8f5f4",
+              "value": "#f8f5f4"
+            },
+            {
+              "name": "#f1ece9",
+              "value": "#f1ece9"
+            },
+            {
+              "name": "#eae2dd",
+              "value": "#eae2dd"
+            },
+            {
+              "name": "#001337",
+              "value": "#001337"
             }
           ]
         },
@@ -157,9 +192,18 @@
               "valueType": "string",
               "value": "left",
               "options": [
-                { "name": "Left", "value": "left" },
-                { "name": "Right", "value": "right" },
-                { "name": "Center", "value": "center" }
+                {
+                  "name": "Left",
+                  "value": "left"
+                },
+                {
+                  "name": "Right",
+                  "value": "right"
+                },
+                {
+                  "name": "Center",
+                  "value": "center"
+                }
               ]
             },
             {
